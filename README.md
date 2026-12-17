@@ -23,9 +23,65 @@ web-platform/
 
 ## 快速开始
 
-1. **只跑 AI 服务**：见 `ai-service/README.md`。
-2. **本地全链路**：依次启动 MySQL → `ai-service`（uvicorn）→ `backend`（mvn）→ `frontend`（npm run dev）。
-3. **Docker**：`cp .env.example .env` 填好后 `docker compose up -d --build`。
+### 前置要求
+
+- **Docker Desktop**：跑 MySQL + AI 服务 + 后端。
+- **Node.js ≥ 18**（带 npm）：跑前端。前端没有进 `docker-compose.yml`，必须用 npm 单独启动。
+- **模型文件已就位**：`ai-service/models/` 下需有 `bird_det.onnx`、`bird_cls_top100.onnx`、`class_names.json`
+  （三个文件由《训练操作书》训练/生成，需一并提交到仓库；缺失时 `/predict` 会返回 503）。
+
+### 方式一：Docker 一键启动（推荐）
+
+```bash
+# 1. 克隆并进入
+git clone https://github.com/caiguangshen36-gif/bird-dection-classify.git
+cd bird-dection-classify
+
+# 2. 准备环境变量（本地开发用模板即可）
+cp .env.example .env
+#    交给他人部署前，请修改 MYSQL_ROOT_PASSWORD / JWT_SECRET / ADMIN_PASSWORD
+
+# 3. 启动 MySQL + AI 服务 + 后端
+docker compose up -d --build
+
+# 4. 启动前端（另开一个终端）
+cd frontend
+npm install
+npm run dev
+```
+
+浏览器打开 `http://localhost:5173`，用默认管理员 `admin` / `admin12345` 登录（未改 `.env` 时）。
+
+验证：
+- 后端健康检查：`http://localhost:8080/api/health`
+- AI 模型已加载：`curl http://localhost:8000/health`，`detModelLoaded` / `clsModelLoaded` 应为 `true`
+
+### 启动后初始化鸟种图鉴
+
+系统启动后 `species` 表为空，需要用管理员 token 调一次导入接口，把 AI 服务的 top100 类别灌进图鉴：
+
+```bash
+curl -X POST http://localhost:8080/api/admin/species/import \
+  -H "Authorization: Bearer <管理员登录后拿到的 token>"
+```
+
+### 方式二：不用 Docker 手动启动（备选）
+
+```bash
+# AI 服务
+cd ai-service
+py -3 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m uvicorn app.main:app --port 8000
+
+# 后端（需 Java 21 + Maven + 本地 MySQL，库名 bird_detection，Flyway 自动建表）
+cd backend
+mvn spring-boot:run
+
+# 前端
+cd frontend && npm install && npm run dev
+```
+
+只跑 AI 服务本身，见 `ai-service/README.md`。
 
 ## 阅读顺序
 
