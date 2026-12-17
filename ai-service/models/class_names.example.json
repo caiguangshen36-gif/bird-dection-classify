@@ -1,0 +1,16 @@
+[
+  {
+    "index": 0,
+    "folder": "Aves0001",
+    "cn": "示例鸟一",
+    "sn": "Exampleus primus",
+    "common_name": "Example Bird One"
+  },
+  {
+    "index": 1,
+    "folder": "Aves0002",
+    "cn": "示例鸟二",
+    "sn": "Exampleus secundus",
+    "common_name": "Example Bird Two"
+  }
+]

@@ -1,0 +1,112 @@
+package com.birdvision.ai;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+
+import java.math.BigDecimal;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.List;
+
+@Component
+public class AiInferenceClient {
+
+    private final RestClient restClient;
+
+    /**
+     * 调用失败后立即结束，不自动重试。读取超时发生时，模型可能已经完成计算，
+     * 再次请求会造成重复推理。识别记录会记为失败，由用户手动重新识别。
+     */
+    public AiInferenceClient(
+            RestClient.Builder builder,
+            @Value("${app.ai-service.base-url:http://localhost:8000}") String baseUrl,
+            @Value("${app.ai-service.connect-timeout-ms:3000}") int connectTimeoutMs,
+            @Value("${app.ai-service.read-timeout-ms:60000}") int readTimeoutMs) {
+        SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
+        requestFactory.setConnectTimeout(Duration.ofMillis(connectTimeoutMs));
+        requestFactory.setReadTimeout(Duration.ofMillis(readTimeoutMs));
+        this.restClient = builder.baseUrl(baseUrl).requestFactory(requestFactory).build();
+    }
+
+    public PredictionResponse predict(Path imagePath) {
+        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+        body.add("file", new FileSystemResource(imagePath));
+        try {
+            PredictionResponse response = restClient.post()
+                    .uri("/predict")
+                    .contentType(MediaType.MULTIPART_FORM_DATA)
+                    .body(body)
+                    .retrieve()
+                    .body(PredictionResponse.class);
+            if (response == null || !response.success()) {
+                throw new AiServiceException("AI 服务未返回有效识别结果");
+            }
+            return response;
+        } catch (RestClientException exception) {
+            throw new AiServiceException("AI 推理服务暂时不可用", exception);
+        }
+    }
+
+    public ModelInfo modelInfo() {
+        try {
+            ModelInfo response = restClient.get()
+                    .uri("/model-info")
+                    .retrieve()
+                    .body(ModelInfo.class);
+            if (response == null || response.classes().isEmpty()) {
+                throw new AiServiceException("AI 服务未返回模型类别");
+            }
+            return response;
+        } catch (RestClientException exception) {
+            throw new AiServiceException("AI 推理服务暂时不可用", exception);
+        }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record ModelInfo(String modelVersion, List<ModelClass> classes) {
+
+        public ModelInfo {
+            classes = classes == null ? List.of() : List.copyOf(classes);
+        }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record ModelClass(Integer classId, String speciesName) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record PredictionResponse(
+            boolean success,
+            Long inferenceTimeMs,
+            String modelVersion,
+            List<Prediction> detections) {
+
+        public PredictionResponse {
+            detections = detections == null ? List.of() : List.copyOf(detections);
+        }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Prediction(
+            Integer classId,
+            String speciesName,
+            BigDecimal confidence,
+            BoundingBox bbox) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record BoundingBox(
+            BigDecimal x1,
+            BigDecimal y1,
+            BigDecimal x2,
+            BigDecimal y2) {
+    }
+}
