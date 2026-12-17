@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>前端模块学习指南 · bird-detection-frontend</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1f2430; --muted: #6b7280;
+    --accent: #2f4a38; --accent-soft: #e7eee8; --border: #e5e7eb;
+    --code-bg: #f3f4f6; --side-w: 300px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg); line-height: 1.75;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--side-w);
+    background: #10141d; color: #cbd5e1; overflow-y: auto; padding: 20px 14px 40px;
+  }
+  .sidebar h1 { font-size: 16px; color: #fff; margin: 0 0 4px; line-height: 1.4; }
+  .sidebar .subtitle { font-size: 12px; color: #64748b; margin-bottom: 18px; }
+  .sidebar nav a {
+    display: block; color: #cbd5e1; text-decoration: none;
+    font-size: 13.5px; padding: 7px 10px; border-radius: 6px; margin-bottom: 2px;
+  }
+  .sidebar nav a:hover { background: #1e2735; color: #fff; }
+  .sidebar nav a.active { background: #2f4a38; color: #fff; }
+  .sidebar .hint { font-size: 11.5px; color: #64748b; margin-top: 20px; line-height: 1.7; }
+  .main { margin-left: var(--side-w); padding: 36px 48px 80px; max-width: 1020px; }
+  section.chapter {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 30px 36px; margin-bottom: 28px;
+    box-shadow: 0 1px 2px rgba(16,20,29,.04);
+  }
+  .chapter h2 { margin: 0 0 4px; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+  .chapter h2 .num {
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+    border-radius: 8px; padding: 2px 10px; white-space: nowrap;
+  }
+  .chapter .lead { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .chapter h3 { font-size: 18px; margin: 26px 0 10px; border-left: 4px solid var(--accent); padding-left: 10px; }
+  .chapter h4 { font-size: 15px; margin: 18px 0 6px; }
+  .chapter p { margin: 8px 0; font-size: 14.5px; }
+  .chapter ul, .chapter ol { margin: 8px 0; padding-left: 24px; font-size: 14.5px; }
+  .chapter li { margin: 4px 0; }
+  code {
+    font-family: "Cascadia Code", Consolas, "JetBrains Mono", monospace;
+    background: var(--code-bg); padding: 1.5px 6px; border-radius: 4px;
+    font-size: 13px; color: #166534;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px;
+    overflow-x: auto; font-size: 13px; line-height: 1.6;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13.5px; }
+  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  blockquote {
+    margin: 12px 0; padding: 10px 16px; border-left: 4px solid var(--accent);
+    background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 14px;
+  }
+  blockquote p { margin: 2px 0; }
+  .callout {
+    border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 13.5px;
+  }
+  .callout.key { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .callout.warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+  .mermaid-box {
+    background: #fbfcfe; border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center;
+  }
+  .mermaid-box .caption { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  details.answer {
+    border: 1px solid var(--border); border-radius: 8px; margin: 8px 0; background: #fafbfc;
+  }
+  details.answer summary {
+    cursor: pointer; padding: 8px 12px; font-size: 14px; font-weight: 600; color: #166534;
+    user-select: none;
+  }
+  details.answer .body { padding: 4px 14px 12px; font-size: 13.5px; color: #374151; border-top: 1px dashed var(--border); }
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 5px;
+    padding: 1px 8px; margin-left: 6px; vertical-align: middle;
+  }
+  .tag.file { background: #e0f2fe; color: #0369a1; }
+  .tag.hot { background: #fee2e2; color: #b91c1c; }
+  .tag.todo { background: #fef3c7; color: #92400e; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .topbar .breadcrumb { font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 860px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 20px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <h1>🦜 前端学习指南</h1>
+  <div class="subtitle">bird-detection-frontend<br>Vue 3 · Vite · Pinia · Axios</div>
+  <nav id="toc">
+    <a href="#ch0">第 0 章 · 总览</a>
+    <a href="#ch1">第 1 章 · 技术栈与项目骨架</a>
+    <a href="#ch2">第 2 章 · 路由、守卫与布局</a>
+    <a href="#ch3">第 3 章 · 登录态：Pinia 与 localStorage</a>
+    <a href="#ch4">第 4 章 · HTTP 层：axios 拦截器</a>
+    <a href="#ch5">第 5 章 · 识别页与 Canvas 画框（核心）</a>
+    <a href="#ch6">第 6 章 · 记录列表与详情</a>
+    <a href="#ch7">第 7 章 · 账号、管理页与占位模式</a>
+    <a href="#ch8">第 8 章 · 自查清单（45 题）</a>
+  </nav>
+  <div class="hint">
+    配套 Markdown 版本在同目录：<br>
+    <code style="color:#a7f3d0">README.md</code> · <code style="color:#a7f3d0">01~08-*.md</code><br><br>
+    代码路径均相对 <code style="color:#a7f3d0">frontend/</code> 目录。<br>
+    建议 IDE 与本文档并排阅读，第 5 章边上传图片边看 Network 面板。
+  </div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+  <div class="breadcrumb">docs / 学习指南 / frontend / index.html</div>
+  <div class="breadcrumb">共 9 章 · 含 4 张图 · 45 个自测题 + 5 个动手题</div>
+</div>
+
+<!-- ═══════════════ 第 0 章 ═══════════════ -->
+<section class="chapter" id="ch0">
+  <h2><span class="num">第 0 章</span> 总览：前端在项目里的位置</h2>
+  <p class="lead">单页应用（SPA）：一份 HTML，页面切换在浏览器内完成，数据全靠 /api 接口。</p>
+
+  <div class="mermaid-box">
+    <div class="caption">图 0-1 · 前端与全栈的关系</div>
+<pre class="mermaid">
+flowchart LR
+    B[浏览器<br/>Vue3 SPA frontend/] -->|dev: Vite 代理 /api| S[Spring Boot backend/ :8080]
+    S -->|POST /predict| A[FastAPI ai-service :8000]
+    S --> D[(MySQL)]
+    S --> F[(uploads/)]
+    B -.->|生产部署需等价反向代理| N[静态服务器/nginx]
+    N -.-> S
+</pre>
+  </div>
+
+  <h3>代码规模与性格（先看结论）</h3>
+  <table>
+    <tr><th>事实</th><th>含义</th></tr>
+    <tr><td>约 30 个文件：12 视图 + 3 API 模块 + 1 store + 3 工具 + 2 组件 + 1 布局</td><td>小而完整，适合通读</td></tr>
+    <tr><td><b>没有 UI 组件库</b>，样式全在手写 <code>src/styles/base.css</code>（476 行设计系统）</td><td>每个像素都有出处，对学习友好</td></tr>
+    <tr><td><b>没有测试框架</b></td><td>与 backend 形成对比，是进步空间（自查清单有动手题）</td></tr>
+    <tr><td>纯 JavaScript，无 TypeScript</td><td>初学友好</td></tr>
+    <tr><td>4 个页面是<b>占位页</b>，而后端接口已就绪</td><td>学完后最好的实战题（第 7、8 章）</td></tr>
+  </table>
+
+  <h3>技术栈</h3>
+  <table>
+    <tr><th>技术</th><th>用途</th></tr>
+    <tr><td>Vue 3.5</td><td>组件化 UI 框架</td></tr>
+    <tr><td>Vite 8</td><td>开发服务器 + 构建工具</td></tr>
+    <tr><td>Pinia 4</td><td>全局状态管理</td></tr>
+    <tr><td>Vue Router 5</td><td>前端路由（SPA 换页）</td></tr>
+    <tr><td>Axios 1</td><td>HTTP 请求库</td></tr>
+  </table>
+
+  <h3>先把前端跑起来</h3>
+  <pre><code># 前置：后端在 8080 运行（docker compose 或 mvn spring-boot:run）
+cd frontend
+npm install
+npm run dev      # http://localhost:5173</code></pre>
+  <p>开发时 Vite 把 <code>/api/**</code> 代理到 <code>http://localhost:8080</code>（<code>vite.config.js</code>），所以前端代码里写 <code>baseURL: '/api'</code> 即可，无需关心后端地址。</p>
+  <div class="callout key">建议啃法：前端跑起来 → 按章节读文档、对照看代码 → 第 5 章边上传图片边看开发者工具 Network → 做完第 8 章自测题 → 动手题 A~D 接入四个占位页（全栈贯通）。</div>
+</section>
+
+<!-- ═══════════════ 第 1 章 ═══════════════ -->
+<section class="chapter" id="ch1">
+  <h2><span class="num">第 1 章</span> 技术栈与项目骨架</h2>
+  <p class="lead">页面是怎么“跑起来”的？从 index.html 到第一个组件，一条链走完。</p>
+
+  <h3>入口链路</h3>
+  <div class="mermaid-box">
+    <div class="caption">图 1-1 · Vue 应用启动链路</div>
+<pre class="mermaid">
+flowchart TD
+    A["index.html（唯一 HTML，div#app）"] -->|script type=module| B["src/main.js<br/>createApp(App)"]
+    B -->|app.use(createPinia())| C[Pinia 全局状态就绪]
+    B -->|app.use(router)| D[Vue Router 就绪]
+    B -->|import base.css| E[全局样式生效]
+    B -->|app.mount('#app')| F[App.vue 渲染进 #app]
+    F -->|模板只有 router-view| G[按当前 URL 渲染对应页面组件]
+</pre>
+  </div>
+  <ul>
+    <li><b>index.html</b>（10 行）：SPA 的空壳，之后所有 DOM 都是 JS 生成的；</li>
+    <li><b>main.js</b>（10 行）：装配线。顺序必须是 use(Pinia) → use(Router) → mount——插件先装、后挂载；</li>
+    <li><b>App.vue</b>（3 行）：整个应用最“无聊”也最重要的组件，只有 <code>&lt;router-view /&gt;</code>——URL 变了，这里渲染的组件就换，整页不刷新。</li>
+  </ul>
+
+  <h3>Vite 代理：跨域的解法</h3>
+  <pre><code>// vite.config.js
+server: {
+  port: 5173,                        // 与后端 CORS 白名单默认值一致
+  proxy: { '/api': { target: 'http://localhost:8080', changeOrigin: true } }
+}</code></pre>
+  <p>浏览器把请求发给“自己人”5173，Vite 服务器代发给 8080——<b>浏览器视角没有跨域</b>。生产环境 <code>npm run build</code> 产出静态 <code>dist/</code>，需要宿主服务器做同样的 <code>/api</code> 反代（本仓库没有 nginx 配置，毕设演示用 dev 模式）。这是部署时最容易踩的坑。</p>
+
+  <h3>目录地图（分层对照后端记）</h3>
+  <table>
+    <tr><th>前端层</th><th>职责</th><th>对应后端</th></tr>
+    <tr><td><code>views/</code>（12 个页面）</td><td>页面组装、交互、展示</td><td>Controller</td></tr>
+    <tr><td><code>stores/auth.js</code></td><td>跨页共享状态 + 业务动作</td><td>Service（部分）</td></tr>
+    <tr><td><code>api/</code>（http.js 是核心）</td><td>HTTP 请求封装</td><td>客户端（调用方）</td></tr>
+    <tr><td><code>utils/</code>（纯函数）</td><td>格式化 / 校验 / 画框</td><td>工具类</td></tr>
+    <tr><td><code>layouts/ + components/</code></td><td>布局壳 + 可复用组件</td><td>—</td></tr>
+  </table>
+
+  <h3>设计系统：base.css 的 design tokens</h3>
+  <pre><code>:root {
+  --paper: #f4f2ec;   /* 页面底色：米白 */
+  --moss: #2f4a38;    /* 主题色：苔藓绿（品牌色） */
+  --ink: #242421;     /* 主文字 */
+  ...
+}</code></pre>
+  <p>全站颜色只通过变量引用，<b>改主题 = 改几行变量</b>。476 行 CSS 承载全部视觉；组件里的 <code>&lt;style scoped&gt;</code> 只写个位数行的补充。手写 CSS 项目的正确姿势：先定设计令牌，再写组件样式。</p>
+</section>
+
+<!-- ═══════════════ 第 2 章 ═══════════════ -->
+<section class="chapter" id="ch2">
+  <h2><span class="num">第 2 章</span> 路由、守卫与布局</h2>
+  <p class="lead">未登录为什么被踢到登录页？管理员专属页面怎么保护？<span class="tag file">router/index.js</span></p>
+
+  <h3>路由表：嵌套路由 + meta</h3>
+  <table>
+    <tr><th>路由</th><th>组件</th><th>meta</th></tr>
+    <tr><td><code>/login</code>、<code>/register</code></td><td>Login / Register</td><td><code>guest: true</code></td></tr>
+    <tr><td><code>/</code></td><td><b>AppLayout</b>（父路由，壳）</td><td><code>requiresAuth: true</code></td></tr>
+    <tr><td>├─ recognize / records / records/:id / species / stats / account</td><td>对应页面（children，芯）</td><td><code>title</code></td></tr>
+    <tr><td>├─ admin/users · admin/records · admin/species</td><td>管理页</td><td><code>admin: true</code></td></tr>
+    <tr><td><code>/:pathMatch(.*)*</code></td><td>NotFound（放最后）</td><td>—</td></tr>
+  </table>
+  <p>嵌套路由：AppLayout 渲染壳（侧边栏+内容区），children 渲染进壳里的 <code>&lt;router-view /&gt;</code>。meta 是自定义元数据，路由本身不理解它，<b>导航守卫</b>读它做决策。</p>
+
+  <h3>beforeEach：三道闸</h3>
+  <pre><code>// ① 需要登录但没登录 → 踢去登录页，并记住“想去哪”
+if (to.meta.requiresAuth &amp;&amp; !auth.isLoggedIn)
+  return { path: '/login', query: { redirect: to.fullPath } }
+// ② 管理员页但非 ADMIN → 静默送回识别页
+if (to.matched.some((r) =&gt; r.meta.admin) &amp;&amp; !auth.isAdmin)
+  return { path: '/recognize' }
+// ③ 访客页但已登录 → 送回识别页
+if (to.meta.guest &amp;&amp; auth.isLoggedIn)
+  return { path: '/recognize' }</code></pre>
+  <ul>
+    <li><b>redirect 续程</b>：被踢时把目标地址记在 URL 上，登录成功后跳回去——被打断的旅程可以续上；</li>
+    <li><b>to.matched.some()</b>：matched 是从根到目标的所有路由记录数组，对“父路由挂 meta”的场景也正确，是标准姿势；</li>
+    <li><b>静默拒绝</b>：普通用户访问管理页被送回识别页，不弹提示——不泄露管理端存在感（与后端“越权返回不存在”异曲同工）。</li>
+  </ul>
+  <div class="callout warn">重要：守卫只做“看 token/看角色”的<b>前端体验优化</b>，真正的权限在后端 <code>hasRole("ADMIN")</code>。前端守卫挡不住直接 curl 接口的人——两者分工要分清。</div>
+
+  <h3>afterEach：动态标题</h3>
+  <p><code>document.title = to.meta.title ? \`${to.meta.title} · 鸟类检测与识别\` : '鸟类检测与识别'</code>——标题逻辑集中一处，每个组件不用自己改。</p>
+
+  <h3>AppLayout：数据驱动的菜单</h3>
+  <ul>
+    <li>管理菜单 <code>v-if="auth.isAdmin"</code>——菜单不是写死的，是根据 Pinia store 里的角色算出来的（数据驱动 UI）；</li>
+    <li>退出登录 = <code>auth.clear()</code> + 跳登录页，<b>没有任何网络请求</b>——呼应后端无状态设计：退出就是前端删 token。</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ 第 3 章 ═══════════════ -->
+<section class="chapter" id="ch3">
+  <h2><span class="num">第 3 章</span> 登录态：Pinia 与 localStorage</h2>
+  <p class="lead">刷新页面后登录态为什么还在？token 存在哪？<span class="tag file">stores/auth.js</span></p>
+
+  <h3>真相源与磁盘镜像</h3>
+  <p>Pinia store 在内存里，刷新即失。但 state 初始化时<b>从 localStorage 读回</b>：</p>
+  <pre><code>state: () => ({
+  token: localStorage.getItem(TOKEN_KEY) || '',
+  user: readUser(),     // 读 bird-user，JSON.parse 包 try/catch 防坏数据
+})</code></pre>
+  <p>持久化方向单向：只在 <code>setSession</code>（写）和 <code>clear</code>（删）两个 action 里同步 localStorage。<b>store 是唯一真相源，localStorage 只是磁盘镜像</b>。</p>
+
+  <h3>store 五要素</h3>
+  <table>
+    <tr><th>部分</th><th>内容</th></tr>
+    <tr><td>state</td><td><code>token</code>、<code>user</code>（初始值来自 localStorage）</td></tr>
+    <tr><td>getters</td><td><code>isLoggedIn</code>（Boolean(token)）、<code>isAdmin</code>（user?.role === 'ADMIN'）、<code>displayName</code>——<b>派生状态不单独存</b></td></tr>
+    <tr><td>actions</td><td><code>setSession / clear / login / register / fetchMe</code></td></tr>
+  </table>
+  <p><code>useAuthStore()</code> 可在任何地方调用（组件、路由守卫、axios 拦截器）——这就是它贯穿守卫、拦截器、各页面的原因。</p>
+
+  <h3>登录的三层接力</h3>
+  <div class="mermaid-box">
+    <div class="caption">图 3-1 · 一次登录穿过三层</div>
+<pre class="mermaid">
+sequenceDiagram
+    participant V as LoginView
+    participant S as authStore
+    participant H as http.js 拦截器
+    participant B as 后端
+    V->>S: auth.login(form)
+    S->>H: http.post('/auth/login')
+    H->>H: 请求拦截器：附加 Bearer token（首次为空）
+    H->>B: POST /auth/login
+    B-->>H: {success:true, data:{token,user}}
+    H->>H: 响应拦截器：拆包装，校验 success
+    H-->>S: body
+    S->>S: setSession：写 state + localStorage
+    S-->>V: 完成
+    V->>V: router.push(redirect 或 /recognize)
+</pre>
+  </div>
+  <pre><code>// LoginView.submit
+try {
+  await auth.login(form)
+  router.push(typeof route.query.redirect === 'string' ? route.query.redirect : '/recognize')
+} catch (exception) {
+  error.value = exception.message      // ← 拦截器已归一化成中文 Error
+} finally {
+  submitting.value = false             // ← 无论成败都解除按钮禁用
+}</code></pre>
+
+  <h3>校验三层 + 登录态消失三种方式</h3>
+  <table>
+    <tr><th>校验层</th><th>例子</th><th>特点</th></tr>
+    <tr><td>HTML 属性</td><td><code>minlength="8" maxlength="64"</code></td><td>浏览器原生提示，零代码</td></tr>
+    <tr><td>JS 逻辑</td><td>用户名正则（RegisterView）</td><td>即时反馈，不发请求</td></tr>
+    <tr><td>后端 Bean Validation</td><td><code>@Pattern</code>/<code>@Size</code></td><td><b>最终权威</b>，前端可绕过</td></tr>
+  </table>
+  <table>
+    <tr><th>登录态消失</th><th>谁动手</th></tr>
+    <tr><td>用户点退出</td><td><code>auth.clear()</code>（AppLayout）</td></tr>
+    <tr><td>改密码成功</td><td><code>auth.clear()</code>（AccountView）——主动清，不等下一个 401</td></tr>
+    <tr><td>任意请求 401</td><td>http.js 拦截器自动清 + 跳登录（第 4 章）</td></tr>
+  </table>
+  <p>后两种方式都呼应后端 <code>credentialsVersion</code> 设计：旧 token 一作废，前端立刻配合清态。</p>
+</section>
+
+<!-- ═══════════════ 第 4 章 ═══════════════ -->
+<section class="chapter" id="ch4">
+  <h2><span class="num">第 4 章</span> HTTP 层：axios 拦截器与 API 封装</h2>
+  <p class="lead">前端最“值钱”的代码：把所有和服务器打交道的脏活集中在一个文件。<span class="tag file">api/http.js</span></p>
+
+  <h3>axios 实例</h3>
+  <pre><code>const http = axios.create({ baseURL: '/api', timeout: 20000 })</code></pre>
+  <p><code>baseURL: '/api'</code> 配合 Vite 代理：代码里写 <code>http.get('/recognitions')</code>，实际经 5173 转发到 8080。生产只要宿主做同样的反代，<b>前端代码一行不改</b>。</p>
+
+  <h3>请求拦截器：出门前自动带证件</h3>
+  <pre><code>http.interceptors.request.use((config) =&gt; {
+  const auth = useAuthStore()
+  if (auth.token) config.headers.Authorization = `Bearer ${auth.token}`
+  return config
+})</code></pre>
+  <p>页面代码完全不关心 token——横切关注点只写一次，不散落在 12 个页面里。</p>
+
+  <h3>响应拦截器：拆包装 + 归一化 + 401 全局处理</h3>
+  <pre><code>// 成功分支：拆掉 {success,message,data} 外壳；Blob 不能当 JSON 检查
+if (body &amp;&amp; !(body instanceof Blob) &amp;&amp; body.success === false)
+  return Promise.reject(new Error(body.message || '请求失败'))
+return body
+
+// 错误分支：一切失败 → Promise.reject(Error(中文message))
+const message = await resolveErrorMessage(error)
+if (status === 401) {
+  auth.clear()                                   // 清登录态
+  if (current.path !== '/login')
+    router.push({ path: '/login', query: { redirect: current.fullPath } })
+}
+return Promise.reject(new Error(message))</code></pre>
+  <p>所以页面里 <code>catch (e) { error.value = e.message }</code> 拿到的永远是干净中文文案——<b>错误展示逻辑零散落</b>。</p>
+
+  <h3>错误文案解析优先级（resolveErrorMessage）</h3>
+  <table>
+    <tr><th>优先级</th><th>场景</th><th>文案</th></tr>
+    <tr><td>1</td><td>图片请求 404/501（<code>config.imageRequest</code>）</td><td>原图暂时无法读取</td></tr>
+    <tr><td>2</td><td>图片请求 403</td><td>没有权限查看这张图片</td></tr>
+    <tr><td>3</td><td>错误体是 JSON（Blob 场景 <code>await data.text()</code>）</td><td>parsed.message</td></tr>
+    <tr><td>4</td><td>错误体直接有 message</td><td>后端 ApiResponse.error 的 message</td></tr>
+    <tr><td>5</td><td>超时（<code>ECONNABORTED</code>）</td><td>请求超时，请稍后重试</td></tr>
+    <tr><td>6/7</td><td>404 / 兜底</td><td>请求的内容不存在 / 无法连接服务器</td></tr>
+  </table>
+  <ul>
+    <li><b>Blob 错误体</b>：图片请求的 <code>responseType:'blob'</code> 让错误响应也是 Blob，要 text() 读出再 JSON.parse 并 try/catch 兜底——处理二进制响应时连错误都要特殊对待；</li>
+    <li><b>imageRequest 自定义配置</b>：axios 允许在 config 挂任意自定义字段，拦截器读它做个性化文案——“用元数据给横切逻辑传递上下文”。</li>
+  </ul>
+
+  <h3>三个 API 模块与按业务定制的超时</h3>
+  <pre><code>// api/recognition.js
+export function recognize(file) {
+  const form = new FormData()
+  form.append('file', file)          // multipart 字段名必须与后端 @RequestPart("file") 一致
+  return http.post('/recognitions', form, { timeout: 120000 })   // 推理慢，覆盖默认值
+}
+export async function fetchRecordImage(id) {
+  const blob = await http.get(`/recognitions/${id}/image`, {
+    responseType: 'blob',   // 拿二进制
+    timeout: 30000,
+    imageRequest: true,     // 告诉拦截器这是图片请求
+  })
+  const type = blob?.type || ''
+  if (!(blob instanceof Blob) || type.includes('json') || type.startsWith('text/'))
+    throw new Error('原图暂时无法读取')       // 对二进制响应的内容类型永远要防御
+  return blob
+}</code></pre>
+  <table>
+    <tr><th>请求</th><th>超时</th><th>理由</th></tr>
+    <tr><td>默认</td><td>20s</td><td>常规接口</td></tr>
+    <tr><td>recognize</td><td><b>120s</b></td><td>模型推理慢，后端读超时都给了 60s</td></tr>
+    <tr><td>fetchRecordImage</td><td>30s</td><td>图片比 JSON 大，但不用等推理</td></tr>
+  </table>
+  <p>axios 支持“实例默认 + 请求级覆盖”两级配置。注意 <code>api/admin.js</code> 目前只有 <code>listUsers</code> 和 <code>updateUserStatus</code>——管理端 records/species 还没接入（第 7 章占位页）。</p>
+</section>
+
+<!-- ═══════════════ 第 5 章 ═══════════════ -->
+<section class="chapter" id="ch5">
+  <h2><span class="num">第 5 章</span> 识别页与 Canvas 画框 <span class="tag hot">核心</span></h2>
+  <p class="lead">选图 → 校验 → 预览 → 上传识别 → 把后端返回的像素坐标画成框。建议边上传图片边看 Network 面板。<span class="tag file">RecognizeView.vue · drawBoxes.js</span></p>
+
+  <h3>选图与三层客户端校验</h3>
+  <ul>
+    <li><code>imageFileError</code>：非空、≤10MB、扩展名正则 + MIME 白名单（<code>ALLOWED_TYPES</code> <b>故意包含空字符串</b>——某些浏览器对本地文件给不出 type，放行交给下一步）；</li>
+    <li><code>readImageSize</code>：<code>URL.createObjectURL</code> → <code>new Image()</code> 加载 → <code>naturalWidth/Height</code> 读<b>真实像素尺寸</b>；<code>onerror</code> 判无效图片——前端能做的内容级校验（对应后端魔数+ImageIO 解码，两端各验一遍）；</li>
+    <li>object URL 用完必须 <code>revokeObjectURL</code>：换文件时、组件卸载时都 revoke，否则内存一直涨。</li>
+  </ul>
+
+  <h3>requestSerial：前端防竞态的经典模式</h3>
+  <p><code>let requestSerial = 0</code>，三步规则：<b>每次操作 +1 → 异步回调前快照序号 → 回调回来后比对</b>（<code>serial !== requestSerial</code> 就丢弃旧结果）。</p>
+  <pre><code>async function submit() {
+  const currentFile = file.value
+  const serial = ++requestSerial            // ① +1 并快照
+  submitting.value = true
+  try {
+    const body = await recognize(currentFile)      // ← 最长 120s，期间用户可能换图
+    if (serial !== requestSerial || file.value !== currentFile) return  // ② 比对
+    result.value = { ...body.data, detections: body.data.detections || [] }
+    paint()
+  } catch (exception) {
+    if (serial !== requestSerial) return
+    error.value = exception.message
+  } finally {
+    if (serial === requestSerial) submitting.value = false  // ③ 只有最新请求能解锁
+  }
+}</code></pre>
+  <p><b>没有它会怎样？</b> 选图 A 提交（慢）→ 换图 B → A 的结果回来 → 页面显示 B 的预览却画着 A 的框，按钮状态还可能被旧请求改坏。这是所有异步 UI 的经典 bug，serial 是零依赖的通用解法。</p>
+
+  <h3>画框坐标系：以原图像素为基准</h3>
+  <pre><code>// drawBoxes.js
+const width = image.naturalWidth || image.width   // 原图真实像素宽
+canvas.width = width; canvas.height = height       // canvas 内部分辨率 = 原图像素</code></pre>
+  <p>后端返回的坐标是<b>原图像素坐标</b>，canvas 内部分辨率设成原图像素 → 画的时候<b>直接用原始坐标，不用任何换算</b>。那 canvas 怎么和屏幕上的 &lt;img&gt; 对齐？靠 CSS：</p>
+  <pre><code>/* base.css */
+.frame { position: relative; display: inline-block; }
+.frame img { max-width: 100%; height: auto; }   /* 图随容器缩放 */
+.frame canvas { position: absolute; inset: 0; width: 100%; height: 100%;
+                pointer-events: none; }         /* canvas 拉伸同框，不挡鼠标 */</code></pre>
+  <p>内部像素坐标（原图尺寸）经 CSS 等比缩放后，框与图像素级对齐。“高分辨率画布 + CSS 缩放”的经典方案。</p>
+
+  <h3>画框细节四则</h3>
+  <ul>
+    <li><b>随图自适应</b>：<code>lineWidth = max(2, width/480)</code>、<code>fontSize = max(14, width/52)</code>——写死 2px 的话 1920px 大图框细如发丝、缩到 400px 显示又太粗；</li>
+    <li><b>数据防御</b>：<code>Number(item.x1)</code> 后检查 <code>Number.isFinite</code>、宽高为正，不合格跳过——后端契约再稳也要防（与后端 toEntity 的 nonNull 对称）；</li>
+    <li><b>标签</b>：<code>序号 鸟种名 置信度</code>（置信度小数×100 取整），<code>measureText</code> 量文字宽度画背景；</li>
+    <li><b>标签翻转</b>：<code>labelY = y - labelHeight >= 0 ? y - labelHeight : y</code>——贴顶边的框把标签翻到框内，一个 if 解决贴边场景；配色用品牌绿 <code>#2f4a38</code>（与 --moss 一致）。</li>
+  </ul>
+  <p>识别页和详情页<b>共用</b> <code>drawDetections</code>——utils 层让画框逻辑零重复。结果空数组显示“没有检测到鸟”；底部“已保存为记录 #12”链接到详情页，主流程闭环：识别 → 结果 → 记录。</p>
+</section>
+
+<!-- ═══════════════ 第 6 章 ═══════════════ -->
+<section class="chapter" id="ch6">
+  <h2><span class="num">第 6 章</span> 记录列表与详情</h2>
+  <p class="lead">历史记录怎么分页？详情页怎么应对路由参数变化和图片加载失败？<span class="tag file">RecordsView.vue · RecordDetailView.vue</span></p>
+
+  <h3>列表页：四态互斥渲染</h3>
+  <pre><code>error      → 错误提示
+loading    → “正在读取记录。”
+空列表     → “还没有识别记录。可以先去上传一张图片。”
+有数据     → 表格 + 共 N 条 +（多页时）分页器</code></pre>
+  <p>用 <code>v-if/v-else-if</code> 组织，每次加载只命中一种状态。基本功：先想清楚“加载中/空/错/有数据”四态再写代码。分页数据与后端 <code>PageResponse</code> 对齐（content/page/totalElements/totalPages），<code>changePage</code> 只改 page 再重载——<b>状态是唯一真相源，视图是状态的函数</b>。</p>
+  <p><code>withoutStoredPath</code>：主动删除 <code>storedPath/imagePath</code> 两个字段再渲染——纵深防御，磁盘路径不泄漏到 DOM（后端本就不返回，前端仍不信任）。</p>
+
+  <h3>格式化工具：脏数据进来，干净文案出去</h3>
+  <table>
+    <tr><th>函数</th><th>边界防御</th></tr>
+    <tr><td><code>statusLabel</code></td><td>未知状态原样返回，null → “—”（PENDING 不在映射表，出现就原样显示）</td></tr>
+    <tr><td><code>formatTime</code></td><td>null → “—”；<code>new Date</code> 解析失败<b>回退到字符串截取</b>（无时区 LocalDateTime 字符串也能正确显示）——格式化要对输入宽容</td></tr>
+    <tr><td><code>formatConfidence</code></td><td>0.9123 → 91.2%；NaN → “—”</td></tr>
+    <tr><td><code>formatDuration</code></td><td>null/undefined/'' → “—”</td></tr>
+  </table>
+
+  <h3>详情页：路由参数驱动的加载</h3>
+  <ul>
+    <li><b>watch 路由参数</b>：<code>watch(() =&gt; route.params.id, load, { immediate: true })</code>——同一组件内切换 id 不重建组件，靠 watch 重载（Vue Router 动态路由第一课）；</li>
+    <li><b>参数预校验</b>：<code>/^[1-9]\d*$/.test(id)</code> 只放行正整数——URL 是用户可篡改的输入，先省一次注定失败的请求；存在性校验在后端；</li>
+    <li><b>两条异步流错误隔离</b>：记录 JSON 和原图 blob 各自维护 loading/error，图片失败不连坐记录数据（原图区显示“原图暂时无法读取”，表格照常显示）；</li>
+    <li><b>FAILED 不画框</b>：<code>computed(() =&gt; record.status === 'FAILED' ? [] : record.detections)</code>——派生状态用 computed，别用额外变量；</li>
+    <li><b>requestSerial 复用</b>：快速连续切记录时旧响应被丢弃——同一个项目里竞态防护模式保持一致。</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ 第 7 章 ═══════════════ -->
+<section class="chapter" id="ch7">
+  <h2><span class="num">第 7 章</span> 账号、管理页与占位模式</h2>
+  <p class="lead">改密码怎么配合后端“旧 token 失效”？占位页是什么设计？<span class="tag file">AccountView.vue · admin/UsersView.vue · PendingNote.vue</span></p>
+
+  <h3>改密码：前后端配合的完整闭环</h3>
+  <pre><code>if (form.oldPassword === form.newPassword) { error.value = '新密码不能与原密码相同'; return }  // ① 前端预检（与后端同规则）
+await changePassword(form)                       // ② POST /api/auth/password（后端 credentialsVersion +1，旧 token 已死）
+auth.clear()                                     // ③ 主动清登录态，不等下一个 401
+router.push({ path: '/login', query: { notice: '密码已修改，请重新登录' } })  // ④ 带一次性提示回登录页</code></pre>
+  <p><code>notice</code> 经 URL query 传递，LoginView 读 <code>route.query.notice</code> 显示绿色提示——轻量级 flash message 方案。表单用 <code>autocomplete="current-password/new-password"</code> 让浏览器密码管理器正确识别。</p>
+
+  <h3>管理页：用户启停（唯一接通的 admin 功能）</h3>
+  <ul>
+    <li><b>页码越界回退</b>：第 3 页禁用了唯一用户 → 总页数变 2 → 后端返回空 → 代码检测 <code>page &gt;= totalPages</code> 自动回退最后一页并 <code>load({ quiet: true })</code>（不闪 loading）——分页列表数据变更后的页码修正，真实项目必然遇到的边界；</li>
+    <li><b>三重保护</b>：前端防自禁（不能禁用自己，与后端同规则）+ <code>window.confirm</code> 二次确认 + <code>actingId</code> 互斥（提交期间全表按钮和分页都禁用）；</li>
+    <li><b>成功后静默刷新</b>：以服务器为准重载，不本地改数组。</li>
+  </ul>
+
+  <h3>占位模式：PendingNote 与四个“等接口”页面 <span class="tag todo">实战题现场</span></h3>
+  <table>
+    <tr><th>页面</th><th>状态</th><th>后端接口</th></tr>
+    <tr><td>SpeciesView（图鉴）</td><td>占位：搜索/表格禁用</td><td>✅ <code>GET /api/species</code></td></tr>
+    <tr><td>StatsView（统计）</td><td>占位：卡片/图表位置留好</td><td>✅ <code>GET /api/statistics</code></td></tr>
+    <tr><td>admin/RecordsView</td><td>占位：筛选栏摆好</td><td>✅ <code>GET /api/admin/recognitions</code></td></tr>
+    <tr><td>admin/SpeciesView</td><td>占位：表单齐全但禁用</td><td>✅ <code>POST/PUT /api/admin/species</code></td></tr>
+  </table>
+  <p>PendingNote（9 行组件）的设计理念：<b>占位要诚实</b>（明确说“接口还没开发”，不显示假数据）、<b>骨架要完整</b>（筛选栏/表格列/表单字段按最终形态摆好，只差接线）、<b>占位要显眼</b>（米色 note 样式一眼可见）。这透露了项目演进方式：后端先一步做完了接口，前端正在跟上——<b>这四个页面就是你学完后最好的实战题</b>。</p>
+  <p>另：NotFoundView 不在 AppLayout 壳内（路由表顶层），未登录访问不存在地址看到的是独立卡片；注册页文案“管理员账号由后端启动时创建”与后端 AdminInitializer 行为对齐。</p>
+</section>
+
+<!-- ═══════════════ 第 8 章 ═══════════════ -->
+<section class="chapter" id="ch8">
+  <h2><span class="num">第 8 章</span> 自查清单（45 题）</h2>
+  <p class="lead">不看书默答；答不出回对应章节再看。全部答出 = 前端吃透。点击题目展开答案。</p>
+
+  <h3>一、技术栈与骨架</h3>
+  <details class="answer"><summary>1. 为什么说这个项目是 SPA？页面切换时发生了什么？</summary><div class="body">只有一份 HTML，内容是 JS 生成的；切换页面由 Vue Router 换掉 router-view 里的组件，整页不刷新。</div></details>
+  <details class="answer"><summary>2. main.js 三件事的执行顺序为什么必须 use → use → mount？</summary><div class="body">插件（Pinia、Router）必须在应用挂载前安装，否则组件/守卫里 useAuthStore() 拿不到实例。</div></details>
+  <details class="answer"><summary>3. Vite 的 /api 代理解决什么问题？生产等价物是什么？</summary><div class="body">开发跨域：浏览器请求 5173，Vite 代发 8080，浏览器视角无跨域。生产需要静态服务器（如 nginx）做同样的 /api 反向代理。</div></details>
+  <details class="answer"><summary>4. 本项目没有哪些常见依赖？克制的好处？</summary><div class="body">无 UI 组件库、无 TypeScript、无测试框架、无 CSS 预处理器。每个像素/每行代码都有出处，依赖少=认知负担小。</div></details>
+  <details class="answer"><summary>5. base.css 的设计变量是什么模式？改主题色改几行？</summary><div class="body">CSS 自定义属性（design tokens），全站只引用变量；改主题=改 :root 里几行。</div></details>
+
+  <h3>二、路由与布局</h3>
+  <details class="answer"><summary>6. 嵌套路由里 AppLayout 和 children 分别渲染在哪？</summary><div class="body">AppLayout 渲染在根 router-view（App.vue 里），children 渲染在 AppLayout 模板自己的 router-view（main.main 里）。</div></details>
+  <details class="answer"><summary>7. meta 里四个标记分别被谁消费？</summary><div class="body">requiresAuth/admin/guest 被 beforeEach 守卫；title 被 afterEach（document.title）。</div></details>
+  <details class="answer"><summary>8. 未登录访问 /records/12 会怎样？redirect 怎么续程？</summary><div class="body">守卫返回 /login?redirect=/records/12；登录成功后 LoginView 读 route.query.redirect 跳回去。</div></details>
+  <details class="answer"><summary>9. 判断 admin 为什么用 to.matched.some()？</summary><div class="body">matched 是从根到目标的所有路由记录数组；对“父路由挂 meta”的场景也正确，是标准姿势。</div></details>
+  <details class="answer"><summary>10. 普通用户访问 /admin/users 被送到哪？为什么静默？</summary><div class="body">送回 /recognize 且不提示——不泄露管理端存在感（与后端“越权返回不存在”同思路）。</div></details>
+  <details class="answer"><summary>11. 前端守卫能防住直接 curl 的人吗？</summary><div class="body">不能。守卫只是体验优化；真正权限在后端 hasRole("ADMIN")。</div></details>
+  <details class="answer"><summary>12. 管理菜单怎么做到只对管理员显示？</summary><div class="body">v-if="auth.isAdmin"，从 Pinia store 派生——数据驱动 UI。</div></details>
+
+  <h3>三、登录态</h3>
+  <details class="answer"><summary>13. 刷新后登录态为什么还在？谁是真像源？</summary><div class="body">state 初始化时从 localStorage 读回 token/user；store 是真像源，localStorage 是磁盘镜像（单向同步）。</div></details>
+  <details class="answer"><summary>14. readUser 为什么包 try/catch？</summary><div class="body">localStorage 可能是坏 JSON（手改/旧版本），解析失败返回 null 而不崩溃——读外部存储永远要防御。</div></details>
+  <details class="answer"><summary>15. isLoggedIn/isAdmin/displayName 为什么不存 state？</summary><div class="body">它们是派生状态，用 getters 随 state 自动更新，避免两份数据不一致。</div></details>
+  <details class="answer"><summary>16. 登录请求经过哪几层？页面 catch 为什么直接拿到中文文案？</summary><div class="body">页面 → store action → api 函数 → axios 拦截器 → 后端；拦截器把所有失败归一化成 new Error(中文message)。</div></details>
+  <details class="answer"><summary>17. 表单校验几层？分工？</summary><div class="body">三层：HTML 属性（浏览器提示）、JS 逻辑（即时反馈）、后端校验（最终权威）。</div></details>
+  <details class="answer"><summary>18. 登录态消失三种方式？</summary><div class="body">用户退出（auth.clear）、改密码成功（主动 clear+notice）、任意请求 401（拦截器自动 clear+跳登录）。</div></details>
+  <details class="answer"><summary>19. 改密码后为什么主动 auth.clear()？</summary><div class="body">后端已把旧 token 作废（credentialsVersion+1），主动清是让用户立刻回登录页，而不是等下一个 401 被动踢。</div></details>
+
+  <h3>四、HTTP 层</h3>
+  <details class="answer"><summary>20. baseURL:'/api' 在开发/生产各是什么链路？</summary><div class="body">开发：浏览器 → Vite(5173) 代理 → 8080；生产：浏览器 → 静态服务器反代 /api → 8080。前端代码不变。</div></details>
+  <details class="answer"><summary>21. 请求拦截器做了什么？</summary><div class="body">从 store 取 token 塞进 Authorization 头——页面代码完全不关心 token（横切关注点集中处理）。</div></details>
+  <details class="answer"><summary>22. 成功分支为什么检查 success===false？为什么排除 Blob？</summary><div class="body">兜底“HTTP 200 但业务失败”的接口；Blob 是二进制图片，不能当 JSON 对象解包。</div></details>
+  <details class="answer"><summary>23. 401 时拦截器做什么？为什么判断 current.path !== '/login'？</summary><div class="body">清登录态并跳 /login?redirect=...；避免在登录页本身触发时重复跳转（双保险，密码错误是 400 不是 401）。</div></details>
+  <details class="answer"><summary>24. 图片请求的四个特殊处理？</summary><div class="body">responseType:'blob'、config.imageRequest 标记（个性化错误文案）、Blob 错误体 text()+JSON.parse、拿到 blob 后二次检查 content-type。</div></details>
+  <details class="answer"><summary>25. 三种请求的超时与理由？</summary><div class="body">识别 120s（推理慢）、图片 30s、默认 20s——按业务定制，请求级覆盖实例级。</div></details>
+  <details class="answer"><summary>26. fetchRecordImage 拿到 blob 后为什么检查 content-type？</summary><div class="body">防后端/代理把 JSON 错误当 200 返回，识别出 text/json 就转成友好错误——对二进制响应永远防御。</div></details>
+
+  <h3>五、识别页与画框（核心）</h3>
+  <details class="answer"><summary>27. 客户端校验几步？readImageSize 的尺寸与 CSS 尺寸区别？</summary><div class="body">大小/扩展名/type → Image 解码读 naturalWidth/Height（真实像素）；CSS 尺寸是显示尺寸，随容器缩放。</div></details>
+  <details class="answer"><summary>28. object URL 是什么？为什么 revoke？</summary><div class="body">createObjectURL 给本地文件生成临时 URL 供 img 加载；不 revoke 内存一直增长。换文件/卸载时都要 revoke。</div></details>
+  <details class="answer"><summary>29. requestSerial 解决什么？三步规则？</summary><div class="body">异步竞态：旧响应覆盖新状态。规则：操作 +1 → 回调前快照 → 回调后比对，不一致丢弃。</div></details>
+  <details class="answer"><summary>30. 没有 requestSerial 的具体 bug 场景？</summary><div class="body">选图 A 提交（慢）→ 换图 B → A 结果回来 → B 的预览上画 A 的框，按钮状态还可能被旧请求改坏。</div></details>
+  <details class="answer"><summary>31. canvas 内部分辨率设成什么？CSS 如何对齐？</summary><div class="body">设成原图像素尺寸（坐标直接可用）；CSS 绝对定位 + inset:0 + width/height:100% 拉伸到与 img 同框，等比缩放后像素级对齐。</div></details>
+  <details class="answer"><summary>32. 线宽字号为什么按原图宽度比例？</summary><div class="body">写死的话大图框细如发丝、缩小显示时又太粗；比例计算让任何尺寸视觉一致。</div></details>
+  <details class="answer"><summary>33. 标签何时翻到框内？</summary><div class="body">y - labelHeight < 0 时（框贴着图片顶边放不下标签），把 labelY 设为 y（框内顶部）。</div></details>
+  <details class="answer"><summary>34. 空数组显示什么？画框零重复靠什么？</summary><div class="body">“这张图片里没有检测到鸟”；识别页和详情页共用 utils/drawBoxes.js 的 drawDetections。</div></details>
+
+  <h3>六、记录列表与详情</h3>
+  <details class="answer"><summary>35. 列表页四态是什么？</summary><div class="body">错误/加载中/空/有数据，v-if/v-else-if 互斥，每个时刻只命中一种。</div></details>
+  <details class="answer"><summary>36. withoutStoredPath 删什么？为什么？</summary><div class="body">删 storedPath/imagePath——纵深防御，磁盘路径不泄漏到 DOM（不信任接口，只消费需要的字段）。</div></details>
+  <details class="answer"><summary>37. formatTime 为什么两条路径？</summary><div class="body">new Date 优先（带时区 ISO），失败回退字符串截取（无时区 LocalDateTime 也能显示）——对输入格式宽容。</div></details>
+  <details class="answer"><summary>38. formatDuration(null) 显示什么？联系后端口径？</summary><div class="body">“—”；后端统计口径规定无推理耗时时 averageInferenceTimeMs 为 null 不是 0。</div></details>
+  <details class="answer"><summary>39. /records/1 → /records/2 为什么组件不重建？靠什么重载？</summary><div class="body">同一路由匹配同一组件，Vue 复用实例；靠 watch(() => route.params.id, load, {immediate:true}) 重载。</div></details>
+  <details class="answer"><summary>40. JSON 流与图片流如何错误隔离？</summary><div class="body">record/loading/error 与 previewUrl/imageLoading/imageError 两套状态各自维护；图片失败只影响图片区，表格照常。</div></details>
+  <details class="answer"><summary>41. FAILED 为什么不画框？boxes 为什么 computed？</summary><div class="body">失败记录没有有效检测结果；boxes 是“画什么”从“数据是什么”派生的派生状态，用 computed 保证自动更新。</div></details>
+
+  <h3>七、账号、管理与占位</h3>
+  <details class="answer"><summary>42. 改密码完整闭环四步？notice 怎么传？</summary><div class="body">前端预检 → 调接口 → auth.clear() → 带 ?notice= 跳登录页；LoginView 读 route.query.notice 显示绿色提示（轻量 flash message）。</div></details>
+  <details class="answer"><summary>43. 页码越界回退解决什么？quiet 作用？</summary><div class="body">操作后总页数减少导致当前页为空：自动回退最后一页重载；quiet=true 不闪 loading，用户无感。</div></details>
+  <details class="answer"><summary>44. 启停用户三重保护？</summary><div class="body">前端防自禁（与后端同规则）+ window.confirm 二次确认 + actingId 互斥（提交期间禁用全表按钮与分页）。</div></details>
+  <details class="answer"><summary>45. 哪些页面是占位页？后端接口存在吗？PendingNote 理念？</summary><div class="body">图鉴/统计/管理端记录/图鉴管理四页；对应后端接口全部已就绪。理念：占位要诚实（不放假数据）、骨架要完整（字段摆好只差接线）、占位要显眼。</div></details>
+
+  <h3>动手题（做完就是自己的了）</h3>
+  <ul>
+    <li><b>A. 接入图鉴页</b>（最推荐）：SpeciesView 接 <code>GET /api/species</code>（keyword/page/size），新增 api 函数；公开接口无需登录；</li>
+    <li><b>B. 接入统计页</b>：StatsView 接 <code>GET /api/statistics</code>，speciesCounts 画柱状图、trend 画折线图（无图表库，正好练手写 Canvas），处理 <code>averageInferenceTimeMs === null</code>；</li>
+    <li><b>C. 接入管理端记录页</b>：admin/RecordsView 接 <code>GET /api/admin/recognitions</code>，实现用户名/鸟种/状态/时间筛选 + 分页；</li>
+    <li><b>D. 接入图鉴管理页</b>：admin/SpeciesView 接 CRUD + 传图 + 状态切换 + 一致性检查四类结果展示；</li>
+    <li><b>E. 拖拽上传</b>：识别页加 dragenter/dragover/drop 事件复用现有校验，体验提升且不涉及后端。</li>
+  </ul>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose',
+      flowchart: { useMaxWidth: true }, sequence: { useMaxWidth: true } });
+  }
+  (function () {
+    var links = document.querySelectorAll('#toc a');
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) map[id] = { link: a, top: el.offsetTop - 80 };
+    });
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, current = null;
+      Object.keys(map).forEach(function (id) {
+        if (map[id].top <= y) current = map[id].link;
+      });
+      links.forEach(function (a) { a.classList.remove('active'); });
+      if (current) current.classList.add('active');
+    });
+  })();
+</script>
+</body>
+</html>
