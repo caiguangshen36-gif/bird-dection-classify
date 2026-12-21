@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>毕设观鸟打卡本 · 鸟类识别系统</title>
+<style>
+  :root {
+    --bg: #0b1210;
+    --bg-2: #0e1714;
+    --panel: #141f1a;
+    --panel-2: #1a2821;
+    --line: #26352c;
+    --ink: #eae6d8;
+    --muted: #97a69a;
+    --dim: #6b7a6e;
+    --accent: #e6b655;
+    --accent-2: #c98f3d;
+    --done: #7fb98a;
+    --done-dim: #3e5a46;
+    --danger: #c96b5b;
+
+    --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "Cascadia Mono", "SF Mono", Consolas, "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(230,182,85,0.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(127,185,138,0.05), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 80px;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead { padding-bottom: 8px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: var(--accent-2);
+  }
+
+  .title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin: 0 0 10px;
+  }
+  .title .zh { color: var(--ink); }
+  .title .sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-top: 10px;
+    font-weight: 400;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 40px;
+    align-items: end;
+    margin: 40px 0 8px;
+  }
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+
+  .hero-stat .num {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 8vw, 4.6rem);
+    line-height: 1;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .hero-stat .unit { font-family: var(--mono); font-size: 1.1rem; color: var(--muted); margin-left: 4px; }
+  .hero-stat .label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .hero-rank {
+    justify-self: end;
+    text-align: right;
+    border-left: 1px solid var(--line);
+    padding-left: 32px;
+  }
+  @media (max-width: 560px) {
+    .hero-rank { justify-self: start; text-align: left; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; grid-column: 1 / -1; }
+  }
+  .rank-title {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--accent);
+  }
+  .rank-xp {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ---------- Migration progress bar ---------- */
+  .migration { margin: 28px 0 8px; }
+  .migration-track {
+    position: relative;
+    height: 34px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    overflow: hidden;
+  }
+  .migration-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0%;
+    background: linear-gradient(90deg, var(--done-dim), var(--done));
+    border-radius: 17px 0 0 17px;
+    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .migration-bird {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 30px; height: 30px;
+    transform: translate(-50%, -50%);
+    transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .migration-bird svg { width: 26px; height: 18px; fill: var(--accent); filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); }
+  .migration-bird.bob svg { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-2px); } }
+
+  .migration-scale {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+    color: var(--dim); margin-top: 8px;
+  }
+
+  /* ---------- Categories ---------- */
+  main { margin-top: 44px; }
+
+  .category {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 4px;
+  }
+  .category-head {
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .category-index {
+    font-family: var(--mono); font-size: 12px; color: var(--accent-2);
+    letter-spacing: 0.12em;
+  }
+  .category-name {
+    font-family: var(--serif); font-size: 1.5rem; font-weight: 600; margin: 0;
+  }
+  .category-habitat { color: var(--dim); font-size: 0.85rem; }
+  .category-progress {
+    margin-left: auto;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .category-progress .mini {
+    width: 70px; height: 4px; background: var(--bg-2); border-radius: 2px; overflow: hidden;
+  }
+  .category-progress .mini i {
+    display: block; height: 100%; width: 0%;
+    background: var(--done); border-radius: 2px; transition: width 0.5s ease;
+  }
+
+  .tasks { display: flex; flex-direction: column; gap: 10px; }
+
+  /* ---------- Task card ---------- */
+  .task {
+    position: relative;
+    display: flex; align-items: center; gap: 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    overflow: hidden;
+  }
+  .task:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+  .task:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .task-id {
+    font-family: var(--mono); font-size: 11px; color: var(--dim);
+    min-width: 42px; align-self: flex-start; padding-top: 4px;
+    letter-spacing: 0.05em;
+  }
+  .task-main { flex: 1; min-width: 0; }
+  .task-title { margin: 0; font-size: 1rem; font-weight: 600; }
+  .task-desc { margin: 3px 0 0; font-size: 0.84rem; color: var(--muted); }
+  .task-side { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .task-xp { font-family: var(--mono); font-size: 11px; color: var(--accent-2); }
+  .task-check {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .task-check:hover { border-color: var(--accent); color: var(--accent); }
+
+  .task.is-done { border-color: var(--done-dim); background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+  .task.is-done .task-title { color: var(--done); }
+  .task.is-done .task-check { display: none; }
+  .task.is-done .task-xp { color: var(--dim); }
+
+  .stamp {
+    position: absolute;
+    right: 22px; top: 50%;
+    transform: translateY(-50%) rotate(-9deg);
+    font-family: var(--serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    padding: 5px 10px;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: stampIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    background:
+      radial-gradient(1px 1px at 20% 30%, rgba(201,143,61,0.35) 40%, transparent 41%),
+      radial-gradient(1px 1px at 70% 60%, rgba(201,143,61,0.3) 40%, transparent 41%),
+      radial-gradient(1px 1px at 40% 80%, rgba(201,143,61,0.25) 40%, transparent 41%);
+  }
+  .stamp small {
+    display: block; font-family: var(--mono); font-size: 9px;
+    letter-spacing: 0.05em; color: var(--accent-2); font-weight: 400; margin-top: 1px;
+  }
+  .stamp .ai-tag {
+    display: inline-block; font-family: var(--mono); font-size: 9px;
+    letter-spacing: 0.08em; color: var(--done);
+    border: 1px solid var(--done-dim); border-radius: 3px; padding: 0 4px; margin-left: 4px;
+  }
+  @keyframes stampIn {
+    0% { transform: translateY(-50%) scale(1.9) rotate(-20deg); opacity: 0; }
+    60% { transform: translateY(-50%) scale(0.94) rotate(-7deg); opacity: 1; }
+    100% { transform: translateY(-50%) scale(1) rotate(-9deg); }
+  }
+
+  /* ---------- Badges ---------- */
+  .badges { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 28px; }
+  .badges h2 {
+    font-family: var(--serif); font-size: 1.25rem; margin: 0 0 16px; font-weight: 600;
+  }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .badge {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; text-align: center;
+    opacity: 0.35; filter: grayscale(0.9);
+    transition: all 0.3s ease;
+  }
+  .badge.unlocked { opacity: 1; filter: none; border-color: var(--accent-2); }
+  .badge .sym { font-size: 1.5rem; color: var(--accent); }
+  .badge .name { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 6px; }
+  .badge .desc { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- Footer note ---------- */
+  .note {
+    margin-top: 44px; border-top: 1px solid var(--line); padding-top: 22px;
+    color: var(--dim); font-size: 0.8rem; line-height: 1.7;
+  }
+  .note code {
+    font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
+  }
+  .note b { color: var(--muted); }
+
+  /* ---------- Confetti ---------- */
+  .confetti {
+    position: fixed; width: 7px; height: 7px; border-radius: 2px;
+    pointer-events: none; z-index: 50;
+    animation: fly 0.7s ease-out forwards;
+  }
+  @keyframes fly {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">Field Notes · 毕设进度</p>
+    <h1 class="title">
+      <span class="zh">毕设观鸟打卡本</span>
+      <span class="sub">BIRD DETECTION &amp; CLASSIFICATION · LIFE LIST</span>
+    </h1>
+    <p class="subtitle">把开发任务当成要目击的鸟。完成一项，就在生活列表里盖一枚「已记录」的印章。</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-stat">
+      <span class="num" id="pctNum">0</span><span class="unit">%</span>
+      <span class="label">完成度</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num" id="spottedNum">0</span><span class="unit" id="spottedUnit">/ 0</span>
+      <span class="label">已记录</span>
+    </div>
+    <div class="hero-rank">
+      <span class="rank-title" id="rankTitle">观鸟新手</span>
+      <span class="rank-xp" id="xpText">0 / 0 XP</span>
+    </div>
+  </section>
+
+  <div class="migration">
+    <div class="migration-track">
+      <div class="migration-fill" id="migFill"></div>
+      <div class="migration-bird" id="migBird">
+        <svg viewBox="0 0 40 24" aria-hidden="true">
+          <path d="M2 13 C8 4 14 3 20 9 C26 3 32 4 38 13 C32 10 26 9 20 11 C14 9 8 10 2 13 Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="migration-scale"><span>起 · 奠基</span><span>训练</span><span>联调</span><span>演示</span><span>答辩</span></div>
+  </div>
+
+  <main id="categories"></main>
+
+  <section class="badges">
+    <h2>成就徽章</h2>
+    <div class="badge-grid" id="badges"></div>
+  </section>
+
+  <footer class="note">
+    <b>怎么打卡：</b>点任务卡即可「记录」，状态存在浏览器本地（刷新不丢）。<br>
+    <b>自动打卡：</b>AI 会扫描项目进展，把本文件底部 <code>&lt;script id="progress-data"&gt;</code> 里对应任务的 <code>"done": false</code> 改成 <code>"done": true</code>；被 AI 记录的印章会带 <code>AI</code> 标记。手动记录优先于文件，互不冲突。<br>
+    <b>重置：</b>清除站点数据，或直接编辑上方 JSON 把 <code>done</code> 改回 <code>false</code>。
+  </footer>
+</div>
+
+<script id="progress-data" type="application/json">
+{
+  "project": "鸟类检测与识别系统",
+  "categories": [
+    {
+      "id": "foundation", "name": "奠基区", "habitat": "已就位的基础",
+      "tasks": [
+        { "id": "codebase", "title": "三层代码就位", "desc": "前端 Vue3 / 后端 Spring Boot / AI 服务 FastAPI", "xp": 20, "done": true },
+        { "id": "train-scripts", "title": "训练脚本就位", "desc": "train/ 下 auto_label、split、train、make_class_names 全套", "xp": 15, "done": true },
+        { "id": "docs", "title": "开发/训练文档就位", "desc": "README、开发流程书、训练操作书", "xp": 10, "done": true }
+      ]
+    },
+    {
+      "id": "prepare", "name": "准备区", "habitat": "数据与训练环境",
+      "tasks": [
+        { "id": "train-machine", "title": "确定训练机器", "desc": "GPU 台式机 / AutoDL / Colab", "xp": 15, "done": true },
+        { "id": "det-dataset", "title": "准备检测数据集", "desc": "有鸟图 + 框标注（单类 bird）", "xp": 30, "done": true },
+        { "id": "cls-dataset", "title": "准备分类数据集", "desc": "top100 鸟种文件夹，每类若干张", "xp": 30, "done": true },
+        { "id": "label-review", "title": "人工抽检检测框标注", "desc": "auto_label 自动标注后逐张抽检", "xp": 20, "done": true }
+      ]
+    },
+    {
+      "id": "train", "name": "训练区", "habitat": "两个模型",
+      "tasks": [
+        { "id": "train-det", "title": "训练检测模型", "desc": "bird_det（单类找鸟框）", "xp": 40, "done": true },
+        { "id": "train-cls", "title": "训练分类模型", "desc": "bird_cls_top100（top100 认种）", "xp": 40, "done": true },
+        { "id": "export-det", "title": "导出检测 ONNX", "desc": "yolo export → bird_det.onnx", "xp": 15, "done": true },
+        { "id": "export-cls", "title": "导出分类 ONNX", "desc": "yolo export → bird_cls_top100.onnx", "xp": 15, "done": true },
+        { "id": "gen-classnames", "title": "生成 class_names.json", "desc": "make_class_names.py 生成 top100 映射", "xp": 15, "done": true }
+      ]
+    },
+    {
+      "id": "integrate", "name": "接入区", "habitat": "真实推理服务",
+      "tasks": [
+        { "id": "place-models", "title": "模型文件放入 models/", "desc": "bird_det.onnx / bird_cls_top100.onnx / class_names.json", "xp": 20, "done": true },
+        { "id": "single-predict", "title": "本机 /predict 单图推理跑通", "desc": "传一张鸟图返回真实物种 + 置信度 + 框", "xp": 30, "done": false },
+        { "id": "empty-predict", "title": "无鸟图返回空验证", "desc": "传无鸟图返回空 detections", "xp": 15, "done": false }
+      ]
+    },
+    {
+      "id": "integrate-full", "name": "联调区", "habitat": "三层联调",
+      "tasks": [
+        { "id": "start-stack", "title": "启动 MySQL + 后端 + AI + 前端", "desc": "docker compose 或手动起三层", "xp": 20, "done": false },
+        { "id": "main-flow", "title": "主链路走通", "desc": "登录 → 上传 → 画框 → 历史记录", "xp": 40, "done": false },
+        { "id": "bbox-align", "title": "框坐标对齐验证", "desc": "前端画框位置与返回坐标一致", "xp": 20, "done": false },
+        { "id": "import-species", "title": "导入鸟种图鉴", "desc": "POST /api/admin/species/import 灌入 top100", "xp": 15, "done": false }
+      ]
+    },
+    {
+      "id": "demo", "name": "演示区", "habitat": "演示与论文",
+      "tasks": [
+        { "id": "demo-materials", "title": "准备三种演示素材", "desc": "无鸟图 / 多鸟图 / 非法文件", "xp": 20, "done": false },
+        { "id": "timing", "title": "实测并记录推理耗时", "desc": "多鸟场景 CPU 推理耗时，答辩前记录", "xp": 15, "done": false },
+        { "id": "conf-policy", "title": "确定置信度口径", "desc": "检测conf × 分类conf 或只用分类conf", "xp": 15, "done": false },
+        { "id": "model-version", "title": "确定 modelVersion", "desc": "self-trained-v1 等版本标识", "xp": 10, "done": false },
+        { "id": "thesis", "title": "撰写论文 / 答辩材料", "desc": "论文正文 + 答辩演示文稿", "xp": 40, "done": false }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "bird-progress-manual-v1";
+  var data = JSON.parse(document.getElementById("progress-data").textContent);
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var manual = {};
+  try { manual = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { manual = {}; }
+
+  function saveManual() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(manual)); } catch (e) {}
+  }
+
+  function flatten() { return data.categories.reduce(function (a, c) { return a.concat(c.tasks); }, []); }
+
+  function isDone(t) { return !!t.done || !!manual[t.id]; }
+
+  function rankFor(pct) {
+    if (pct >= 100) return "鸟类学家";
+    if (pct >= 75) return "资深鸟人";
+    if (pct >= 50) return "观鸟爱好者";
+    if (pct >= 25) return "见习观鸟人";
+    return "观鸟新手";
+  }
+
+  var BADGES = [
+    { id: "first", sym: "◆", name: "破蛋", desc: "记录第一项任务", test: function (s) { return s.doneCount >= 1; } },
+    { id: "quarter", sym: "◗", name: "起步", desc: "完成度达到 25%", test: function (s) { return s.pct >= 25; } },
+    { id: "half", sym: "◖", name: "半程", desc: "完成度达到 50%", test: function (s) { return s.pct >= 50; } },
+    { id: "models", sym: "✦", name: "双模型就位", desc: "检测 + 分类模型都训练完成", test: function (s) { return s.doneIds.train && s.doneIds.cls; } },
+    { id: "stages", sym: "◆", name: "全域覆盖", desc: "每个阶段都至少记录一项", test: function (s) { return s.catsWithProgress === s.catCount; } },
+    { id: "done", sym: "★", name: "大功告成", desc: "完成度达到 100%", test: function (s) { return s.pct >= 100; } }
+  ];
+
+  function compute() {
+    var tasks = flatten();
+    var done = tasks.filter(isDone);
+    var xpTotal = tasks.reduce(function (s, t) { return s + t.xp; }, 0);
+    var xpDone = done.reduce(function (s, t) { return s + t.xp; }, 0);
+    var pct = tasks.length ? Math.round(done.length / tasks.length * 100) : 0;
+    var doneIds = {};
+    tasks.forEach(function (t) { doneIds[t.id] = isDone(t); });
+    var catsWithProgress = data.categories.filter(function (c) { return c.tasks.some(isDone); }).length;
+    return {
+      tasks: tasks, done: done, total: tasks.length,
+      pct: pct, xpTotal: xpTotal, xpDone: xpDone,
+      doneCount: done.length, doneIds: doneIds,
+      catsWithProgress: catsWithProgress, catCount: data.categories.length
+    };
+  }
+
+  function el(id) { return document.getElementById(id); }
+
+  function render() {
+    var s = compute();
+
+    el("pctNum").textContent = s.pct;
+    el("spottedNum").textContent = s.doneCount;
+    el("spottedUnit").textContent = "/ " + s.total;
+    el("rankTitle").textContent = rankFor(s.pct);
+    el("xpText").textContent = s.xpDone + " / " + s.xpTotal + " XP";
+
+    el("migFill").style.width = s.pct + "%";
+    el("migBird").style.left = s.pct + "%";
+    if (s.pct < 100 && s.pct > 0) el("migBird").classList.add("bob");
+
+    renderCategories(s);
+    renderBadges(s);
+  }
+
+  function stampHTML(t) {
+    var date = manual[t.id] ? formatDate(manual[t.id]) : (t.done ? "已就位" : "");
+    var ai = t.done ? '<span class="ai-tag">AI</span>' : "";
+    return '<span class="stamp">已记录 <small>' + date + ai + "</small></span>";
+  }
+
+  function formatDate(ts) {
+    var d = new Date(ts);
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "/" + p(d.getMonth() + 1) + "/" + p(d.getDate());
+  }
+
+  function renderCategories(s) {
+    var html = "";
+    data.categories.forEach(function (cat, i) {
+      var doneCount = cat.tasks.filter(isDone).length;
+      var catPct = Math.round(doneCount / cat.tasks.length * 100);
+      html +=
+        '<section class="category">' +
+          '<div class="category-head">' +
+            '<span class="category-index">' + pad(i + 1) + "</span>" +
+            '<h2 class="category-name">' + cat.name + "</h2>" +
+            '<span class="category-habitat">' + cat.habitat + "</span>" +
+            '<span class="category-progress">' +
+              '<span class="mini"><i style="width:' + catPct + '%"></i></span>' +
+              doneCount + " / " + cat.tasks.length +
+            "</span>" +
+          "</div>" +
+          '<div class="tasks">' + cat.tasks.map(taskHTML).join("") + "</div>" +
+        "</section>";
+    });
+    el("categories").innerHTML = html;
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function taskHTML(t) {
+    var done = isDone(t);
+    return (
+      '<div class="task' + (done ? " is-done" : "") + '" data-id="' + t.id + '" tabindex="0" role="button" aria-pressed="' + done + '">' +
+        '<span class="task-id">No. ' + t.id + "</span>" +
+        '<div class="task-main">' +
+          '<h3 class="task-title">' + t.title + "</h3>" +
+          '<p class="task-desc">' + t.desc + "</p>" +
+        "</div>" +
+        '<div class="task-side">' +
+          '<span class="task-xp">+' + t.xp + " XP</span>" +
+          '<button class="task-check" type="button">记录</button>' +
+        "</div>" +
+        (done ? stampHTML(t) : "") +
+      "</div>"
+    );
+  }
+
+  function renderBadges(s) {
+    var html = BADGES.map(function (b) {
+      var ok = b.test(s);
+      return (
+        '<div class="badge' + (ok ? " unlocked" : "") + '">' +
+          '<span class="sym">' + b.sym + "</span>" +
+          '<span class="name">' + b.name + "</span>" +
+          '<span class="desc">' + b.desc + "</span>" +
+        "</div>"
+      );
+    }).join("");
+    el("badges").innerHTML = html;
+  }
+
+  function burst(x, y) {
+    if (reducedMotion) return;
+    var colors = ["#e6b655", "#7fb98a", "#eae6d8", "#c98f3d", "#97a69a"];
+    for (var i = 0; i < 12; i++) {
+      var p = document.createElement("span");
+      p.className = "confetti";
+      var a = Math.random() * Math.PI * 2;
+      var d = 34 + Math.random() * 64;
+      p.style.setProperty("--dx", Math.cos(a) * d + "px");
+      p.style.setProperty("--dy", Math.sin(a) * d + "px");
+      p.style.background = colors[i % colors.length];
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      document.body.appendChild(p);
+      p.addEventListener("animationend", function () { p.remove(); });
+    }
+  }
+
+  function toggleTask(id, evt) {
+    var t = flatten().filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    if (isDone(t)) {
+      if (t.done) return; // 文件已记录，锁住不能取消
+      delete manual[id]; // 撤销手动记录
+    } else {
+      manual[id] = Date.now();
+      if (evt) burst(evt.clientX, evt.clientY);
+    }
+    saveManual();
+    render();
+  }
+
+  function bindEvents() {
+    el("categories").addEventListener("click", function (e) {
+      var card = e.target.closest(".task");
+      if (!card) return;
+      if (e.target.closest(".task-check")) {
+        toggleTask(card.dataset.id, e);
+        return;
+      }
+      toggleTask(card.dataset.id, e);
+    });
+    el("categories").addEventListener("keydown", function (e) {
+      var card = e.target.closest(".task");
+      if (!card) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleTask(card.dataset.id, null);
+      }
+    });
+  }
+
+  function init() {
+    bindEvents();
+    render();
+    // 初始动画：进度条从 0 走到当前值
+    if (!reducedMotion) {
+      var s = compute();
+      el("migFill").style.transition = "none";
+      el("migBird").style.transition = "none";
+      el("migFill").style.width = "0%";
+      el("migBird").style.left = "0%";
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          el("migFill").style.transition = "";
+          el("migBird").style.transition = "";
+          el("migFill").style.width = s.pct + "%";
+          el("migBird").style.left = s.pct + "%";
+        });
+      });
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
