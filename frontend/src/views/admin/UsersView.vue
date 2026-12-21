@@ -2,6 +2,11 @@
   <section class="page">
     <PageHeader title="用户" description="查看账号，并启用或禁用普通用户。不能禁用当前登录的管理员。" />
     <div class="panel">
+      <form class="filters" @submit.prevent="applySearch">
+        <input v-model="keywordInput" type="search" placeholder="用户名" aria-label="按用户名搜索" />
+        <button class="btn" type="submit">搜索</button>
+        <button class="btn secondary" type="button" @click="resetSearch">重置</button>
+      </form>
       <p v-if="error" class="message error">{{ error }}</p>
       <p v-if="loading" class="empty">正在读取用户。</p>
       <p v-else-if="users.length === 0 && !error" class="empty">还没有用户。</p>
@@ -71,6 +76,8 @@ const total = ref(0)
 const loading = ref(false)
 const actingId = ref(null)
 const error = ref('')
+const keyword = ref('')
+const keywordInput = ref('')
 
 function isCurrentAccount(user) {
   return user.username && user.username === auth.user?.username
@@ -80,7 +87,7 @@ async function load({ quiet = false } = {}) {
   if (!quiet) loading.value = true
   error.value = ''
   try {
-    const body = await listUsers(page.value, 20)
+    const body = await listUsers({ page: page.value, size: 20, username: keyword.value || undefined })
     const data = body.data || {}
     const pages = data.totalPages || 0
     if (page.value > 0 && page.value >= pages) {
@@ -120,6 +127,19 @@ async function toggle(user) {
 function changePage(next) {
   if (actingId.value !== null || next === page.value) return
   page.value = next
+  load()
+}
+
+function applySearch() {
+  keyword.value = keywordInput.value.trim()
+  page.value = 0
+  load()
+}
+
+function resetSearch() {
+  keywordInput.value = ''
+  keyword.value = ''
+  page.value = 0
   load()
 }
 

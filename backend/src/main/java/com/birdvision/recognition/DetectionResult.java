@@ -33,6 +33,12 @@ public class DetectionResult {
     @Column(nullable = false, precision = 7, scale = 6)
     private BigDecimal confidence;
 
+    @Column(name = "det_conf", precision = 7, scale = 6)
+    private BigDecimal detConf;
+
+    @Column(name = "cls_conf", precision = 7, scale = 6)
+    private BigDecimal clsConf;
+
     @Column(nullable = false, precision = 12, scale = 4)
     private BigDecimal x1;
 
@@ -75,6 +81,22 @@ public class DetectionResult {
 
     public void setConfidence(BigDecimal confidence) {
         this.confidence = confidence;
+    }
+
+    public BigDecimal getDetConf() {
+        return detConf;
+    }
+
+    public void setDetConf(BigDecimal detConf) {
+        this.detConf = detConf;
+    }
+
+    public BigDecimal getClsConf() {
+        return clsConf;
+    }
+
+    public void setClsConf(BigDecimal clsConf) {
+        this.clsConf = clsConf;
     }
 
     public BigDecimal getX1() {

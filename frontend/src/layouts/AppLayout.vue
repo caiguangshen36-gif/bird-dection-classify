@@ -19,6 +19,8 @@
         <router-link class="nav-link" to="/admin/users">用户</router-link>
         <router-link class="nav-link" to="/admin/records">全部记录</router-link>
         <router-link class="nav-link" to="/admin/species">图鉴管理</router-link>
+        <router-link class="nav-link" to="/admin/stats">全局统计</router-link>
+        <router-link class="nav-link" to="/admin/operation-logs">操作日志</router-link>
       </nav>
 
       <div class="sidebar-foot">

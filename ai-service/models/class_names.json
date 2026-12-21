@@ -4,699 +4,799 @@
     "folder": "Aves10963",
     "cn": "斑头鸺鹠",
     "sn": "Glaucidium cuculoides",
-    "common_name": "Asian Barred Owlet"
+    "common_name": "Asian Barred Owlet",
+    "description": "This small owl has brownish-red horizontal bars"
   },
   {
     "index": 1,
     "folder": "Aves1100",
     "cn": "山斑鸠",
     "sn": "Streptopelia orientalis",
-    "common_name": "Oriental Turtle-Dove"
+    "common_name": "Oriental Turtle-Dove",
+    "description": "Black white neck stripe and scale marks"
   },
   {
     "index": 2,
     "folder": "Aves11326",
     "cn": "大滨鹬",
     "sn": "Calidris tenuirostris",
-    "common_name": "Great Knot"
+    "common_name": "Great Knot",
+    "description": "Very rare visitor to Alaska's coasts"
   },
   {
     "index": 3,
     "folder": "Aves11327",
     "cn": "红颈滨鹬",
     "sn": "Calidris ruficollis",
-    "common_name": "Red-necked Stint"
+    "common_name": "Red-necked Stint",
+    "description": "It breeds in Siberia and winters in Asia"
   },
   {
     "index": 4,
     "folder": "Aves11330",
     "cn": "黑腹滨鹬",
     "sn": "Calidris alpina",
-    "common_name": "Dunlin"
+    "common_name": "Dunlin",
+    "description": "It forms huge flocks on both US coasts in winter"
   },
   {
     "index": 5,
     "folder": "Aves11332",
     "cn": "弯嘴滨鹬",
     "sn": "Calidris ferruginea",
-    "common_name": "Curlew Sandpiper"
+    "common_name": "Curlew Sandpiper",
+    "description": "It migrates through Alaska and Atlantic coast"
   },
   {
     "index": 6,
     "folder": "Aves11350",
     "cn": "青脚鹬",
     "sn": "Tringa nebularia",
-    "common_name": "Common Greenshank"
+    "common_name": "Common Greenshank",
+    "description": "It visits Alaska and East Coast as a stray"
   },
   {
     "index": 7,
     "folder": "Aves11351",
     "cn": "红脚鹬",
     "sn": "Tringa totanus",
-    "common_name": "Common Redshank"
+    "common_name": "Common Redshank",
+    "description": "Extreme rarity in North America"
   },
   {
     "index": 8,
     "folder": "Aves11352",
     "cn": "泽鹬",
     "sn": "Tringa stagnatilis",
-    "common_name": "Marsh Sandpiper"
+    "common_name": "Marsh Sandpiper",
+    "description": "To Alaska from Eurasian breeding grounds"
   },
   {
     "index": 9,
     "folder": "Aves11353",
     "cn": "鹤鹬",
     "sn": "Tringa erythropus",
-    "common_name": "Spotted Redshank"
+    "common_name": "Spotted Redshank",
+    "description": "It turns black with spots in breeding season"
   },
   {
     "index": 10,
     "folder": "Aves11354",
     "cn": "白腰草鹬",
     "sn": "Tringa ochropus",
-    "common_name": "Green Sandpiper"
+    "common_name": "Green Sandpiper",
+    "description": "It bobs its tail and lives in Eurasian marshes"
   },
   {
     "index": 11,
     "folder": "Aves11355",
     "cn": "林鹬",
     "sn": "Tringa glareola",
-    "common_name": "Wood Sandpiper"
+    "common_name": "Wood Sandpiper",
+    "description": "It nests in wooded bogs and visits Alaska"
   },
   {
     "index": 12,
     "folder": "Aves11363",
     "cn": "白腰杓鹬",
     "sn": "Numenius arquata",
-    "common_name": "Eurasian Curlew"
+    "common_name": "Eurasian Curlew",
+    "description": "Rare stray to northeast North America"
   },
   {
     "index": 13,
     "folder": "Aves11367",
     "cn": "中杓鹬",
     "sn": "Numenius phaeopus",
-    "common_name": "Eurasian Whimbrel"
+    "common_name": "Eurasian Whimbrel",
+    "description": "It visits Alaska occasionally during migration"
   },
   {
     "index": 14,
     "folder": "Aves11390",
     "cn": "扇尾沙锥",
     "sn": "Gallinago gallinago",
-    "common_name": "Common Snipe"
+    "common_name": "Common Snipe",
+    "description": "Eurasian bird and rare stray to Alaska"
   },
   {
     "index": 15,
     "folder": "Aves11402",
     "cn": "翻石鹬",
     "sn": "Arenaria interpres",
-    "common_name": "Ruddy Turnstone"
+    "common_name": "Ruddy Turnstone",
+    "description": "It flips stones to find crabs and small insects"
   },
   {
     "index": 16,
     "folder": "Aves11405",
     "cn": "黑尾塍鹬",
     "sn": "Limosa limosa",
-    "common_name": "Black-tailed Godwit"
+    "common_name": "Black-tailed Godwit",
+    "description": "Rare visitor to Alaskan wetlands"
   },
   {
     "index": 17,
     "folder": "Aves11423",
     "cn": "矶鹬",
     "sn": "Actitis hypoleucos",
-    "common_name": "Common Sandpiper"
+    "common_name": "Common Sandpiper",
+    "description": "It teeters and flies low over water bodies"
   },
   {
     "index": 18,
     "folder": "Aves11562",
     "cn": "红嘴鸥",
     "sn": "Chroicocephalus ridibundus",
-    "common_name": "Black-headed Gull"
+    "common_name": "Black-headed Gull",
+    "description": "Called water pigeon in China"
   },
   {
     "index": 19,
     "folder": "Aves11668",
     "cn": "灰斑鸻",
     "sn": "Pluvialis squatarola",
-    "common_name": "Grey Plover"
+    "common_name": "Grey Plover",
+    "description": "Black axillary feathers visible in flight"
   },
   {
     "index": 20,
     "folder": "Aves11670",
     "cn": "金斑鸻",
     "sn": "Pluvialis fulva",
-    "common_name": "Pacific Golden-Plover"
+    "common_name": "Pacific Golden-Plover",
+    "description": "It winters as far as Hawaii and Australia"
   },
   {
     "index": 21,
     "folder": "Aves11673",
     "cn": "环颈鸻",
     "sn": "Anarhynchus alexandrinus",
-    "common_name": "Kentish Plover"
+    "common_name": "Kentish Plover",
+    "description": "Rare visitor to North American regions"
   },
   {
     "index": 22,
     "folder": "Aves11676",
     "cn": "铁嘴沙鸻",
     "sn": "Anarhynchus leschenaultii",
-    "common_name": "Greater Sand-Plover"
+    "common_name": "Greater Sand-Plover",
+    "description": "Very rare stray to Alaska"
   },
   {
     "index": 23,
     "folder": "Aves11695",
     "cn": "蒙古沙鸻",
     "sn": "Anarhynchus mongolus",
-    "common_name": "Siberian Sand-Plover"
+    "common_name": "Siberian Sand-Plover",
+    "description": "It migrates through western Alaska"
   },
   {
     "index": 24,
     "folder": "Aves11706",
     "cn": "金眶鸻",
     "sn": "Thinornis dubius",
-    "common_name": "Little Ringed Plover"
+    "common_name": "Little Ringed Plover",
+    "description": "Very rare visitor to Alaska"
   },
   {
     "index": 25,
     "folder": "Aves11812",
     "cn": "黑翅长脚鹬",
     "sn": "Himantopus himantopus",
-    "common_name": "Black-winged Stilt"
+    "common_name": "Black-winged Stilt",
+    "description": "It has long pink legs and wades in shallow water"
   },
   {
     "index": 26,
     "folder": "Aves11818",
     "cn": "反嘴鹬",
     "sn": "Recurvirostra avosetta",
-    "common_name": "Pied Avocet"
+    "common_name": "Pied Avocet",
+    "description": "This avocet has a distinctive upward-curving beak"
   },
   {
     "index": 27,
     "folder": "Aves11866",
     "cn": "小䴙䴘",
     "sn": "Tachybaptus ruficollis",
-    "common_name": "Little Grebe"
+    "common_name": "Little Grebe",
+    "description": "This fluffy bird is nicknamed water gourd"
   },
   {
     "index": 28,
     "folder": "Aves12079",
     "cn": "黑脸琵鹭",
     "sn": "Platalea minor",
-    "common_name": "Black-faced Spoonbill"
+    "common_name": "Black-faced Spoonbill",
+    "description": "Endangered flat spoon-shaped bill"
   },
   {
     "index": 29,
     "folder": "Aves12081",
     "cn": "白琵鹭",
     "sn": "Platalea leucorodia",
-    "common_name": "Eurasian Spoonbill"
+    "common_name": "Eurasian Spoonbill",
+    "description": "This spoonbill has a yellow-tipped black bill"
   },
   {
     "index": 30,
     "folder": "Aves12151",
     "cn": "白鹭",
     "sn": "Egretta garzetta",
-    "common_name": "Little Egret"
+    "common_name": "Little Egret",
+    "description": "It visits US East Coast more often now"
   },
   {
     "index": 31,
     "folder": "Aves12166",
     "cn": "苍鹭",
     "sn": "Ardea cinerea",
-    "common_name": "Grey Heron"
+    "common_name": "Grey Heron",
+    "description": "It strays to Canadian coasts a few times"
   },
   {
     "index": 32,
     "folder": "Aves12173",
     "cn": "大白鹭",
     "sn": "Ardea alba",
-    "common_name": "Great Egret"
+    "common_name": "Great Egret",
+    "description": "It inspired the founding of Audubon Society"
   },
   {
     "index": 33,
     "folder": "Aves12182",
     "cn": "牛背鹭",
     "sn": "Ardea coromanda",
-    "common_name": "Eastern Cattle-Egret"
+    "common_name": "Eastern Cattle-Egret",
+    "description": "It visits Aleutian Islands as a stray"
   },
   {
     "index": 34,
     "folder": "Aves12186",
     "cn": "夜鹭",
     "sn": "Nycticorax nycticorax",
-    "common_name": "Black-crowned Night Heron"
+    "common_name": "Black-crowned Night Heron",
+    "description": "It nests in colonies across US states"
   },
   {
     "index": 35,
     "folder": "Aves12189",
     "cn": "池鹭",
     "sn": "Ardeola bacchus",
-    "common_name": "Chinese Pond-Heron"
+    "common_name": "Chinese Pond-Heron",
+    "description": "Very rare stray to Alaska"
   },
   {
     "index": 36,
     "folder": "Aves122",
     "cn": "白骨顶",
     "sn": "Fulica atra",
-    "common_name": "Eurasian Coot"
+    "common_name": "Eurasian Coot",
+    "description": "All black with a white bill and shield"
   },
   {
     "index": 37,
     "folder": "Aves12309",
     "cn": "红隼",
     "sn": "Falco tinnunculus",
-    "common_name": "Eurasian Kestrel"
+    "common_name": "Eurasian Kestrel",
+    "description": "Very rare stray to US and Alaska"
   },
   {
     "index": 38,
     "folder": "Aves12744",
     "cn": "黑鸢",
     "sn": "Milvus migrans",
-    "common_name": "Black Kite"
+    "common_name": "Black Kite",
+    "description": "Very rare visitor to Alaska"
   },
   {
     "index": 39,
     "folder": "Aves12959",
     "cn": "普通鸬鹚",
     "sn": "Phalacrocorax carbo",
-    "common_name": "Great Cormorant"
+    "common_name": "Great Cormorant",
+    "description": "It spreads wings to dry feathers fully"
   },
   {
     "index": 40,
     "folder": "Aves13157",
     "cn": "戴胜",
     "sn": "Upupa epops",
-    "common_name": "Common Hoopoe"
+    "common_name": "Common Hoopoe",
+    "description": "Israel's national bird with a crown"
   },
   {
     "index": 41,
     "folder": "Aves1385",
     "cn": "珠颈斑鸠",
     "sn": "Spilopelia chinensis",
-    "common_name": "Spotted Dove"
+    "common_name": "Spotted Dove",
+    "description": "Black white neck spots and red legs"
   },
   {
     "index": 42,
     "folder": "Aves1491",
     "cn": "绿头鸭",
     "sn": "Anas platyrhynchos",
-    "common_name": "Mallard"
+    "common_name": "Mallard",
+    "description": "Male has a glossy green head and white neck ring"
   },
   {
     "index": 43,
     "folder": "Aves1492",
     "cn": "针尾鸭",
     "sn": "Anas acuta",
-    "common_name": "Northern Pintail"
+    "common_name": "Northern Pintail",
+    "description": "Elegant long neck chocolate head white stripe"
   },
   {
     "index": 44,
     "folder": "Aves1493",
     "cn": "绿翅鸭",
     "sn": "Anas crecca",
-    "common_name": "Green-winged Teal"
+    "common_name": "Green-winged Teal",
+    "description": "Small with green speculum male green eye stripe"
   },
   {
     "index": 45,
     "folder": "Aves1513",
     "cn": "斑嘴鸭",
     "sn": "Anas zonorhyncha",
-    "common_name": "Eastern Spot-billed Duck"
+    "common_name": "Eastern Spot-billed Duck",
+    "description": "Yellow bill with a black spot large"
   },
   {
     "index": 46,
     "folder": "Aves1596",
     "cn": "红头潜鸭",
     "sn": "Aythya ferina",
-    "common_name": "Common Pochard"
+    "common_name": "Common Pochard",
+    "description": "Male rust head grey body brown female"
   },
   {
     "index": 47,
     "folder": "Aves1597",
     "cn": "凤头潜鸭",
     "sn": "Aythya fuligula",
-    "common_name": "Tufted Duck"
+    "common_name": "Tufted Duck",
+    "description": "Male black white blue grey bill crested"
   },
   {
     "index": 48,
     "folder": "Aves1730",
     "cn": "罗纹鸭",
     "sn": "Mareca falcata",
-    "common_name": "Falcated Duck"
+    "common_name": "Falcated Duck",
+    "description": "Reddish head black breast grey body"
   },
   {
     "index": 49,
     "folder": "Aves1731",
     "cn": "赤颈鸭",
     "sn": "Mareca penelope",
-    "common_name": "Eurasian Wigeon"
+    "common_name": "Eurasian Wigeon",
+    "description": "Reddish head sloping bill black breast"
   },
   {
     "index": 50,
     "folder": "Aves1782",
     "cn": "白眉鸭",
     "sn": "Spatula querquedula",
-    "common_name": "Garganey"
+    "common_name": "Garganey",
+    "description": "White bill ring peaked head grey sides"
   },
   {
     "index": 51,
     "folder": "Aves1791",
     "cn": "琵嘴鸭",
     "sn": "Spatula clypeata",
-    "common_name": "Northern Shoveler"
+    "common_name": "Northern Shoveler",
+    "description": "All black male yellow bill knob"
   },
   {
     "index": 52,
     "folder": "Aves183",
     "cn": "黑水鸡",
     "sn": "Gallinula chloropus",
-    "common_name": "Common Moorhen"
+    "common_name": "Common Moorhen",
+    "description": "This bird has a red bill with a yellow tip"
   },
   {
     "index": 53,
     "folder": "Aves1892",
     "cn": "红头长尾山雀",
     "sn": "Aegithalos concinnus",
-    "common_name": "Black-throated Tit"
+    "common_name": "Black-throated Tit",
+    "description": "This tiny bird has a black throat and orange head"
   },
   {
     "index": 54,
     "folder": "Aves2110",
     "cn": "纯色山鹪莺",
     "sn": "Prinia inornata",
-    "common_name": "Plain Prinia"
+    "common_name": "Plain Prinia",
+    "description": "White supercilium and pale buff below"
   },
   {
     "index": 55,
     "folder": "Aves2114",
     "cn": "黄腹山鹪莺",
     "sn": "Prinia flaviventris",
-    "common_name": "Yellow-bellied Prinia"
+    "common_name": "Yellow-bellied Prinia",
+    "description": "Grey head and bright yellow belly"
   },
   {
     "index": 56,
     "folder": "Aves2178",
     "cn": "长尾缝叶莺",
     "sn": "Orthotomus sutorius",
-    "common_name": "Common Tailorbird"
+    "common_name": "Common Tailorbird",
+    "description": "This bird sews leaves together to make its nest"
   },
   {
     "index": 57,
     "folder": "Aves2284",
     "cn": "大嘴乌鸦",
     "sn": "Corvus macrorhynchos",
-    "common_name": "Large-billed Crow"
+    "common_name": "Large-billed Crow",
+    "description": "Metallic sheen on its plumage"
   },
   {
     "index": 58,
     "folder": "Aves2355",
     "cn": "喜鹊",
     "sn": "Pica serica",
-    "common_name": "Oriental Magpie"
+    "common_name": "Oriental Magpie",
+    "description": "Black-white plumage and a long tail"
   },
   {
     "index": 59,
     "folder": "Aves2367",
     "cn": "灰喜鹊",
     "sn": "Cyanopica cyanus",
-    "common_name": "Azure-winged Magpie"
+    "common_name": "Azure-winged Magpie",
+    "description": "Black crown blue wings China"
   },
   {
     "index": 60,
     "folder": "Aves2374",
     "cn": "红嘴蓝鹊",
     "sn": "Urocissa erythroryncha",
-    "common_name": "Red-billed Blue-Magpie"
+    "common_name": "Red-billed Blue-Magpie",
+    "description": "Red bill and extremely long tail"
   },
   {
     "index": 61,
     "folder": "Aves3225",
     "cn": "家燕",
     "sn": "Hirundo rustica",
-    "common_name": "Barn Swallow"
+    "common_name": "Barn Swallow",
+    "description": "Grey long neck legs yellow bill"
   },
   {
     "index": 62,
     "folder": "Aves3468",
     "cn": "红尾伯劳",
     "sn": "Lanius cristatus",
-    "common_name": "Brown Shrike"
+    "common_name": "Brown Shrike",
+    "description": "Small grey brown barred underparts"
   },
   {
     "index": 63,
     "folder": "Aves3472",
     "cn": "棕背伯劳",
     "sn": "Lanius schach",
-    "common_name": "Long-tailed Shrike"
+    "common_name": "Long-tailed Shrike",
+    "description": "Black eye stripe and long black tail"
   },
   {
     "index": 64,
     "folder": "Aves3856",
     "cn": "红胁蓝尾鸲",
     "sn": "Tarsiger cyanurus",
-    "common_name": "Red-flanked Bluetail"
+    "common_name": "Red-flanked Bluetail",
+    "description": "Grey face brown barred tail"
   },
   {
     "index": 65,
     "folder": "Aves3890",
     "cn": "北红尾鸲",
     "sn": "Phoenicurus auroreus",
-    "common_name": "Daurian Redstart"
+    "common_name": "Daurian Redstart",
+    "description": "Male has grey crown black face and orange below"
   },
   {
     "index": 66,
     "folder": "Aves3993",
     "cn": "白腰鹊鸲",
     "sn": "Copsychus malabaricus",
-    "common_name": "White-rumped Shama"
+    "common_name": "White-rumped Shama",
+    "description": "Songbird with white rump and melodious call"
   },
   {
     "index": 67,
     "folder": "Aves3994",
     "cn": "鹊鸲",
     "sn": "Copsychus saularis",
-    "common_name": "Oriental Magpie-Robin"
+    "common_name": "Oriental Magpie-Robin",
+    "description": "Male has black upperparts with white wing patches"
   },
   {
     "index": 68,
     "folder": "Aves4238",
     "cn": "叉尾太阳鸟",
     "sn": "Aethopyga christinae",
-    "common_name": "Fork-tailed Sunbird"
+    "common_name": "Fork-tailed Sunbird",
+    "description": "Male has a forked tail and metallic green head"
   },
   {
     "index": 69,
     "folder": "Aves4383",
     "cn": "欧亚大山雀",
     "sn": "Parus major",
-    "common_name": "Great Tit"
+    "common_name": "Great Tit",
+    "description": "Large tit with black head and yellow belly"
   },
   {
     "index": 70,
     "folder": "Aves4463",
     "cn": "麻雀",
     "sn": "Passer montanus",
-    "common_name": "Eurasian Tree Sparrow"
+    "common_name": "Eurasian Tree Sparrow",
+    "description": "Chestnut crown and black cheek patch"
   },
   {
     "index": 71,
     "folder": "Aves46",
     "cn": "白胸苦恶鸟",
     "sn": "Amaurornis phoenicurus",
-    "common_name": "White-breasted Waterhen"
+    "common_name": "White-breasted Waterhen",
+    "description": "This rail has a white breast and red undertail"
   },
   {
     "index": 72,
     "folder": "Aves4777",
     "cn": "红耳鹎",
     "sn": "Pycnonotus jocosus",
-    "common_name": "Red-whiskered Bulbul"
+    "common_name": "Red-whiskered Bulbul",
+    "description": "White grey back large bill"
   },
   {
     "index": 73,
     "folder": "Aves4792",
     "cn": "白头鹎",
     "sn": "Pycnonotus sinensis",
-    "common_name": "Light-vented Bulbul"
+    "common_name": "Light-vented Bulbul",
+    "description": "This bulbul has a black crown and white nape"
   },
   {
     "index": 74,
     "folder": "Aves4795",
     "cn": "白喉红臀鹎",
     "sn": "Pycnonotus aurigaster",
-    "common_name": "Sooty-headed Bulbul"
+    "common_name": "Sooty-headed Bulbul",
+    "description": "This bulbul has a dark head and blood-red belly"
   },
   {
     "index": 75,
     "folder": "Aves4856",
     "cn": "领雀嘴鹎",
     "sn": "Spizixos semitorques",
-    "common_name": "Collared Finchbill"
+    "common_name": "Collared Finchbill",
+    "description": "This bulbul has a black head with a white collar"
   },
   {
     "index": 76,
     "folder": "Aves5071",
     "cn": "八哥",
     "sn": "Acridotheres cristatellus",
-    "common_name": "Crested Myna"
+    "common_name": "Crested Myna",
+    "description": "This myna has a crest and white wing patches"
   },
   {
     "index": 77,
     "folder": "Aves5173",
     "cn": "黑领椋鸟",
     "sn": "Gracupica nigricollis",
-    "common_name": "Black-collared Starling"
+    "common_name": "Black-collared Starling",
+    "description": "White head with a black collar"
   },
   {
     "index": 78,
     "folder": "Aves5190",
     "cn": "丝光椋鸟",
     "sn": "Spodiopsar sericeus",
-    "common_name": "Red-billed Starling"
+    "common_name": "Red-billed Starling",
+    "description": "This starling is endemic to China with a red bill"
   },
   {
     "index": 79,
     "folder": "Aves5191",
     "cn": "灰椋鸟",
     "sn": "Spodiopsar cineraceus",
-    "common_name": "White-cheeked Starling"
+    "common_name": "White-cheeked Starling",
+    "description": "Heart shaped face long legs dark eyes"
   },
   {
     "index": 80,
     "folder": "Aves5730",
     "cn": "乌鸫",
     "sn": "Turdus mandarinus",
-    "common_name": "Chinese Blackbird"
+    "common_name": "Chinese Blackbird",
+    "description": "Male is entirely black with an orange-yellow bill"
   },
   {
     "index": 81,
     "folder": "Aves6008",
     "cn": "暗绿绣眼鸟",
     "sn": "Zosterops simplex",
-    "common_name": "Swinhoe's White-eye"
+    "common_name": "Swinhoe's White-eye",
+    "description": "Small black white red crown male"
   },
   {
     "index": 82,
     "folder": "Aves652",
     "cn": "小鸦鹃",
     "sn": "Centropus bengalensis",
-    "common_name": "Lesser Coucal"
+    "common_name": "Lesser Coucal",
+    "description": "Adult has chestnut wings and dark eyes"
   },
   {
     "index": 83,
     "folder": "Aves6591",
     "cn": "发冠卷尾",
     "sn": "Dicrurus hottentottus",
-    "common_name": "Hair-crested Drongo"
+    "common_name": "Hair-crested Drongo",
+    "description": "Metallic blue-green sheen and rectangular tail"
   },
   {
     "index": 84,
     "folder": "Aves6599",
     "cn": "黑卷尾",
     "sn": "Dicrurus macrocercus",
-    "common_name": "Black Drongo"
+    "common_name": "Black Drongo",
+    "description": "Deeply forked tail and all-black body"
   },
   {
     "index": 85,
     "folder": "Aves663",
     "cn": "褐翅鸦鹃",
     "sn": "Centropus sinensis",
-    "common_name": "Greater Coucal"
+    "common_name": "Greater Coucal",
+    "description": "Chestnut wings and black body"
   },
   {
     "index": 86,
     "folder": "Aves6641",
     "cn": "白腰文鸟",
     "sn": "Lonchura striata",
-    "common_name": "White-rumped Munia"
+    "common_name": "White-rumped Munia",
+    "description": "This munia has a white belly and rump"
   },
   {
     "index": 87,
     "folder": "Aves6645",
     "cn": "斑文鸟",
     "sn": "Lonchura punctulata",
-    "common_name": "Scaly-breasted Munia"
+    "common_name": "Scaly-breasted Munia",
+    "description": "Bright red head black white"
   },
   {
     "index": 88,
     "folder": "Aves6968",
     "cn": "灰鹡鸰",
     "sn": "Motacilla cinerea",
-    "common_name": "Grey Wagtail"
+    "common_name": "Grey Wagtail",
+    "description": "Black white ivory bill"
   },
   {
     "index": 89,
     "folder": "Aves6969",
     "cn": "白鹡鸰",
     "sn": "Motacilla alba",
-    "common_name": "White Wagtail"
+    "common_name": "White Wagtail",
+    "description": "Small black white red crown"
   },
   {
     "index": 90,
     "folder": "Aves721",
     "cn": "噪鹃",
     "sn": "Eudynamys scolopaceus",
-    "common_name": "Asian Koel"
+    "common_name": "Asian Koel",
+    "description": "Male is glossy black with a pale green bill"
   },
   {
     "index": 91,
     "folder": "Aves728",
     "cn": "大杜鹃",
     "sn": "Cuculus canorus",
-    "common_name": "Common Cuckoo"
+    "common_name": "Common Cuckoo",
+    "description": "Grey with long tail and brood parasitic"
   },
   {
     "index": 92,
     "folder": "Aves8634",
     "cn": "褐柳莺",
     "sn": "Phylloscopus fuscatus",
-    "common_name": "Dusky Warbler"
+    "common_name": "Dusky Warbler",
+    "description": "Grey black cap male brown cap female"
   },
   {
     "index": 93,
     "folder": "Aves8651",
     "cn": "黄腰柳莺",
     "sn": "Phylloscopus proregulus",
-    "common_name": "Pallas's Leaf Warbler"
+    "common_name": "Pallas's Leaf Warbler",
+    "description": "Grey black cap white nape spot"
   },
   {
     "index": 94,
     "folder": "Aves909",
     "cn": "普通翠鸟",
     "sn": "Alcedo atthis",
-    "common_name": "Common Kingfisher"
+    "common_name": "Common Kingfisher",
+    "description": "Orange below and blue back"
   },
   {
     "index": 95,
     "folder": "Aves948",
     "cn": "斑鱼狗",
     "sn": "Ceryle rudis",
-    "common_name": "Pied Kingfisher"
+    "common_name": "Pied Kingfisher",
+    "description": "Males have two black breast bands females one"
   },
   {
     "index": 96,
     "folder": "Aves967",
     "cn": "白胸翡翠",
     "sn": "Halcyon smyrnensis",
-    "common_name": "White-throated Kingfisher"
+    "common_name": "White-throated Kingfisher",
+    "description": "It has white throat blue wings"
   },
   {
     "index": 97,
     "folder": "Aves9755",
     "cn": "画眉",
     "sn": "Garrulax canorus",
-    "common_name": "Chinese Hwamei"
+    "common_name": "Chinese Hwamei",
+    "description": "Asian cage bird introduced to Hawaii"
   },
   {
     "index": 98,
     "folder": "Aves9851",
     "cn": "黑脸噪鹛",
     "sn": "Pterorhinus perspicillatus",
-    "common_name": "Masked Laughingthrush"
+    "common_name": "Masked Laughingthrush",
+    "description": "Distinctive black eye mask"
   },
   {
     "index": 99,
     "folder": "Aves9852",
     "cn": "白颊噪鹛",
     "sn": "Pterorhinus sannio",
-    "common_name": "White-browed Laughingthrush"
+    "common_name": "White-browed Laughingthrush",
+    "description": "Buff white facial markings common in lowlands"
   }
 ]

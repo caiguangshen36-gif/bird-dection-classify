@@ -36,6 +36,8 @@ class Detection(BaseModel):
     classId: int
     speciesName: str
     confidence: float = Field(ge=0, le=1)
+    detConf: float = Field(ge=0, le=1)
+    clsConf: float = Field(ge=0, le=1)
     bbox: BoundingBox
 
 
@@ -65,6 +67,9 @@ def model_info():
         {
             "classId": c.get("index", i),
             "speciesName": c.get("cn") or c.get("common_name") or c.get("folder", "?"),
+            "englishName": c.get("common_name"),
+            "scientificName": c.get("sn"),
+            "description": c.get("description"),
         }
         for i, c in enumerate(engine.class_names)
     ]

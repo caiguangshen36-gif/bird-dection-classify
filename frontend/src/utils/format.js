@@ -2,6 +2,7 @@ const STATUS_LABELS = {
   SUCCESS: '成功',
   FAILED: '失败',
   PROCESSING: '处理中',
+  PENDING: '待处理',
 }
 
 export function statusLabel(status) {
@@ -25,6 +26,7 @@ export function formatTime(value) {
 }
 
 export function formatConfidence(value) {
+  if (value === null || value === undefined || value === '') return '—'
   const number = Number(value)
   if (!Number.isFinite(number)) return '—'
   return `${Math.round(number * 1000) / 10}%`

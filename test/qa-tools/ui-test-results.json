@@ -1,0 +1,211 @@
+{
+  "launchMode": "direct",
+  "pass": 40,
+  "fail": 0,
+  "results": [
+    {
+      "name": "登录页加载",
+      "status": "PASS",
+      "detail": "title=登录 · 鸟类检测与识别"
+    },
+    {
+      "name": "空表单提交被阻止",
+      "status": "PASS",
+      "detail": "invalid inputs=2"
+    },
+    {
+      "name": "错误密码提示",
+      "status": "PASS",
+      "detail": "用户名或密码错误"
+    },
+    {
+      "name": "admin 登录成功跳转",
+      "status": "PASS",
+      "detail": "http://localhost:5173/recognize"
+    },
+    {
+      "name": "刷新保持登录态",
+      "status": "PASS",
+      "detail": "http://localhost:5173/recognize"
+    },
+    {
+      "name": "页面走查 记录",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "页面走查 图鉴",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "页面走查 统计",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "页面走查 账号",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "页面走查 用户",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "页面走查 全部记录",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "页面走查 图鉴管理",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "页面走查 全局统计",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "页面走查 操作日志",
+      "status": "PASS",
+      "detail": "h1=true overflow=false scrollW=1440/1440"
+    },
+    {
+      "name": "图鉴搜索",
+      "status": "PASS",
+      "detail": "rows=2"
+    },
+    {
+      "name": "图鉴详情页",
+      "status": "PASS",
+      "detail": "h2=白鹭"
+    },
+    {
+      "name": "统计页数据渲染",
+      "status": "PASS",
+      "detail": "22 / 22 / 0 / 1177.5 ms"
+    },
+    {
+      "name": "统计切换月度粒度",
+      "status": "PASS",
+      "detail": "clicked 月"
+    },
+    {
+      "name": "修改密码校验（不实际改密）",
+      "status": "PASS",
+      "detail": "原密码不正确 / 新密码不能与原密码相同"
+    },
+    {
+      "name": "伪造图片前端报错",
+      "status": "PASS",
+      "detail": "上传文件不是有效图片"
+    },
+    {
+      "name": "超过10MB前端拦截",
+      "status": "PASS",
+      "detail": "图片不能超过 10 MB"
+    },
+    {
+      "name": "选择图片预览",
+      "status": "PASS",
+      "detail": "IMG_20261215064928_002.JPG 原图 3840 × 2160 像素，框的坐标使用这组尺寸。"
+    },
+    {
+      "name": "识别主流程",
+      "status": "PASS",
+      "detail": "耗时=3075ms 结果=IMG_20261215064928_002.JPG|成功|2015 ms|self-trained-v1 检测数=1 画布=3840x2160 painted=true"
+    },
+    {
+      "name": "记录详情页",
+      "status": "PASS",
+      "detail": "url=/records/25 检测行=1 原图=true"
+    },
+    {
+      "name": "记录列表",
+      "status": "PASS",
+      "detail": "首行: IMG_20261215064928_002.JPG 成功 1 2015 ms 2026-12-21 14:30 详情"
+    },
+    {
+      "name": "从列表进入详情",
+      "status": "PASS",
+      "detail": "http://localhost:5173/records/25"
+    },
+    {
+      "name": "后台禁用用户",
+      "status": "PASS",
+      "detail": "confirm=确定禁用 qatester_210745？ row=qatester_210745 QA测试员 普通用户 禁用 2026-12-21 14:23 2026-12-21 14:23 启用"
+    },
+    {
+      "name": "后台重新启用用户",
+      "status": "PASS",
+      "detail": "qatester_210745 QA测试员 普通用户 启用 2026-12-21 14:23 2026-12-21 14:23 禁用"
+    },
+    {
+      "name": "后台记录按用户名筛选",
+      "status": "PASS",
+      "detail": "rows=10"
+    },
+    {
+      "name": "图鉴一致性检查",
+      "status": "PASS",
+      "detail": "已触发并截图"
+    },
+    {
+      "name": "导入模型类别按钮",
+      "status": "PASS",
+      "detail": "已触发"
+    },
+    {
+      "name": "新增鸟种重复编号校验",
+      "status": "PASS",
+      "detail": "类别编号已存在"
+    },
+    {
+      "name": "操作日志列表",
+      "status": "PASS",
+      "detail": "rows=19"
+    },
+    {
+      "name": "未登录访问重定向",
+      "status": "PASS",
+      "detail": "http://localhost:5173/login?redirect=/records"
+    },
+    {
+      "name": "注册非法用户名提示",
+      "status": "PASS",
+      "detail": "用户名只能包含字母、数字和下划线"
+    },
+    {
+      "name": "UI 注册并自动登录",
+      "status": "PASS",
+      "detail": "qaui_643672 → http://localhost:5173/recognize"
+    },
+    {
+      "name": "普通用户无管理菜单",
+      "status": "PASS",
+      "detail": "nav count=0"
+    },
+    {
+      "name": "普通用户访问后台被重定向",
+      "status": "PASS",
+      "detail": "http://localhost:5173/recognize"
+    },
+    {
+      "name": "404 页面",
+      "status": "PASS",
+      "detail": "http://localhost:5173/definitely-not-exist-page"
+    },
+    {
+      "name": "移动端布局(390px)",
+      "status": "PASS",
+      "detail": "recognize溢出=false records溢出=false users溢出=false"
+    }
+  ],
+  "pageErrors": [
+    "[walk] console.error: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[admin] console.error: Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ]
+}

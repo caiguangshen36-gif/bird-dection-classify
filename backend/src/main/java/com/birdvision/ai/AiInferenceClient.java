@@ -79,7 +79,12 @@ public class AiInferenceClient {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record ModelClass(Integer classId, String speciesName) {
+    public record ModelClass(
+            Integer classId,
+            String speciesName,
+            String englishName,
+            String scientificName,
+            String description) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -99,6 +104,8 @@ public class AiInferenceClient {
             Integer classId,
             String speciesName,
             BigDecimal confidence,
+            BigDecimal detConf,
+            BigDecimal clsConf,
             BoundingBox bbox) {
     }
 

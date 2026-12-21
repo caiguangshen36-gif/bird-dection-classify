@@ -5,6 +5,23 @@
     <p v-else-if="error" class="message error">{{ error }}</p>
     <div v-else-if="record" class="stack">
       <div class="panel">
+        <div class="actions">
+          <router-link class="btn secondary" to="/records">返回记录</router-link>
+          <button
+            v-if="record.status === 'FAILED'"
+            class="btn secondary"
+            type="button"
+            :disabled="acting !== null"
+            @click="retry"
+          >
+            {{ acting === 'retry' ? '识别中' : '重新识别' }}
+          </button>
+          <button class="btn danger" type="button" :disabled="acting !== null" @click="remove">
+            {{ acting === 'delete' ? '删除中' : '删除记录' }}
+          </button>
+        </div>
+      </div>
+      <div class="panel">
         <h2>原图</h2>
         <p v-if="imageLoading" class="empty">正在读取原图。</p>
         <p v-if="imageError" class="note">{{ imageError }}</p>
@@ -25,7 +42,7 @@
           <dt>时间</dt>
           <dd>{{ formatTime(record.createdAt) }}</dd>
         </dl>
-        <p v-if="record.status === 'FAILED'" class="note">这次识别没有成功。</p>
+        <p v-if="record.status === 'FAILED'" class="note">这次识别没有成功。{{ record.errorMessage ? '原因：' + record.errorMessage : '' }}</p>
       </div>
       <div class="panel">
         <h2>检测结果</h2>
@@ -37,7 +54,8 @@
                 <th>序号</th>
                 <th>类别编号</th>
                 <th>鸟种</th>
-                <th>置信度</th>
+                <th>检测置信度</th>
+                <th>分类置信度</th>
                 <th>x1</th>
                 <th>y1</th>
                 <th>x2</th>
@@ -49,7 +67,8 @@
                 <td>{{ index + 1 }}</td>
                 <td>{{ item.classId }}</td>
                 <td>{{ item.speciesName || '未知' }}</td>
-                <td>{{ formatConfidence(item.confidence) }}</td>
+                <td>{{ formatConfidence(item.detConf) }}</td>
+                <td>{{ formatConfidence(item.clsConf) }}</td>
                 <td>{{ round(item.x1) }}</td>
                 <td>{{ round(item.y1) }}</td>
                 <td>{{ round(item.x2) }}</td>
@@ -59,20 +78,20 @@
           </table>
         </div>
       </div>
-      <router-link to="/records">返回记录</router-link>
     </div>
   </section>
 </template>
 
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import PageHeader from '../components/PageHeader.vue'
-import { fetchRecordImage, getRecord } from '../api/recognition'
+import { deleteRecord, fetchRecordImage, getRecord, retryRecord } from '../api/recognition'
 import { drawDetections } from '../utils/drawBoxes'
 import { formatConfidence, formatDuration, formatTime, statusClass, statusLabel } from '../utils/format'
 
 const route = useRoute()
+const router = useRouter()
 const record = ref(null)
 const loading = ref(false)
 const error = ref('')
@@ -81,6 +100,7 @@ const imageError = ref('')
 const previewUrl = ref('')
 const imageEl = ref(null)
 const canvasEl = ref(null)
+const acting = ref(null)
 let requestSerial = 0
 
 const boxes = computed(() => {
@@ -150,6 +170,35 @@ async function load(id) {
   }
 }
 
+async function retry() {
+  if (acting.value || !record.value) return
+  acting.value = 'retry'
+  error.value = ''
+  try {
+    await retryRecord(record.value.id)
+    await load(record.value.id)
+  } catch (exception) {
+    error.value = exception.message
+  } finally {
+    acting.value = null
+  }
+}
+
+async function remove() {
+  if (acting.value || !record.value) return
+  if (!window.confirm('确定删除这条识别记录？删除后无法恢复。')) return
+  acting.value = 'delete'
+  error.value = ''
+  try {
+    await deleteRecord(record.value.id)
+    router.push('/records')
+  } catch (exception) {
+    error.value = exception.message
+  } finally {
+    acting.value = null
+  }
+}
+
 watch(() => route.params.id, (id) => load(id), { immediate: true })
 
 onBeforeUnmount(() => {
@@ -162,5 +211,9 @@ onBeforeUnmount(() => {
 .frame,
 .note {
   margin-top: 12px;
+}
+
+.actions a {
+  text-decoration: none;
 }
 </style>

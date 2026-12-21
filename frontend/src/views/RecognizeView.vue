@@ -53,7 +53,8 @@
                 <tr>
                   <th>序号</th>
                   <th>鸟种</th>
-                  <th>置信度</th>
+                  <th>检测置信度</th>
+                  <th>分类置信度</th>
                   <th>位置</th>
                 </tr>
               </thead>
@@ -61,12 +62,14 @@
                 <tr v-for="(item, index) in result.detections" :key="item.id || `${item.classId}-${item.x1}-${index}`">
                   <td>{{ index + 1 }}</td>
                   <td>{{ item.speciesName || '未知' }}</td>
-                  <td>{{ formatConfidence(item.confidence) }}</td>
+                  <td>{{ formatConfidence(item.detConf) }}</td>
+                  <td>{{ formatConfidence(item.clsConf) }}</td>
                   <td>{{ boxText(item) }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p v-if="result.detections.length > 0" class="hint">检测框上显示检测置信度（框里是否有鸟），表格中显示分类置信度（鸟种可信度）。</p>
           <p v-if="result.id" class="hint">
             已保存为记录 <router-link :to="`/records/${result.id}`">#{{ result.id }}</router-link>
           </p>
@@ -166,8 +169,12 @@ function paint() {
 }
 
 function boxText(item) {
-  const values = [item.x1, item.y1, item.x2, item.y2].map((value) => Math.round(Number(value)))
-  return values.every(Number.isFinite) ? values.join(', ') : '—'
+  const x1 = Math.round(Number(item.x1))
+  const y1 = Math.round(Number(item.y1))
+  const x2 = Math.round(Number(item.x2))
+  const y2 = Math.round(Number(item.y2))
+  if (![x1, y1, x2, y2].every(Number.isFinite)) return '—'
+  return `(${x1},${y1}) → (${x2},${y2})`
 }
 
 function revokePreview() {

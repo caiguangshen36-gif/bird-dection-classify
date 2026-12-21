@@ -1,0 +1,707 @@
+{
+  "desktop-recognize": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-records": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-species": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-species-detail": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-stats": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-account": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-admin-users": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-admin-records": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [
+        "select-one"
+      ],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-admin-species": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [
+        "select-one"
+      ],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-admin-stats": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "desktop-admin-logs": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "mobile-recognize": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "mobile-records": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": [
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44",
+      "A \"详情\" 15x44"
+    ]
+  },
+  "mobile-admin-users": {
+    "issues": {
+      "brokenImages": [],
+      "smallFonts": [],
+      "contrastLow": [],
+      "missingAlt": [],
+      "emptyButtons": [],
+      "dupIds": [],
+      "inputNoLabel": [],
+      "h1Count": 1
+    },
+    "contrastIssues": [
+      {
+        "text": "上传图片，查看检测结果",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "SPAN"
+      },
+      {
+        "text": "工作",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "管理",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 12,
+        "tag": "P"
+      },
+      {
+        "text": "系统管理员",
+        "fg": "rgb(109, 106, 98)",
+        "bg": "rgb(235, 231, 222)",
+        "ratio": 4.38,
+        "fontSize": 13,
+        "tag": "DIV"
+      }
+    ],
+    "touchIssues": []
+  },
+  "pageWeights": {
+    "favicon.svg": 3435,
+    "recognize": 862,
+    "@vite/client": 0,
+    "src/main.js": 0,
+    "node_modules/.vite": 39949672,
+    "node_modules/vite": 0,
+    "src/App.vue": 0,
+    "src/router": 0,
+    "src/styles": 0,
+    "@id/__x00__plugin-vue:export-helper": 0,
+    "src/stores": 0,
+    "src/layouts": 0,
+    "src/views": 0,
+    "src/api": 0,
+    "src/components": 0,
+    "src/utils": 0,
+    "records": 862,
+    "api/recognitions": 0,
+    "species": 431,
+    "api/species": 0,
+    "species/1": 431,
+    "stats": 431,
+    "api/statistics": 0,
+    "account": 431,
+    "admin/users": 862,
+    "api/admin": 0,
+    "admin/records": 431,
+    "admin/species": 431,
+    "admin/stats": 431,
+    "admin/operation-logs": 431
+  }
+}

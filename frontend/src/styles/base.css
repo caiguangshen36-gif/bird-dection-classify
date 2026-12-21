@@ -165,6 +165,13 @@ p {
   font-size: 13px;
 }
 
+/* 侧边栏辅助文字加深一档，满足 WCAG AA 对比度（4.5:1） */
+.sidebar .brand span,
+.sidebar .nav-label,
+.sidebar .user-line {
+  color: #63605a;
+}
+
 .main {
   min-width: 0;
   padding: 28px 32px 48px;

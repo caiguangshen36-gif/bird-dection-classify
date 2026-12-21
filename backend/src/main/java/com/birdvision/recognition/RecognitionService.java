@@ -298,6 +298,8 @@ public class RecognitionService {
         result.setClassId(prediction.classId());
         result.setSpeciesName(prediction.speciesName());
         result.setConfidence(nonNull(prediction.confidence()));
+        result.setDetConf(nonNull(prediction.detConf()));
+        result.setClsConf(nonNull(prediction.clsConf()));
         result.setX1(nonNull(prediction.bbox().x1()));
         result.setY1(nonNull(prediction.bbox().y1()));
         result.setX2(nonNull(prediction.bbox().x2()));
@@ -358,6 +360,8 @@ public class RecognitionService {
                         item.getClassId(),
                         item.getSpeciesName(),
                         item.getConfidence(),
+                        item.getDetConf(),
+                        item.getClsConf(),
                         item.getX1(),
                         item.getY1(),
                         item.getX2(),
@@ -481,6 +485,8 @@ public class RecognitionService {
             Integer classId,
             String speciesName,
             BigDecimal confidence,
+            BigDecimal detConf,
+            BigDecimal clsConf,
             BigDecimal x1,
             BigDecimal y1,
             BigDecimal x2,

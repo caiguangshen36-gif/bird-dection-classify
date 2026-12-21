@@ -1,0 +1,444 @@
+{
+  "passCount": 74,
+  "failCount": 2,
+  "results": [
+    {
+      "name": "健康检查 /api/health",
+      "status": "PASS",
+      "detail": "data={\"status\":\"UP\",\"time\":\"2026-12-21T06:59:52.707726800Z\"}"
+    },
+    {
+      "name": "admin 登录",
+      "status": "PASS",
+      "detail": "role=ADMIN"
+    },
+    {
+      "name": "错误密码登录",
+      "status": "PASS",
+      "detail": "400 用户名或密码错误"
+    },
+    {
+      "name": "不存在用户登录（防枚举）",
+      "status": "PASS",
+      "detail": "用户名或密码错误"
+    },
+    {
+      "name": "空用户名登录",
+      "status": "PASS",
+      "detail": "用户名不能为空"
+    },
+    {
+      "name": "登录失败限流（5次后 429）",
+      "status": "PASS",
+      "detail": "429 登录失败次数过多，请稍后再试"
+    },
+    {
+      "name": "注册新用户",
+      "status": "PASS",
+      "detail": "qatester_393193 role=USER"
+    },
+    {
+      "name": "重复用户名注册",
+      "status": "PASS",
+      "detail": "用户名已存在"
+    },
+    {
+      "name": "非法字符用户名注册",
+      "status": "PASS",
+      "detail": "用户名只能包含字母、数字和下划线"
+    },
+    {
+      "name": "密码过短注册",
+      "status": "PASS",
+      "detail": "密码长度必须为 8 至 64 位"
+    },
+    {
+      "name": "超长昵称注册",
+      "status": "PASS",
+      "detail": "昵称不能超过 50 位"
+    },
+    {
+      "name": "当前用户 /auth/me",
+      "status": "PASS",
+      "detail": "admin"
+    },
+    {
+      "name": "无 token /auth/me → 401",
+      "status": "PASS",
+      "detail": "401 请先登录"
+    },
+    {
+      "name": "伪造 token → 401",
+      "status": "PASS",
+      "detail": "401"
+    },
+    {
+      "name": "篡改签名 token → 401",
+      "status": "PASS",
+      "detail": "401"
+    },
+    {
+      "name": "上传识别 IMG_20261215064823_001.JPG",
+      "status": "PASS",
+      "detail": "id=26 目标=0 鸟种= 接口耗时=709ms 推理=165ms"
+    },
+    {
+      "name": "上传识别 IMG_20261215064928_002.JPG",
+      "status": "PASS",
+      "detail": "id=27 目标=1 鸟种= 接口耗时=1426ms 推理=593ms"
+    },
+    {
+      "name": "上传识别 IMG_20261215064931_003.JPG",
+      "status": "PASS",
+      "detail": "id=28 目标=1 鸟种= 接口耗时=2024ms 推理=710ms"
+    },
+    {
+      "name": "上传无鸟图片",
+      "status": "PASS",
+      "detail": "id=29 detections=0"
+    },
+    {
+      "name": "PNG 上传识别",
+      "status": "PASS",
+      "detail": "id=30"
+    },
+    {
+      "name": "超过 10MB 上传 → 413",
+      "status": "PASS",
+      "detail": "413 上传文件超过大小限制"
+    },
+    {
+      "name": "文本伪造 JPG → 400",
+      "status": "PASS",
+      "detail": "400 上传文件不是有效图片"
+    },
+    {
+      "name": "GIF 改后缀 .jpg → 400",
+      "status": "PASS",
+      "detail": "400 上传文件不是有效图片"
+    },
+    {
+      "name": "WebP 改后缀 .png → 400",
+      "status": "PASS",
+      "detail": "400 上传文件不是有效图片"
+    },
+    {
+      "name": "0 字节文件 → 400",
+      "status": "PASS",
+      "detail": "400 请选择需要识别的图片"
+    },
+    {
+      "name": "缺少 file 字段（应为 4xx，实际待观察）",
+      "status": "PASS",
+      "detail": "400 上传请求格式不正确"
+    },
+    {
+      "name": "未登录上传 → 401",
+      "status": "PASS",
+      "detail": "401"
+    },
+    {
+      "name": "记录列表",
+      "status": "PASS",
+      "detail": "total=28 pages=3"
+    },
+    {
+      "name": "记录列表 page=-1 → 400",
+      "status": "PASS",
+      "detail": "页码不能小于 0"
+    },
+    {
+      "name": "记录列表 size=0 → 400",
+      "status": "PASS",
+      "detail": "每页数量必须为 1 至 50"
+    },
+    {
+      "name": "记录列表 size=51 → 400",
+      "status": "PASS",
+      "detail": "每页数量必须为 1 至 50"
+    },
+    {
+      "name": "记录详情",
+      "status": "PASS",
+      "detail": "detections=0"
+    },
+    {
+      "name": "记录原图下载",
+      "status": "PASS",
+      "detail": "image/jpeg disposition=inline; filename=\"=?UTF-8?Q?IMG=5F20261215064823=5F001.JPG?=\"; filename*=UTF-8''IMG_20261215064823_001.JPG"
+    },
+    {
+      "name": "不存在记录详情 → 400",
+      "status": "PASS",
+      "detail": "识别记录不存在"
+    },
+    {
+      "name": "非数字 id → 400",
+      "status": "PASS",
+      "detail": "400 请求参数不正确"
+    },
+    {
+      "name": "普通用户访问他人记录（越权）",
+      "status": "PASS",
+      "detail": "400 识别记录不存在"
+    },
+    {
+      "name": "普通用户取他人图片（越权）",
+      "status": "PASS",
+      "detail": "400 识别记录不存在"
+    },
+    {
+      "name": "普通用户删除他人记录（越权）",
+      "status": "PASS",
+      "detail": "400 识别记录不存在"
+    },
+    {
+      "name": "用户删除自己的记录（闭环）",
+      "status": "PASS",
+      "detail": "upload→delete→gone"
+    },
+    {
+      "name": "记录状态筛选",
+      "status": "PASS",
+      "detail": "SUCCESS 200 / BOGUS 400"
+    },
+    {
+      "name": "图鉴列表（公开）",
+      "status": "PASS",
+      "detail": "total=100 firstId=1"
+    },
+    {
+      "name": "图鉴搜索“白鹭”",
+      "status": "PASS",
+      "detail": "命中=2"
+    },
+    {
+      "name": "图鉴超长关键词 → 400",
+      "status": "PASS",
+      "detail": "搜索关键词过长"
+    },
+    {
+      "name": "图鉴详情",
+      "status": "PASS",
+      "detail": "斑头鸺鹠 classId=0"
+    },
+    {
+      "name": "图鉴示例图片（可能无图）",
+      "status": "PASS",
+      "detail": "400 示例图片不存在"
+    },
+    {
+      "name": "个人统计",
+      "status": "PASS",
+      "detail": "{\"total\":28,\"success\":28,\"failed\":0}"
+    },
+    {
+      "name": "统计 month 粒度",
+      "status": "PASS",
+      "detail": "granularity=month"
+    },
+    {
+      "name": "统计非法粒度 → 400",
+      "status": "PASS",
+      "detail": "统计粒度只能是 day 或 month"
+    },
+    {
+      "name": "后台用户列表",
+      "status": "PASS",
+      "detail": "total=6"
+    },
+    {
+      "name": "后台用户筛选",
+      "status": "PASS",
+      "detail": "命中 qatester_393193"
+    },
+    {
+      "name": "禁用/启用用户闭环",
+      "status": "PASS",
+      "detail": "禁用→登录失败→启用→登录成功"
+    },
+    {
+      "name": "管理员不能禁用自己",
+      "status": "PASS",
+      "detail": "不能禁用当前登录账号"
+    },
+    {
+      "name": "后台全部记录",
+      "status": "PASS",
+      "detail": "total=28"
+    },
+    {
+      "name": "后台记录按鸟种筛选",
+      "status": "PASS",
+      "detail": "species=赤颈鸭 total=6"
+    },
+    {
+      "name": "后台记录按用户名筛选",
+      "status": "PASS",
+      "detail": "total=0"
+    },
+    {
+      "name": "后台记录非法状态 → 400",
+      "status": "PASS",
+      "detail": "识别状态不正确"
+    },
+    {
+      "name": "后台记录时间倒置 → 400",
+      "status": "PASS",
+      "detail": "开始时间不能晚于结束时间"
+    },
+    {
+      "name": "后台记录详情",
+      "status": "PASS",
+      "detail": "user=admin"
+    },
+    {
+      "name": "后台图鉴列表",
+      "status": "PASS",
+      "detail": "total=100"
+    },
+    {
+      "name": "模型/图鉴一致性检查",
+      "status": "PASS",
+      "detail": "consistent=true matched=100 missing=0 mismatch=0 extra=0"
+    },
+    {
+      "name": "导入模型类别",
+      "status": "PASS",
+      "detail": "{\"modelVersion\":\"self-trained-v1\",\"created\":0,\"skipped\":100}"
+    },
+    {
+      "name": "创建重复类别编号 → 400",
+      "status": "PASS",
+      "detail": "类别编号已存在"
+    },
+    {
+      "name": "创建鸟种",
+      "status": "PASS",
+      "detail": "id=103"
+    },
+    {
+      "name": "上传鸟种示例图片+公开读取",
+      "status": "PASS",
+      "detail": "image/png"
+    },
+    {
+      "name": "更新/禁用鸟种闭环",
+      "status": "PASS",
+      "detail": "update→disable→public 不可见"
+    },
+    {
+      "name": "后台全局统计",
+      "status": "PASS",
+      "detail": "total=28"
+    },
+    {
+      "name": "后台操作日志",
+      "status": "PASS",
+      "detail": "total=27"
+    },
+    {
+      "name": "后台删除记录闭环",
+      "status": "PASS",
+      "detail": "delete→详情 400"
+    },
+    {
+      "name": "普通用户访问后台 → 403",
+      "status": "PASS",
+      "detail": "403 没有权限执行此操作"
+    },
+    {
+      "name": "普通用户访问全局统计 → 403",
+      "status": "PASS",
+      "detail": "403"
+    },
+    {
+      "name": "普通用户操作后台 → 403",
+      "status": "PASS",
+      "detail": "403"
+    },
+    {
+      "name": "CORS 预检（合法来源）",
+      "status": "PASS",
+      "detail": "ACAO=http://localhost:5173"
+    },
+    {
+      "name": "CORS 预检（恶意来源）",
+      "status": "PASS",
+      "detail": "status=403 ACAO=(无)"
+    },
+    {
+      "name": "错误 HTTP 方法 → 405",
+      "status": "FAIL",
+      "detail": "Error: 实际 401"
+    },
+    {
+      "name": "不存在接口 → 404",
+      "status": "FAIL",
+      "detail": "Error: 实际 401"
+    },
+    {
+      "name": "语言头兼容",
+      "status": "PASS",
+      "detail": "200"
+    }
+  ],
+  "qaUser": "qatester_393193",
+  "userId": 6,
+  "createdRecords": [
+    {
+      "id": 26,
+      "name": "IMG_20261215064823_001.JPG",
+      "detections": [],
+      "species": []
+    },
+    {
+      "id": 27,
+      "name": "IMG_20261215064928_002.JPG",
+      "detections": [
+        {
+          "id": 16,
+          "classId": 49,
+          "speciesName": "赤颈鸭",
+          "confidence": 0.0255,
+          "x1": 2207.06,
+          "y1": 1180.4,
+          "x2": 3398.71,
+          "y2": 1934.82
+        }
+      ],
+      "species": [
+        "赤颈鸭"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "IMG_20261215064931_003.JPG",
+      "detections": [
+        {
+          "id": 17,
+          "classId": 50,
+          "speciesName": "白眉鸭",
+          "confidence": 0.011,
+          "x1": 2804.3,
+          "y1": 1129.54,
+          "x2": 3651.1,
+          "y2": 1448.62
+        }
+      ],
+      "species": [
+        "白眉鸭"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "nobird.jpg",
+      "detections": []
+    },
+    {
+      "id": 30,
+      "name": "test.png",
+      "detections": []
+    }
+  ]
+}

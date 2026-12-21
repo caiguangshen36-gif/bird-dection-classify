@@ -5,7 +5,8 @@
 - 检测模型输入：BGR、letterbox（短边等比缩放 + 灰边 114 补齐）+ /255，无均值方差归一化。
 - 检测模型输出：shape (1, 4+nc, N)，前 4 行 = cx,cy,w,h（输入像素坐标），后 nc 行 = 类别置信度（已 sigmoid）。
 - 分类模型输入：RGB、Resize(短边到 imgsz) + CenterCrop(imgsz×imgsz) + /255。
-- 分类模型输出：shape (1, nc) 的 logits，需自行 softmax。
+- 分类模型输出：shape (1, nc)。本模型导出时 ONNX 图已带 softmax（输出即概率、和为 1），
+  但不同导出方式可能输出 logits，统一用 to_probs() 兼容两者。
 
 注意检测用 BGR、分类用 RGB，两者颜色空间相反。
 """
@@ -48,6 +49,19 @@ def classify_preprocess(crop_rgb, size=224):
 def softmax(x):
     e = np.exp(x - np.max(x))
     return e / e.sum()
+
+
+def to_probs(output):
+    """分类输出 -> 概率。兼容两种 ONNX 导出：
+    - 已带 softmax（非负且和约等于 1）→ 直接使用；
+    - 原始 logits → 做一次 softmax。
+
+    若对「已是概率」的输出再做 softmax，会把尖峰分布抹平成近均匀分布，
+    使分类置信度从 ~99% 塌到 ~1/nc（双重 softmax bug）。
+    """
+    if output.size > 0 and float(output.min()) >= 0.0 and abs(float(output.sum()) - 1.0) < 1e-3:
+        return output
+    return softmax(output)
 
 
 def decode_detections(output, conf_thresh=0.25, iou_thresh=0.45):

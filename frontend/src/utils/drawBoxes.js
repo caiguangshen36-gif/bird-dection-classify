@@ -28,8 +28,9 @@ export function drawDetections(canvas, image, detections) {
     context.strokeStyle = BOX_COLOR
     context.strokeRect(x, y, boxWidth, boxHeight)
 
-    const percent = Number(item.confidence)
-    const score = Number.isFinite(percent) ? ` ${Math.round(percent * 100)}%` : ''
+    const detValue = item.detConf ?? item.confidence
+    const percent = Number(detValue)
+    const score = Number.isFinite(percent) ? ` 检测${Math.round(percent * 100)}%` : ''
     const label = `${index + 1} ${item.speciesName || '未知'}${score}`
     const padding = 4
     const textWidth = context.measureText(label).width

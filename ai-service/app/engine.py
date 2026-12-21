@@ -10,7 +10,7 @@ from .processing import (
     letterbox,
     hwc_to_nchw_float,
     classify_preprocess,
-    softmax,
+    to_probs,
     decode_detections,
     rescale_boxes,
     clip_boxes,
@@ -95,16 +95,19 @@ class TwoStageEngine:
                 continue
 
             cls_in = classify_preprocess(crop, s.cls_imgsz)
-            logits = self.cls.run(cls_in).reshape(-1)
-            probs = softmax(logits)
+            out = self.cls.run(cls_in).reshape(-1)
+            probs = to_probs(out)
             cls_id = int(probs.argmax())
             cls_conf = float(probs[cls_id])
 
             detections.append({
                 "classId": cls_id,
                 "speciesName": self._species_name(cls_id),
-                # 综合置信度 = 检测置信度 × 分类置信度（口径见 README）
+                # 综合置信度 = 检测置信度 × 分类置信度（保留用于向后兼容，前端已不再展示）
                 "confidence": round(float(dconf) * cls_conf, 4),
+                # 检测置信度：框里是不是鸟、框得准不准；分类置信度：这只鸟是不是该物种
+                "detConf": round(float(dconf), 4),
+                "clsConf": round(cls_conf, 4),
                 "bbox": {
                     "x1": round(float(x1), 2),
                     "y1": round(float(y1), 2),

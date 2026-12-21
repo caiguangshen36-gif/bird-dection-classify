@@ -15,6 +15,7 @@ import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -113,6 +114,30 @@ public class AdminSpeciesController {
                 species.id(),
                 (request.enabled() ? "启用鸟种 " : "禁用鸟种 ") + species.chineseName());
         return ApiResponse.ok("鸟种状态已更新", species);
+    }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> delete(Authentication authentication, @PathVariable Long id) {
+        String name = speciesService.delete(id);
+        operationLogService.record(
+                authentication.getName(),
+                "DELETE_SPECIES",
+                "SPECIES",
+                id,
+                "删除鸟种 " + name);
+        return ApiResponse.ok("鸟种已删除", null);
+    }
+
+    @DeleteMapping
+    public ApiResponse<Void> clearAll(Authentication authentication) {
+        int count = speciesService.clearAll();
+        operationLogService.record(
+                authentication.getName(),
+                "CLEAR_SPECIES",
+                "SPECIES",
+                null,
+                "清空图鉴 " + count + " 个鸟种");
+        return ApiResponse.ok("图鉴已清空", null);
     }
 
     @PostMapping("/{id}/image")

@@ -88,6 +88,31 @@ public class SpeciesService {
         return toView(speciesRepository.save(species), true);
     }
 
+    @Transactional
+    public String delete(Long id) {
+        Species species = find(id);
+        String image = species.getExampleImage();
+        String name = species.getChineseName();
+        speciesRepository.delete(species);
+        if (image != null && !image.isBlank()) {
+            storageService.deleteStored(image);
+        }
+        return name;
+    }
+
+    @Transactional
+    public int clearAll() {
+        List<Species> all = speciesRepository.findAll();
+        for (Species species : all) {
+            String image = species.getExampleImage();
+            if (image != null && !image.isBlank()) {
+                storageService.deleteStored(image);
+            }
+        }
+        speciesRepository.deleteAll();
+        return all.size();
+    }
+
     public SpeciesView uploadImage(Long id, MultipartFile file) {
         Species species = find(id);
         StorageService.StoredFile stored = storageService.storeSpeciesImage(file);
@@ -108,17 +133,21 @@ public class SpeciesService {
     @Transactional
     public ImportResult importModelClasses() {
         AiInferenceClient.ModelInfo model = aiClient.modelInfo();
-        Map<Integer, String> classes = validateClasses(model);
+        Map<Integer, AiInferenceClient.ModelClass> classes = validateClasses(model);
         int created = 0;
         int skipped = 0;
-        for (Map.Entry<Integer, String> entry : classes.entrySet()) {
+        for (Map.Entry<Integer, AiInferenceClient.ModelClass> entry : classes.entrySet()) {
             if (speciesRepository.existsByClassId(entry.getKey())) {
                 skipped++;
                 continue;
             }
+            AiInferenceClient.ModelClass item = entry.getValue();
             Species species = new Species();
             species.setClassId(entry.getKey());
-            species.setChineseName(entry.getValue());
+            species.setChineseName(item.speciesName());
+            species.setEnglishName(item.englishName());
+            species.setScientificName(item.scientificName());
+            species.setDescription(item.description());
             speciesRepository.save(species);
             created++;
         }
@@ -128,7 +157,7 @@ public class SpeciesService {
     @Transactional(readOnly = true)
     public ConsistencyReport checkConsistency() {
         AiInferenceClient.ModelInfo model = aiClient.modelInfo();
-        Map<Integer, String> classes = validateClasses(model);
+        Map<Integer, AiInferenceClient.ModelClass> classes = validateClasses(model);
         Map<Integer, Species> stored = new LinkedHashMap<>();
         for (Species species : speciesRepository.findAll()) {
             stored.put(species.getClassId(), species);
@@ -137,13 +166,14 @@ public class SpeciesService {
         List<MatchedClass> matched = new ArrayList<>();
         List<ModelClassItem> missing = new ArrayList<>();
         List<NameMismatch> mismatches = new ArrayList<>();
-        for (Map.Entry<Integer, String> entry : classes.entrySet()) {
+        for (Map.Entry<Integer, AiInferenceClient.ModelClass> entry : classes.entrySet()) {
             Species species = stored.remove(entry.getKey());
+            String modelName = entry.getValue().speciesName();
             if (species == null) {
-                missing.add(new ModelClassItem(entry.getKey(), entry.getValue()));
-            } else if (!species.getChineseName().equals(entry.getValue())) {
+                missing.add(new ModelClassItem(entry.getKey(), modelName));
+            } else if (!species.getChineseName().equals(modelName)) {
                 mismatches.add(new NameMismatch(
-                        species.getId(), entry.getKey(), entry.getValue(), species.getChineseName()));
+                        species.getId(), entry.getKey(), modelName, species.getChineseName()));
             } else {
                 matched.add(new MatchedClass(species.getId(), entry.getKey(), species.getChineseName()));
             }
@@ -153,7 +183,7 @@ public class SpeciesService {
                 .toList();
         return new ConsistencyReport(
                 model.modelVersion(),
-                missing.isEmpty() && mismatches.isEmpty(),
+                missing.isEmpty() && mismatches.isEmpty() && extra.isEmpty(),
                 matched,
                 missing,
                 mismatches,
@@ -191,8 +221,8 @@ public class SpeciesService {
         };
     }
 
-    private Map<Integer, String> validateClasses(AiInferenceClient.ModelInfo model) {
-        Map<Integer, String> classes = new LinkedHashMap<>();
+    private Map<Integer, AiInferenceClient.ModelClass> validateClasses(AiInferenceClient.ModelInfo model) {
+        Map<Integer, AiInferenceClient.ModelClass> classes = new LinkedHashMap<>();
         for (AiInferenceClient.ModelClass item : model.classes()) {
             if (item.classId() == null || item.classId() < 0
                     || item.speciesName() == null || item.speciesName().isBlank()) {
@@ -202,7 +232,13 @@ public class SpeciesService {
             if (name.length() > 100) {
                 throw BusinessException.badRequest("模型类别名称过长");
             }
-            if (classes.putIfAbsent(item.classId(), name) != null) {
+            AiInferenceClient.ModelClass normalized = new AiInferenceClient.ModelClass(
+                    item.classId(),
+                    name,
+                    blankToNull(item.englishName()),
+                    blankToNull(item.scientificName()),
+                    blankToNull(item.description()));
+            if (classes.putIfAbsent(item.classId(), normalized) != null) {
                 throw BusinessException.badRequest("模型类别编号重复");
             }
         }
