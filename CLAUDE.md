@@ -22,6 +22,9 @@ Before writing code, read the authoritative docs (all in this directory, in Chin
 - `开发流程书.md` — architecture, the `/predict` contract, phase plan, per-layer change list.
 - `训练操作书.md` — GPU training workflow for both models (ultralytics / YOLO), ONNX export, `class_names.json` generation.
 - `ai-service/README.md`, `backend/README.md` — layer-specific run instructions and API details.
+- `test--ver2.0/项目客观评审与优化基准.md` — objective review + prioritized fix baseline (the "optimize against this" doc).
+- `test--ver2.0/鸟类检测识别平台测试优化报告-ver2.0.md` — latest audit (defects with repro evidence, incl. a verified JWT-forgery hole).
+- `test--ver1.0/鸟类检测识别平台测试优化报告.md` — prior QA round (76 API + 40 UI cases); several of its bugs are now fixed.
 
 ## Commands
 
@@ -79,15 +82,26 @@ The single most important invariant: **the `/predict` response shape is fixed**,
 
 - `classId` is the **classification model's species index (0–99)**, NOT the detection model's `bird=0`. It must line up with the `index` field in `class_names.json`.
 - `confidence` is the **product** `det_conf × cls_conf` (see `ai-service/app/engine.py`). Changing this definition changes the "口径" that the thesis/statistics rely on — document it if you do.
-- Model files (`bird_det.onnx`, `bird_cls_top100.onnx`, `class_names.json`) are **not committed**; `ai-service/models/` only has `.gitkeep` + `class_names.example.json`. `/health` returns UP even when models are missing, but `/predict` returns 503 naming the missing file.
+- Model files (`bird_det.onnx`, `bird_cls_top100.onnx`, `class_names.json`) are **committed to the repo** (~108 MB total; added in commit `dc8c92a`). `/health` returns UP even when models are missing, but `/predict` returns 503 naming the missing file.
 - **Input sizes must match**: the `DET_IMGSZ` / `CLS_IMGSZ` env vars (default 640 / 224) must equal the `imgsz` used at training/ONNX export. Mismatch silently degrades inference.
 - **Color space is asymmetric**: detection preprocesses BGR + letterbox (pad 114), classification preprocesses RGB + center-crop. See `ai-service/app/processing.py` — it was verified against ultralytics 8.4.115 and should not be "simplified" casually.
+- **Detection output is already sigmoid'd** and **classification output is already softmax'd** (verified empirically — `decode_detections` must NOT apply sigmoid again, `to_probs` must NOT softmax an already-probability vector). Don't "fix" this by adding a sigmoid/softmax pass.
+
+## Security & hardening gotchas (verified by the test--ver2.0 audit)
+
+These are the things most likely to bite if the system is ever run beyond localhost. Read `test--ver2.0/项目客观评审与优化基准.md` for the full baseline.
+
+- **🔴 Default JWT secret is a live hole.** `app.jwt.secret` defaults to `dev-only-change-this-jwt-secret-32-bytes` in `backend/src/main/resources/application.yml`, and `docker-compose.yml` / `.env.example` also bake it in. The only guard (`ProductionSecurityChecker`) runs solely under `@Profile("prod")`, so any non-prod deployment accepts forged tokens — `test--ver2.0` verified a forged `admin` token returns real data. Before deploying: set `JWT_SECRET` (≥32 bytes) AND run with `SPRING_PROFILES_ACTIVE=prod`. Prefer flipping `ProductionSecurityChecker` to "enforce unless `dev`/`test` profile".
+- **`/predict` has no input limits.** `ai-service/app/main.py` does `await file.read()` with no size/type/dimension cap, and `docker-compose.yml` publishes `:8000` to the host. Directly posting a >10 MB file, a GIF/WebP, or a 6000×6000 (36 MP) PNG all succeed. The backend's 10 MB cap is on **compressed bytes only**, so a small-but-huge-dimension PNG ("decompression bomb") passes the backend too. Harden the AI service (Content-Length/Content-Type/pixel caps) or stop publishing port 8000.
+- **Dangerous bulk endpoint:** `DELETE /api/admin/species` (no `{id}`) wipes the entire species catalog. Keep the UI confirm, but add server-side protection (e.g. `?confirm=all`) or soft-delete.
+- **`recognize()` is not transactional:** the `PROCESSING` record is committed before the AI call; a crash in between leaves it stuck in `PROCESSING` forever. Consider one transaction plus a startup sweep of orphan `PROCESSING` → `FAILED`.
+- Default admin `admin` / `admin12345`, MySQL root password, and `JWT_SECRET` in `.env.example` are dev-only — never deploy with them (see Conventions).
 
 ## Backend architecture notes
 
 - Package root `com.birdvision`, entry `BirdDetectionApplication` (excludes `UserDetailsServiceAutoConfiguration`; auth is custom JWT, not Spring's UserDetailsService).
 - Domain packages mirror the feature split: `auth`, `user`, `recognition` (record + detection result), `species`, `statistics`, `admin` (users/species/records/operation-log), `storage`, `ai` (the `/predict` client), `security` (JWT filter/service), `config` (security, admin bootstrap, prod-safety checker), `common` (uniform `ApiResponse` / error codes / exception handler).
-- Schema is managed by **Flyway** (`src/main/resources/db/migration/V1…V4.sql`); Hibernate `ddl-auto` is `validate`. Never hand-edit the DB — add a new `V5__….sql` migration.
+- Schema is managed by **Flyway** (`src/main/resources/db/migration/V1…V5.sql`); Hibernate `ddl-auto` is `validate`. Never hand-edit the DB — add a new `V6__….sql` migration.
 - Role model: `USER` / `ADMIN`. `ADMIN_PASSWORD` (env) only seeds the admin on first run. JWT is invalidated immediately on password change / account disable via `credentials_version`.
 - `RecognitionService.applyPrediction` writes the record as `PROCESSING`, then `SUCCESS`/`FAILED`; the AI client deliberately does **not** retry (a read-timeout may mean the model already computed, and a retry would double-infer). Failed records can be retried manually via `POST /api/recognitions/{id}/retry`.
 
