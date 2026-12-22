@@ -52,11 +52,17 @@ public class ClsModelService {
 
     @Transactional
     public void activate(String key) {
-        ClsModel target = repository.findByModelKey(key)
-                .orElseThrow(() -> BusinessException.badRequest("分类模型不存在"));
-        for (ClsModel model : repository.findAllByOrderByIdAsc()) {
-            model.setActive(model.getId().equals(target.getId()));
+        if (repository.findByModelKey(key).isEmpty()) {
+            throw BusinessException.badRequest("分类模型不存在");
         }
+        // 切换前校验目标模型已加载（B-03）：未加载/未知（AI 不可用）一律拒绝，避免切过去后所有识别失败。
+        Boolean loaded = aiClient.clsModelsLoaded().get(key);
+        if (!Boolean.TRUE.equals(loaded)) {
+            throw BusinessException.badRequest("目标分类模型未加载，无法切换");
+        }
+        // 原子切换：先全部置非激活，再激活目标（配合 cls_model.active_flag 唯一约束保证最多一行激活）。
+        repository.deactivateAll();
+        repository.activateOne(key);
     }
 
     private ModelView toView(ClsModel model, Boolean loaded) {

@@ -1,16 +1,21 @@
 package com.birdvision.model;
 
+import com.birdvision.ai.AiInferenceClient;
 import com.birdvision.common.BusinessException;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest
 @ActiveProfiles("test")
@@ -22,6 +27,14 @@ class ClsModelServiceTest {
 
     @Autowired
     private ClsModelRepository repository;
+
+    @MockBean
+    private AiInferenceClient aiClient;
+
+    @BeforeEach
+    void stubLoadedModels() {
+        when(aiClient.clsModelsLoaded()).thenReturn(Map.of("v1", true, "v2", true));
+    }
 
     @Test
     void defaultsToV1WhenNoModelIsActive() {
@@ -59,6 +72,17 @@ class ClsModelServiceTest {
         assertThatThrownBy(() -> clsModelService.activate("nope"))
                 .isInstanceOf(BusinessException.class)
                 .hasMessageContaining("分类模型不存在");
+    }
+
+    @Test
+    void activateRejectsModelThatIsNotLoaded() {
+        model("v1", true);
+        model("v2", false);
+        when(aiClient.clsModelsLoaded()).thenReturn(Map.of("v1", true, "v2", false));
+
+        assertThatThrownBy(() -> clsModelService.activate("v2"))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("未加载");
     }
 
     private ClsModel model(String key, boolean active) {

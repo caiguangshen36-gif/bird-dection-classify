@@ -1,9 +1,9 @@
 # 04 · 数据模型与 Flyway
 
-> 对照阅读：`src/main/resources/db/migration/V1__init_schema.sql` ~ `V4__statistics_indexes.sql`，
-> 以及 `user/`、`recognition/`、`species/`、`admin/` 里的实体类。
+> 对照阅读：`src/main/resources/db/migration/V1__init_schema.sql` ~ `V7__cls_model_single_active.sql`，
+> 以及 `user/`、`recognition/`、`species/`、`admin/`、`model/` 里的实体类。
 
-## 4.1 总览：5 张表的关系
+## 4.1 总览：6 张表的关系
 
 ```mermaid
 erDiagram
@@ -59,7 +59,7 @@ erDiagram
     }
 ```
 
-五张表的分工：
+六张表的分工：
 
 | 表 | 一句话职责 |
 | --- | --- |
@@ -68,6 +68,7 @@ erDiagram
 | `detection_result` | 这张图里的每一个检测框（1 条 = 1 只鸟） |
 | `species` | 鸟种图鉴（中文名/学名/简介/示例图），独立于识别结果 |
 | `operation_log` | 管理员操作审计 |
+| `cls_model` | 分类模型目录（v1/v2），记录当前激活哪个模型（V6 新增，V7 加单活约束） |
 
 ## 4.2 实体 → 表的映射约定（JPA）
 
@@ -120,7 +121,7 @@ erDiagram
 
 ## 4.4 Flyway：数据库的 Git
 
-`application.yml` 里 `spring.flyway.enabled: true`，启动时 Flyway 按文件名顺序执行 `db/migration/` 下的脚本，并在 `flyway_schema_history` 表里记账。V1→V4 的演进史就是项目功能的演进史：
+`application.yml` 里 `spring.flyway.enabled: true`，启动时 Flyway 按文件名顺序执行 `db/migration/` 下的脚本，并在 `flyway_schema_history` 表里记账。V1→V7 的演进史就是项目功能的演进史：
 
 | 脚本 | 干了什么 |
 | --- | --- |
@@ -128,10 +129,13 @@ erDiagram
 | `V2__detection_species_index.sql` | 给 `species_name` 加索引（后来发现统计/筛选要按鸟种查） |
 | `V3__operation_log.sql` | 新增操作日志表（管理后台审计需求） |
 | `V4__statistics_indexes.sql` | 给统计查询补索引 |
+| `V5__detection_split_confidence.sql` | 把综合置信度拆成 `det_conf` / `cls_conf` 两列 |
+| `V6__cls_model.sql` | 新增 `cls_model` 表（分类模型目录 + 激活标记，配合后台切换 v1/v2） |
+| `V7__cls_model_single_active.sql` | `cls_model` 加单活约束（生成列 `active_flag` + 唯一索引）；默认激活 v2 |
 
 **铁律**：
 
-1. **已执行的迁移脚本永远不改**——改了会导致校验和（checksum）不一致，Flyway 启动报错。正确姿势是加 `V5__xxx.sql`；
+1. **已执行的迁移脚本永远不改**——改了会导致校验和（checksum）不一致，Flyway 启动报错。正确姿势是加 `V8__xxx.sql`；
 2. 想加一张表/一个字段？写迁移脚本，同时改实体类，`validate` 会自动帮你检查两边是否一致；
 3. 测试环境（`application-test.yml`）**关闭 Flyway**，改用 Hibernate `create-drop` 按实体直接建表——测试不需要迁移史。
 
@@ -143,7 +147,7 @@ erDiagram
 
 ## 本章小结
 
-- 5 张表：账号、识别记录、检测框、图鉴、操作日志；关系：用户 1→N 记录 1→N 检测框；图鉴**无外键**独立存在。
+- 6 张表：账号、识别记录、检测框、图鉴、操作日志、分类模型目录；关系：用户 1→N 记录 1→N 检测框；图鉴**无外键**独立存在。
 - 关键设计：`detection_result` 冗余 `classId/speciesName`（历史不可变）、`credentialsVersion`（token 失效）、`storedPath` 相对路径（可迁移）。
 - Flyway 管 schema 演进，规则：只增不改；Hibernate 只 validate 不建表。
 - 加字段的正确姿势 = 新迁移脚本 + 改实体，两者缺一不可。

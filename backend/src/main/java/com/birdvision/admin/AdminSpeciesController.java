@@ -1,6 +1,7 @@
 package com.birdvision.admin;
 
 import com.birdvision.common.ApiResponse;
+import com.birdvision.common.BusinessException;
 import com.birdvision.common.PageResponse;
 import com.birdvision.species.SpeciesService;
 import jakarta.validation.Valid;
@@ -129,7 +130,12 @@ public class AdminSpeciesController {
     }
 
     @DeleteMapping
-    public ApiResponse<Void> clearAll(Authentication authentication) {
+    public ApiResponse<Void> clearAll(
+            Authentication authentication,
+            @RequestParam(required = false) String confirm) {
+        if (!"all".equals(confirm)) {
+            throw BusinessException.badRequest("清空图鉴是不可逆操作，请显式确认（?confirm=all）");
+        }
         int count = speciesService.clearAll();
         operationLogService.record(
                 authentication.getName(),

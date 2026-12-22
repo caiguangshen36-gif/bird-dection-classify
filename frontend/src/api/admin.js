@@ -56,7 +56,7 @@ export function deleteSpecies(id) {
 }
 
 export function clearSpecies() {
-  return http.delete('/admin/species')
+  return http.delete('/admin/species', { params: { confirm: 'all' } })
 }
 
 export function importSpecies() {
