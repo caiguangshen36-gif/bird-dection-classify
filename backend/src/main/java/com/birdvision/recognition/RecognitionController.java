@@ -10,7 +10,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -59,13 +58,13 @@ public class RecognitionController {
     public ApiResponse<RecognitionService.RecognitionView> myRecord(
             Authentication authentication,
             @PathVariable Long id) {
-        return ApiResponse.ok(recognitionService.myRecord(authentication.getName(), isAdmin(authentication), id));
+        return ApiResponse.ok(recognitionService.myRecord(authentication.getName(), id));
     }
 
     @GetMapping("/{id}/image")
     public ResponseEntity<Resource> image(Authentication authentication, @PathVariable Long id) {
         RecognitionService.ImageResource image = recognitionService.openImage(
-                authentication.getName(), isAdmin(authentication), id);
+                authentication.getName(), id);
         ContentDisposition disposition = ContentDisposition.inline()
                 .filename(image.filename(), StandardCharsets.UTF_8)
                 .build();
@@ -86,11 +85,5 @@ public class RecognitionController {
             Authentication authentication,
             @PathVariable Long id) {
         return ApiResponse.ok("识别完成", recognitionService.retry(authentication.getName(), id));
-    }
-
-    private boolean isAdmin(Authentication authentication) {
-        return authentication.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority)
-                .anyMatch("ROLE_ADMIN"::equals);
     }
 }

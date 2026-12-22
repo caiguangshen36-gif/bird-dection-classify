@@ -132,7 +132,9 @@ public class RecognitionService {
 
     @Transactional(readOnly = true)
     public ImageResource openAdminImage(Long id) {
-        return openImage(null, true, id);
+        RecognitionRecord record = requiredRecord(id);
+        StorageService.StoredImage image = storageService.loadStored(record.getStoredPath());
+        return new ImageResource(image.path(), image.contentType(), record.getOriginalName());
     }
 
     public void deleteByAdmin(String operatorUsername, Long id) {
@@ -193,14 +195,14 @@ public class RecognitionService {
     }
 
     @Transactional(readOnly = true)
-    public RecognitionView myRecord(String username, boolean admin, Long id) {
-        RecognitionRecord record = visibleRecord(username, admin, id);
+    public RecognitionView myRecord(String username, Long id) {
+        RecognitionRecord record = ownedRecord(username, id);
         return toView(record, detectionRepository.findByRecognitionRecordIdOrderById(id));
     }
 
     @Transactional(readOnly = true)
-    public ImageResource openImage(String username, boolean admin, Long id) {
-        RecognitionRecord record = visibleRecord(username, admin, id);
+    public ImageResource openImage(String username, Long id) {
+        RecognitionRecord record = ownedRecord(username, id);
         StorageService.StoredImage image = storageService.loadStored(record.getStoredPath());
         return new ImageResource(image.path(), image.contentType(), record.getOriginalName());
     }
@@ -251,15 +253,6 @@ public class RecognitionService {
                 builder.equal(detection.get("recognitionRecord"), root),
                 builder.like(builder.lower(detection.get("speciesName")), speciesKeyword, '\\'));
         return builder.exists(subquery);
-    }
-
-    private RecognitionRecord visibleRecord(String username, boolean admin, Long id) {
-        RecognitionRecord record = recordRepository.findById(id)
-                .orElseThrow(() -> BusinessException.badRequest("识别记录不存在"));
-        if (!admin && !record.getUser().getUsername().equals(username)) {
-            throw BusinessException.badRequest("识别记录不存在");
-        }
-        return record;
     }
 
     private RecognitionRecord ownedRecord(String username, Long id) {

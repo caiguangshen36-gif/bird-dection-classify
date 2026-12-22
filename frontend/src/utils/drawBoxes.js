@@ -1,3 +1,5 @@
+import { formatConfidence } from './format'
+
 const BOX_COLOR = '#0f6b57'
 const LABEL_FILL = '#ffffff'
 
@@ -30,7 +32,7 @@ export function drawDetections(canvas, image, detections) {
 
     const detValue = item.detConf ?? item.confidence
     const percent = Number(detValue)
-    const score = Number.isFinite(percent) ? ` 检测${Math.round(percent * 100)}%` : ''
+    const score = Number.isFinite(percent) ? ` 检测${formatConfidence(percent)}` : ''
     const label = `${index + 1} ${item.speciesName || '未知'}${score}`
     const padding = 4
     const textWidth = context.measureText(label).width

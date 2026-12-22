@@ -85,6 +85,29 @@ public class AiInferenceClient {
         }
     }
 
+    /**
+     * 读取 AI 服务某个分类模型的版本号（如 self-trained-v2）。失败或未知 key 返回 null，
+     * 调用方据此回退到 /model-info 的兜底版本串。
+     */
+    public String clsVersion(String key) {
+        try {
+            ModelsInfo response = restClient.get()
+                    .uri("/models")
+                    .retrieve()
+                    .body(ModelsInfo.class);
+            if (response == null || response.classification() == null) {
+                return null;
+            }
+            return response.classification().stream()
+                    .filter(model -> key != null && key.equals(model.key()))
+                    .map(ClsModelRuntime::version)
+                    .findFirst()
+                    .orElse(null);
+        } catch (RestClientException exception) {
+            return null;
+        }
+    }
+
     public ModelInfo modelInfo() {
         try {
             ModelInfo response = restClient.get()
@@ -105,7 +128,7 @@ public class AiInferenceClient {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record ClsModelRuntime(String key, Boolean loaded) {
+    public record ClsModelRuntime(String key, String version, Boolean loaded) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

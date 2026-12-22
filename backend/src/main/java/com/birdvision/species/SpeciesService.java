@@ -4,6 +4,7 @@ import com.birdvision.ai.AiInferenceClient;
 import com.birdvision.common.BusinessException;
 import com.birdvision.common.PageQuery;
 import com.birdvision.common.PageResponse;
+import com.birdvision.model.ClsModelService;
 import com.birdvision.storage.StorageService;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Sort;
@@ -25,14 +26,17 @@ public class SpeciesService {
     private final SpeciesRepository speciesRepository;
     private final StorageService storageService;
     private final AiInferenceClient aiClient;
+    private final ClsModelService clsModelService;
 
     public SpeciesService(
             SpeciesRepository speciesRepository,
             StorageService storageService,
-            AiInferenceClient aiClient) {
+            AiInferenceClient aiClient,
+            ClsModelService clsModelService) {
         this.speciesRepository = speciesRepository;
         this.storageService = storageService;
         this.aiClient = aiClient;
+        this.clsModelService = clsModelService;
     }
 
     @Transactional(readOnly = true)
@@ -151,7 +155,7 @@ public class SpeciesService {
             speciesRepository.save(species);
             created++;
         }
-        return new ImportResult(model.modelVersion(), created, skipped);
+        return new ImportResult(activeModelVersion(model), created, skipped);
     }
 
     @Transactional(readOnly = true)
@@ -182,7 +186,7 @@ public class SpeciesService {
                 .map(species -> new StoredClass(species.getId(), species.getClassId(), species.getChineseName()))
                 .toList();
         return new ConsistencyReport(
-                model.modelVersion(),
+                activeModelVersion(model),
                 missing.isEmpty() && mismatches.isEmpty() && extra.isEmpty(),
                 matched,
                 missing,
@@ -243,6 +247,15 @@ public class SpeciesService {
             }
         }
         return classes;
+    }
+
+    /**
+     * 一致性检查 / 导入结果里展示的「模型」应使用当前激活分类模型的版本号，
+     * 与识别记录中的 modelVersion 一致；AI 服务 /model-info 的兜底版本串作为回退。
+     */
+    private String activeModelVersion(AiInferenceClient.ModelInfo model) {
+        String version = aiClient.clsVersion(clsModelService.activeKey());
+        return (version == null || version.isBlank()) ? model.modelVersion() : version;
     }
 
     private void apply(Species species, SpeciesCommand command) {
