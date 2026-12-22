@@ -139,15 +139,7 @@ onMounted(load)
   flex-wrap: wrap;
 }
 
-.tag {
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--border, #e5e7eb);
-  font-size: 12px;
-  color: var(--muted, #6b7280);
-}
-
 .muted {
-  color: var(--muted, #6b7280);
+  color: var(--muted);
 }
 </style>

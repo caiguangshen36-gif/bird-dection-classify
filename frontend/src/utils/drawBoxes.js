@@ -1,5 +1,5 @@
-const BOX_COLOR = '#2f4a38'
-const LABEL_FILL = '#f7f4ea'
+const BOX_COLOR = '#0f6b57'
+const LABEL_FILL = '#ffffff'
 
 export function drawDetections(canvas, image, detections) {
   if (!canvas || !image) return

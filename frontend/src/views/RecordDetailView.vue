@@ -47,8 +47,8 @@
       <div class="panel">
         <h2>检测结果</h2>
         <p v-if="!record.detections.length" class="empty">没有检测到鸟。</p>
-        <div v-else class="table-wrap">
-          <table>
+          <div v-else class="table-wrap">
+            <table class="detail-table">
             <thead>
               <tr>
                 <th>序号</th>
@@ -215,5 +215,10 @@ onBeforeUnmount(() => {
 
 .actions a {
   text-decoration: none;
+}
+
+.detail-table th,
+.detail-table td {
+  white-space: nowrap;
 }
 </style>

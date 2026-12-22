@@ -20,7 +20,7 @@
           <input v-model="form.newPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="64" />
         </label>
         <p v-if="error" class="message error">{{ error }}</p>
-        <button class="btn" type="submit" :disabled="submitting">
+        <button class="btn primary-lg" type="submit" :disabled="submitting">
           {{ submitting ? '提交中' : '修改密码' }}
         </button>
       </form>

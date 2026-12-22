@@ -1,6 +1,7 @@
 <template>
   <section class="auth-page">
     <div class="auth-card">
+      <BrandMark stacked subtitle="鸟类检测识别系统" />
       <h1>注册</h1>
       <p class="lead">注册后的角色是普通用户。管理员账号由后端启动时创建。</p>
       <form class="form" @submit.prevent="submit">
@@ -20,7 +21,7 @@
         </label>
         <p v-if="error" class="message error">{{ error }}</p>
         <div class="actions">
-          <button class="btn" type="submit" :disabled="submitting">
+          <button class="btn primary-lg" type="submit" :disabled="submitting">
             {{ submitting ? '提交中' : '注册并登录' }}
           </button>
           <router-link to="/login">已有账号</router-link>
@@ -33,6 +34,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import BrandMark from '../components/BrandMark.vue'
 import { useAuthStore } from '../stores/auth'
 
 const auth = useAuthStore()

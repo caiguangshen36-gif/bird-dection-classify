@@ -33,7 +33,9 @@
         <p v-if="!species.imageUrl || imageBroken" class="empty">暂无示例图片。</p>
       </div>
     </div>
-    <router-link v-if="species" to="/species">返回图鉴</router-link>
+    <p v-if="species" class="actions back-row">
+      <router-link class="btn secondary" to="/species">返回图鉴</router-link>
+    </p>
   </section>
 </template>
 
@@ -89,6 +91,7 @@ watch(() => route.params.id, (id) => load(id), { immediate: true })
   display: block;
   max-width: 100%;
   height: auto;
-  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  image-rendering: auto;
 }
 </style>

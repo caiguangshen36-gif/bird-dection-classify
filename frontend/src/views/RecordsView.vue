@@ -138,8 +138,11 @@ onMounted(load)
 
 <style scoped>
 .row-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   min-width: 44px;
+  min-height: 36px;
   padding: 6px 8px;
+  font-weight: 600;
 }
 </style>

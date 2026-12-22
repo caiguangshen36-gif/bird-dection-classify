@@ -149,14 +149,16 @@ onMounted(reload)
 }
 
 .bar-track {
-  height: 14px;
-  background: var(--moss-soft);
-  border: 1px solid var(--line);
+  height: 12px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  overflow: hidden;
 }
 
 .bar-fill {
   height: 100%;
-  background: var(--moss);
+  background: var(--accent);
+  border-radius: 999px;
 }
 
 .bar-value {

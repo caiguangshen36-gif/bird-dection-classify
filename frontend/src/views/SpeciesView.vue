@@ -28,7 +28,7 @@
                 <td>{{ item.chineseName }}</td>
                 <td>{{ item.englishName || '—' }}</td>
                 <td>{{ item.scientificName || '—' }}</td>
-                <td><router-link :to="`/species/${item.id}`">详情</router-link></td>
+                <td><router-link class="row-link" :to="`/species/${item.id}`">详情</router-link></td>
               </tr>
             </tbody>
           </table>
@@ -92,3 +92,14 @@ function changePage(next) {
 
 onMounted(load)
 </script>
+
+<style scoped>
+.row-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 6px 8px;
+  font-weight: 600;
+}
+</style>
