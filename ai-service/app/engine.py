@@ -14,6 +14,7 @@ from .processing import (
     decode_detections,
     rescale_boxes,
     clip_boxes,
+    expand_box,
 )
 
 logger = logging.getLogger("bird.ai")
@@ -63,20 +64,53 @@ class TwoStageEngine:
     def __init__(self, s=settings):
         self.settings = s
         self.det = OnnxModel("检测", s.det_model)
-        self.cls = OnnxModel("分类", s.cls_model)
+        self.cls_models = {
+            key: OnnxModel(f"分类-{key}", cfg["path"])
+            for key, cfg in s.cls_models.items()
+        }
         self.class_names = _load_class_names(s.class_names_path)
 
-    def missing(self):
-        return [m.name for m in (self.det, self.cls) if not m.loaded]
+    @property
+    def default_cls_key(self):
+        key = self.settings.default_cls_model
+        return key if key in self.cls_models else next(iter(self.cls_models))
 
-    def predict(self, rgb):
-        """rgb: HWC uint8 原图（RGB）。返回 [{classId, speciesName, confidence, bbox}, ...]。"""
-        missing = self.missing()
+    def cls_model_meta(self):
+        """返回每个分类模型的元信息（用于 /models 接口展示）。"""
+        return [
+            {
+                "key": key,
+                "version": cfg["version"],
+                "imgsz": cfg["imgsz"],
+                "expand": cfg["expand"],
+                "loaded": self.cls_models[key].loaded,
+            }
+            for key, cfg in self.settings.cls_models.items()
+        ]
+
+    def cls_version(self, key):
+        return self.settings.cls_models[key]["version"]
+
+    def predict(self, rgb, cls_key=None):
+        """rgb: HWC uint8 原图（RGB）。cls_key 选择分类模型（缺省用默认）。
+
+        返回 (detections, model_version)：detections 为
+        [{classId, speciesName, confidence, bbox, ...}, ...]。
+        """
+        key = cls_key or self.default_cls_key
+        if key not in self.cls_models:
+            raise RuntimeError("未知分类模型：" + str(key))
+        cls = self.cls_models[key]
+        cfg = self.settings.cls_models[key]
+
+        missing = [m.name for m in (self.det, cls) if not m.loaded]
         if missing:
             raise RuntimeError("缺少模型文件：" + "、".join(missing) + "（详见 web-platform/训练操作书.md）")
 
         h, w = rgb.shape[:2]
         s = self.settings
+        imgsz = cfg["imgsz"]
+        expand = cfg["expand"]
 
         # ① 检测：BGR letterbox -> 推理 -> 解码/NMS -> 还原到原图坐标
         bgr = rgb[..., ::-1]
@@ -86,16 +120,17 @@ class TwoStageEngine:
         xyxy, det_conf = decode_detections(det_out, s.conf_thresh, s.iou_thresh)
         xyxy = clip_boxes(rescale_boxes(xyxy, ratio, left, top), w, h)
 
-        # ② 逐个裁剪 -> 分类认种
+        # ② 逐个裁剪 -> 分类认种（crop 可按模型配置外扩，bbox 仍用原始检测框）
         detections = []
         for box, dconf in zip(xyxy, det_conf):
-            x1, y1, x2, y2 = box
+            crop_box = expand_box(box, expand, w, h) if expand > 0 else box
+            x1, y1, x2, y2 = crop_box
             crop = rgb[int(round(y1)):int(round(y2)), int(round(x1)):int(round(x2))]
             if crop.size == 0 or crop.shape[0] < 2 or crop.shape[1] < 2:
                 continue
 
-            cls_in = classify_preprocess(crop, s.cls_imgsz)
-            out = self.cls.run(cls_in).reshape(-1)
+            cls_in = classify_preprocess(crop, imgsz)
+            out = cls.run(cls_in).reshape(-1)
             probs = to_probs(out)
             cls_id = int(probs.argmax())
             cls_conf = float(probs[cls_id])
@@ -109,13 +144,13 @@ class TwoStageEngine:
                 "detConf": round(float(dconf), 4),
                 "clsConf": round(cls_conf, 4),
                 "bbox": {
-                    "x1": round(float(x1), 2),
-                    "y1": round(float(y1), 2),
-                    "x2": round(float(x2), 2),
-                    "y2": round(float(y2), 2),
+                    "x1": round(float(box[0]), 2),
+                    "y1": round(float(box[1]), 2),
+                    "x2": round(float(box[2]), 2),
+                    "y2": round(float(box[3]), 2),
                 },
             })
-        return detections
+        return detections, self.cls_version(key)
 
     def _species_name(self, idx):
         if 0 <= idx < len(self.class_names):

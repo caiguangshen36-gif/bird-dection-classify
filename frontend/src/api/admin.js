@@ -76,3 +76,11 @@ export function uploadSpeciesImage(id, file) {
 export function listOperationLogs(page = 0, size = 20) {
   return http.get('/admin/operation-logs', { params: { page, size } })
 }
+
+export function listClsModels() {
+  return http.get('/admin/models')
+}
+
+export function activateClsModel(key) {
+  return http.post(`/admin/models/${key}/activate`)
+}

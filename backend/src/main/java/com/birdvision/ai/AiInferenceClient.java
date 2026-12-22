@@ -14,7 +14,9 @@ import org.springframework.web.client.RestClientException;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class AiInferenceClient {
@@ -36,12 +38,15 @@ public class AiInferenceClient {
         this.restClient = builder.baseUrl(baseUrl).requestFactory(requestFactory).build();
     }
 
-    public PredictionResponse predict(Path imagePath) {
+    public PredictionResponse predict(Path imagePath, String clsModelKey) {
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         body.add("file", new FileSystemResource(imagePath));
         try {
             PredictionResponse response = restClient.post()
-                    .uri("/predict")
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/predict")
+                            .queryParam("clsModel", clsModelKey)
+                            .build())
                     .contentType(MediaType.MULTIPART_FORM_DATA)
                     .body(body)
                     .retrieve()
@@ -52,6 +57,31 @@ public class AiInferenceClient {
             return response;
         } catch (RestClientException exception) {
             throw new AiServiceException("AI 推理服务暂时不可用", exception);
+        }
+    }
+
+    /**
+     * 读取 AI 服务各分类模型的加载状态（key -> 是否已加载）。失败或服务不可用时
+     * 返回空 Map（调用方据此显示"未知"），不影响主流程。
+     */
+    public Map<String, Boolean> clsModelsLoaded() {
+        try {
+            ModelsInfo response = restClient.get()
+                    .uri("/models")
+                    .retrieve()
+                    .body(ModelsInfo.class);
+            if (response == null || response.classification() == null) {
+                return Map.of();
+            }
+            Map<String, Boolean> loaded = new LinkedHashMap<>();
+            for (ClsModelRuntime model : response.classification()) {
+                if (model.key() != null) {
+                    loaded.put(model.key(), model.loaded());
+                }
+            }
+            return loaded;
+        } catch (RestClientException exception) {
+            return Map.of();
         }
     }
 
@@ -68,6 +98,14 @@ public class AiInferenceClient {
         } catch (RestClientException exception) {
             throw new AiServiceException("AI 推理服务暂时不可用", exception);
         }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record ModelsInfo(List<ClsModelRuntime> classification) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record ClsModelRuntime(String key, Boolean loaded) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

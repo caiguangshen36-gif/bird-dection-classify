@@ -121,3 +121,22 @@ def clip_boxes(xyxy, width, height):
     out[:, 2] = np.clip(out[:, 2], 0, width)
     out[:, 3] = np.clip(out[:, 3], 0, height)
     return out
+
+
+def expand_box(box, ratio, width, height):
+    """把检测框四周按比例外扩（ratio 为各边相对框宽/高的比例），并裁回图片边界。
+
+    仅用于生成分类输入 crop（v2 需要鸟身外扩 15% 保留背景）；返回给前端的 bbox
+    仍是原始检测框，不受此影响。ratio=0 时等价于原框。
+    """
+    x1, y1, x2, y2 = box
+    bw = x2 - x1
+    bh = y2 - y1
+    dx = bw * ratio
+    dy = bh * ratio
+    return (
+        max(0.0, float(x1) - dx),
+        max(0.0, float(y1) - dy),
+        min(float(width), float(x2) + dx),
+        min(float(height), float(y2) + dy),
+    )

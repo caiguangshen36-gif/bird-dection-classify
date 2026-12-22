@@ -16,6 +16,7 @@ import AdminRecordDetailView from '../views/admin/RecordDetailView.vue'
 import AdminSpeciesView from '../views/admin/SpeciesView.vue'
 import AdminStatsView from '../views/admin/StatsView.vue'
 import AdminOperationLogsView from '../views/admin/OperationLogsView.vue'
+import AdminModelsView from '../views/admin/ModelsView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
 
 const router = createRouter({
@@ -42,6 +43,7 @@ const router = createRouter({
         { path: 'admin/species', component: AdminSpeciesView, meta: { title: '图鉴管理', admin: true } },
         { path: 'admin/stats', component: AdminStatsView, meta: { title: '全局统计', admin: true } },
         { path: 'admin/operation-logs', component: AdminOperationLogsView, meta: { title: '操作日志', admin: true } },
+        { path: 'admin/models', component: AdminModelsView, meta: { title: '模型管理', admin: true } },
       ],
     },
     { path: '/:pathMatch(.*)*', component: NotFoundView, meta: { title: '页面不存在' } },

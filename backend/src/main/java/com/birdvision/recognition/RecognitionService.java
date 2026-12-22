@@ -5,6 +5,7 @@ import com.birdvision.ai.AiInferenceClient;
 import com.birdvision.common.BusinessException;
 import com.birdvision.common.PageQuery;
 import com.birdvision.common.PageResponse;
+import com.birdvision.model.ClsModelService;
 import com.birdvision.storage.StorageService;
 import com.birdvision.user.User;
 import com.birdvision.user.UserRepository;
@@ -37,6 +38,7 @@ public class RecognitionService {
     private final StorageService storageService;
     private final AiInferenceClient aiClient;
     private final OperationLogService operationLogService;
+    private final ClsModelService clsModelService;
     private final TransactionTemplate transactionTemplate;
 
     public RecognitionService(
@@ -46,6 +48,7 @@ public class RecognitionService {
             StorageService storageService,
             AiInferenceClient aiClient,
             OperationLogService operationLogService,
+            ClsModelService clsModelService,
             PlatformTransactionManager transactionManager) {
         this.userRepository = userRepository;
         this.recordRepository = recordRepository;
@@ -53,6 +56,7 @@ public class RecognitionService {
         this.storageService = storageService;
         this.aiClient = aiClient;
         this.operationLogService = operationLogService;
+        this.clsModelService = clsModelService;
         this.transactionTemplate = new TransactionTemplate(transactionManager);
     }
 
@@ -214,7 +218,8 @@ public class RecognitionService {
 
     private RecognitionView applyPrediction(RecognitionRecord record, Path imagePath) {
         try {
-            AiInferenceClient.PredictionResponse prediction = aiClient.predict(imagePath);
+            AiInferenceClient.PredictionResponse prediction =
+                    aiClient.predict(imagePath, clsModelService.activeKey());
             List<DetectionResult> detections = prediction.detections().stream()
                     .map(item -> toEntity(record, item))
                     .toList();

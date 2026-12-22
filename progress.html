@@ -428,17 +428,17 @@
       "id": "integrate", "name": "接入区", "habitat": "真实推理服务",
       "tasks": [
         { "id": "place-models", "title": "模型文件放入 models/", "desc": "bird_det.onnx / bird_cls_top100.onnx / class_names.json", "xp": 20, "done": true },
-        { "id": "single-predict", "title": "本机 /predict 单图推理跑通", "desc": "传一张鸟图返回真实物种 + 置信度 + 框", "xp": 30, "done": false },
-        { "id": "empty-predict", "title": "无鸟图返回空验证", "desc": "传无鸟图返回空 detections", "xp": 15, "done": false }
+        { "id": "single-predict", "title": "本机 /predict 单图推理跑通", "desc": "传一张鸟图返回真实物种 + 置信度 + 框", "xp": 30, "done": true },
+        { "id": "empty-predict", "title": "无鸟图返回空验证", "desc": "传无鸟图返回空 detections", "xp": 15, "done": true }
       ]
     },
     {
       "id": "integrate-full", "name": "联调区", "habitat": "三层联调",
       "tasks": [
-        { "id": "start-stack", "title": "启动 MySQL + 后端 + AI + 前端", "desc": "docker compose 或手动起三层", "xp": 20, "done": false },
-        { "id": "main-flow", "title": "主链路走通", "desc": "登录 → 上传 → 画框 → 历史记录", "xp": 40, "done": false },
-        { "id": "bbox-align", "title": "框坐标对齐验证", "desc": "前端画框位置与返回坐标一致", "xp": 20, "done": false },
-        { "id": "import-species", "title": "导入鸟种图鉴", "desc": "POST /api/admin/species/import 灌入 top100", "xp": 15, "done": false }
+        { "id": "start-stack", "title": "启动 MySQL + 后端 + AI + 前端", "desc": "docker compose 或手动起三层", "xp": 20, "done": true },
+        { "id": "main-flow", "title": "主链路走通", "desc": "登录 → 上传 → 画框 → 历史记录", "xp": 40, "done": true },
+        { "id": "bbox-align", "title": "框坐标对齐验证", "desc": "前端画框位置与返回坐标一致", "xp": 20, "done": true },
+        { "id": "import-species", "title": "导入鸟种图鉴", "desc": "POST /api/admin/species/import 灌入 top100", "xp": 15, "done": true }
       ]
     },
     {

@@ -10,7 +10,7 @@ import logging
 import time
 
 import numpy as np
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
@@ -56,7 +56,7 @@ def health():
         "status": "UP",
         "modelVersion": settings.model_version,
         "detModelLoaded": engine.det.loaded,
-        "clsModelLoaded": engine.cls.loaded,
+        "clsModels": {key: model.loaded for key, model in engine.cls_models.items()},
         "classCount": len(engine.class_names),
     }
 
@@ -81,8 +81,23 @@ def model_info():
     }
 
 
+@app.get("/models")
+def models():
+    """列出检测模型与所有分类模型及其加载状态（供管理端展示/切换用）。"""
+    return {
+        "detection": {"loaded": engine.det.loaded},
+        "default": engine.default_cls_key,
+        "classification": engine.cls_model_meta(),
+    }
+
+
 @app.post("/predict", response_model=PredictResponse)
-async def predict(file: UploadFile = File(...)):
+async def predict(
+        file: UploadFile = File(...),
+        cls_model: str = Query(settings.default_cls_model, alias="clsModel")):
+    if cls_model not in engine.cls_models:
+        raise HTTPException(status_code=400, detail="未知分类模型：" + cls_model)
+
     content = await file.read()
     if not content:
         raise HTTPException(status_code=400, detail="请上传图片")
@@ -101,7 +116,7 @@ async def predict(file: UploadFile = File(...)):
 
     t0 = time.perf_counter()
     try:
-        detections = engine.predict(rgb)
+        detections, model_version = engine.predict(rgb, cls_model)
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     inference_ms = int((time.perf_counter() - t0) * 1000)
@@ -111,6 +126,6 @@ async def predict(file: UploadFile = File(...)):
         imageWidth=w,
         imageHeight=h,
         inferenceTimeMs=inference_ms,
-        modelVersion=settings.model_version,
+        modelVersion=model_version,
         detections=[Detection(**d) for d in detections],
     )

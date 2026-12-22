@@ -26,20 +26,40 @@ def _env_float(key, default):
 
 
 class Settings:
-    # 两个模型 + 类别映射，路径相对 ai-service 目录（可用绝对路径覆盖）
+    # 检测模型 + 类别映射，路径相对 ai-service 目录（可用绝对路径覆盖）
     det_model = _env("DET_MODEL", "models/bird_det.onnx")
-    cls_model = _env("CLS_MODEL", "models/bird_cls_top100.onnx")
     class_names_path = _env("CLASS_NAMES", "models/class_names.json")
 
     # 输入尺寸必须和训练/导出时的 imgsz 一致
     det_imgsz = _env_int("DET_IMGSZ", 640)   # 检测模型输入
-    cls_imgsz = _env_int("CLS_IMGSZ", 224)   # 分类模型输入
 
     # 阈值
     conf_thresh = _env_float("CONF_THRESH", 0.25)  # 检测置信度阈值
     iou_thresh = _env_float("IOU_THRESH", 0.45)    # NMS IoU 阈值
 
     model_version = _env("MODEL_VERSION", "self-trained-v1")
+
+    # 分类模型注册表：key -> (模型文件, 输入尺寸, 裁剪外扩比例, 版本号)。
+    # 每个分类模型的 imgsz 与 expand 必须与其训练/导出时的裁剪口径一致：
+    #   v1：整图训练，推理贴框裁剪（无外扩），imgsz=224；
+    #   v2：crop 训练（鸟身四周外扩 15% 保留少量背景），imgsz=320。
+    # 切换分类模型时，imgsz 与 expand 随模型一起切换。
+    cls_models = {
+        "v1": {
+            "path": _env("CLS_MODEL_V1", "models/bird_cls_top100.onnx"),
+            "imgsz": _env_int("CLS_IMGSZ_V1", 224),
+            "expand": _env_float("CLS_EXPAND_V1", 0.0),
+            "version": "self-trained-v1",
+        },
+        "v2": {
+            "path": _env("CLS_MODEL_V2", "models/bird_cls_top100_v2.onnx"),
+            "imgsz": _env_int("CLS_IMGSZ_V2", 320),
+            "expand": _env_float("CLS_EXPAND_V2", 0.15),
+            "version": "self-trained-v2",
+        },
+    }
+    # 未显式指定分类模型时使用的默认 key
+    default_cls_model = _env("DEFAULT_CLS_MODEL", "v1")
 
 
 settings = Settings()
