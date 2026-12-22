@@ -37,9 +37,10 @@ web-platform/
 git clone https://github.com/caiguangshen36-gif/bird-dection-classify.git
 cd bird-dection-classify
 
-# 2. 准备环境变量（本地开发用模板即可）
+# 2. 准备环境变量（必填，无默认值）
 cp .env.example .env
-#    交给他人部署前，请修改 MYSQL_ROOT_PASSWORD / JWT_SECRET / ADMIN_PASSWORD
+#    编辑 .env，填写 MYSQL_ROOT_PASSWORD / JWT_SECRET / ADMIN_PASSWORD 三个必填项
+#    JWT_SECRET 至少 32 字节、禁止使用默认值；否则后端会拒绝启动
 
 # 3. 启动 MySQL + AI 服务 + 后端
 docker compose up -d --build
@@ -50,7 +51,9 @@ npm install
 npm run dev
 ```
 
-浏览器打开 `http://localhost:5173`，用默认管理员 `admin` / `admin12345` 登录（未改 `.env` 时）。
+浏览器打开 `http://localhost:5173`，用你在 `.env` 里设置的 `ADMIN_USERNAME` / `ADMIN_PASSWORD` 登录。
+
+> ⚠️ **安全提示**：仓库不再内置任何可用默认密钥/密码。`JWT_SECRET` 一旦泄露，攻击者可伪造任意用户（含 admin）的登录态完全接管系统；`MYSQL_ROOT_PASSWORD` / `ADMIN_PASSWORD` 同理。交给他人部署或联调演示前务必替换为随机值。
 
 验证：
 - 后端健康检查：`http://localhost:8080/api/health`

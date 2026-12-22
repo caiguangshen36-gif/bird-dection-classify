@@ -93,17 +93,17 @@ The single most important invariant: **the `/predict` response shape is fixed**,
 
 These are the things most likely to bite if the system is ever run beyond localhost. Read `test--ver2.0/项目客观评审与优化基准.md` for the full baseline.
 
-- **🔴 Default JWT secret is a live hole.** `app.jwt.secret` defaults to `dev-only-change-this-jwt-secret-32-bytes` in `backend/src/main/resources/application.yml`, and `docker-compose.yml` / `.env.example` also bake it in. The only guard (`ProductionSecurityChecker`) runs solely under `@Profile("prod")`, so any non-prod deployment accepts forged tokens — `test--ver2.0` verified a forged `admin` token returns real data. Before deploying: set `JWT_SECRET` (≥32 bytes) AND run with `SPRING_PROFILES_ACTIVE=prod`. Prefer flipping `ProductionSecurityChecker` to "enforce unless `dev`/`test` profile".
-- **`/predict` has no input limits.** `ai-service/app/main.py` does `await file.read()` with no size/type/dimension cap, and `docker-compose.yml` publishes `:8000` to the host. Directly posting a >10 MB file, a GIF/WebP, or a 6000×6000 (36 MP) PNG all succeed. The backend's 10 MB cap is on **compressed bytes only**, so a small-but-huge-dimension PNG ("decompression bomb") passes the backend too. Harden the AI service (Content-Length/Content-Type/pixel caps) or stop publishing port 8000.
-- **Dangerous bulk endpoint:** `DELETE /api/admin/species` (no `{id}`) wipes the entire species catalog. Keep the UI confirm, but add server-side protection (e.g. `?confirm=all`) or soft-delete.
-- **`recognize()` is not transactional:** the `PROCESSING` record is committed before the AI call; a crash in between leaves it stuck in `PROCESSING` forever. Consider one transaction plus a startup sweep of orphan `PROCESSING` → `FAILED`.
-- Default admin `admin` / `admin12345`, MySQL root password, and `JWT_SECRET` in `.env.example` are dev-only — never deploy with them (see Conventions).
+- **🔴 Default JWT secret — ✅ 已修复 (2026-12-22)。** `app.jwt.secret` 现在**无默认值**（`${JWT_SECRET:}`），`docker-compose.yml` 用 `${JWT_SECRET:?}`（必填），`ProductionSecurityChecker` 已改为白名单豁免 `@Profile("!dev & !test")` —— 任何非 dev/test 环境未设置合法 `JWT_SECRET`（≥32 字节）都会拒绝启动；用旧默认密钥伪造 token 现在返回 401。
+- **`/predict` input limits — ✅ 已修复 (2026-12-22)。** `ai-service/app/main.py` 现在强制 10MB 大小上限(413)、JPG/PNG 格式(415)、解码前 2000 万像素上限(400)；后端 `StorageService` 也在 `ImageIO.read` 前读头部尺寸拒绝 >2000 万像素（解压炸弹不再打穿后端）。
+- **Dangerous bulk endpoint（仍待修，P2）:** `DELETE /api/admin/species` (no `{id}`) wipes the entire species catalog. Keep the UI confirm, but add server-side protection (e.g. `?confirm=all`) or soft-delete.
+- **`recognize()` orphan records — ✅ 已修复 (2026-12-22)。** `RecognitionRecovery`（`ApplicationRunner`）在启动时把孤儿 `PROCESSING` 记录扫成 `FAILED`，推理中途崩溃不再让记录永远卡死。
+- Default admin `admin` / `admin12345`、MySQL root 密码、`JWT_SECRET` 已**不再硬编码进 `.env.example`**（改为空值+必填）；切勿提交真实值。
 
 ## Backend architecture notes
 
 - Package root `com.birdvision`, entry `BirdDetectionApplication` (excludes `UserDetailsServiceAutoConfiguration`; auth is custom JWT, not Spring's UserDetailsService).
 - Domain packages mirror the feature split: `auth`, `user`, `recognition` (record + detection result), `species`, `statistics`, `admin` (users/species/records/operation-log), `storage`, `ai` (the `/predict` client), `security` (JWT filter/service), `config` (security, admin bootstrap, prod-safety checker), `common` (uniform `ApiResponse` / error codes / exception handler).
-- Schema is managed by **Flyway** (`src/main/resources/db/migration/V1…V5.sql`); Hibernate `ddl-auto` is `validate`. Never hand-edit the DB — add a new `V6__….sql` migration.
+- Schema is managed by **Flyway** (`src/main/resources/db/migration/V1…V6.sql`); Hibernate `ddl-auto` is `validate`. Never hand-edit the DB — add a new `V7__….sql` migration.
 - Role model: `USER` / `ADMIN`. `ADMIN_PASSWORD` (env) only seeds the admin on first run. JWT is invalidated immediately on password change / account disable via `credentials_version`.
 - `RecognitionService.applyPrediction` writes the record as `PROCESSING`, then `SUCCESS`/`FAILED`; the AI client deliberately does **not** retry (a read-timeout may mean the model already computed, and a retry would double-infer). Failed records can be retried manually via `POST /api/recognitions/{id}/retry`.
 
@@ -112,3 +112,4 @@ These are the things most likely to bite if the system is ever run beyond localh
 - Source comments and all docs are in **Chinese**; keep new doc comments consistent with that unless asked otherwise.
 - The project is a graduation-project (毕设) demonstration system — prioritize a working, demonstrable main flow (login → upload → draw boxes → history) over production hardening.
 - Default admin is `admin` / `admin12345` (dev only); never commit a real `JWT_SECRET`, `ADMIN_PASSWORD`, or `.env`.
+- **Bug 优化留痕约定**：每次修复 bug 都按固定模板留痕到 `优化记录与销账.md` —— 记录「发现了哪些 bug（编号/级别/现象）→ 怎么发现（复现证据）→ 做出了怎样的优化调整 → 回归验证结果」，并同步更新该文档的「Bug 优化清单表」状态（✅已修复 / ⏳待优化已备份 / ➖不处理）。P2/P3 可先备份、后续再销账。

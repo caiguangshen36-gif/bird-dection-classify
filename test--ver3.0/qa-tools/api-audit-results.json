@@ -1,0 +1,218 @@
+﻿[
+    {
+        "id":  "ENV-01",
+        "name":  "backend health",
+        "ok":  true,
+        "detail":  "{\"success\":true,\"message\":\"æä½æå\",\"data\":{\"time\":\"2026-12-22T03:20:24.304709500Z\",\"status\":\"UP\"}}"
+    },
+    {
+        "id":  "ENV-02",
+        "name":  "ai health",
+        "ok":  true,
+        "detail":  "{\"status\":\"UP\",\"modelVersion\":\"self-trained-v1\",\"detModelLoaded\":true,\"clsModels\":{\"v1\":true,\"v2\":true},\"classCount\":100}"
+    },
+    {
+        "id":  "ENV-03",
+        "name":  "ai /models unauthenticated",
+        "ok":  true,
+        "detail":  "{\"detection\":{\"loaded\":true},\"default\":\"v1\",\"classification\":[{\"key\":\"v1\",\"version\":\"self-trained-v1\",\"imgsz\":224,\"expand\":0.0,\"loaded\":true},{\"key\":\"v2\",\"version\":\"self-trained-v2\",\"imgsz\":320,\"expand\":0.15,\"loaded\":true}]}"
+    },
+    {
+        "id":  "AUTH-01",
+        "name":  "admin login",
+        "ok":  true,
+        "detail":  "status=200"
+    },
+    {
+        "id":  "MOD-01",
+        "name":  "admin list models",
+        "ok":  true,
+        "detail":  "{\"success\":true,\"message\":\"æä½æå\",\"data\":{\"currentKey\":\"v1\",\"models\":[{\"id\":1,\"key\":\"v1\",\"name\":\"yolov8m-cls\",\"description\":\"åºçº¿ï¼æ´å¾è®­ç»ï¼224 è¾å\u0085¥ï¼æ¨çè´´æ¡è£åªï¼æ å¤æ©ï¼\",\"imgsz\":224,\"expandRatio\":0.0000,\"active\":true,\"loaded\":true,\"updatedAt\":\"2026-12-22T10:56:48.527788\"},{\"id\":2,\"key\":\"v2\",\"name\":\"yolo11m-cls\",\"description\":\"ä¼åï¼crop è®­ç»ï¼320 è¾å\u0085¥ï¼é¸èº«åå¨å¤æ© 15% ä¿çèæ¯\",\"imgsz\":320,\"expandRatio\":0.1500,\"active\":false,\"loaded\":true,\"updatedAt\":\"2026-12-22T10:56:48.527788\"}]}}"
+    },
+    {
+        "id":  "MOD-02",
+        "name":  "unauth cannot list models",
+        "ok":  true,
+        "detail":  "status=401 "
+    },
+    {
+        "id":  "MOD-03",
+        "name":  "unknown model key rejected",
+        "ok":  true,
+        "detail":  "status=400 {\"success\":false,\"message\":\"分类模型不存在\",\"code\":\"BAD_REQUEST\"}"
+    },
+    {
+        "id":  "AUTH-02",
+        "name":  "register normal user",
+        "ok":  true,
+        "detail":  "user=v3user_762152 status=200"
+    },
+    {
+        "id":  "MOD-04",
+        "name":  "user cannot list models",
+        "ok":  true,
+        "detail":  "status=403 "
+    },
+    {
+        "id":  "MOD-05",
+        "name":  "user cannot switch models",
+        "ok":  true,
+        "detail":  "status=403 "
+    },
+    {
+        "id":  "REC-01",
+        "name":  "recognize current model",
+        "ok":  true,
+        "detail":  "status=200 model=self-trained-v1 dets=0 id=63"
+    },
+    {
+        "id":  "MOD-06",
+        "name":  "admin switch to v2",
+        "ok":  true,
+        "detail":  "{\"success\":true,\"message\":\"åç±»æ¨¡åå·²åæ¢\",\"data\":{\"currentKey\":\"v2\",\"models\":[{\"id\":1,\"key\":\"v1\",\"name\":\"yolov8m-cls\",\"description\":\"åºçº¿ï¼æ´å¾è®­ç»ï¼224 è¾å\u0085¥ï¼æ¨çè´´æ¡è£åªï¼æ å¤æ©ï¼\",\"imgsz\":224,\"expandRatio\":0.0000,\"active\":false,\"loaded\":true,\"updatedAt\":\"2026-12-22T11:20:30.481037\"},{\"id\":2,\"key\":\"v2\",\"name\":\"yolo11m-cls\",\"description\":\"ä¼åï¼crop è®­ç»ï¼320 è¾å\u0085¥ï¼é¸èº«åå¨å¤æ© 15% ä¿çèæ¯\",\"imgsz\":320,\"expandRatio\":0.1500,\"active\":true,\"loaded\":true,\"updatedAt\":\"2026-12-22T11:20:30.481037\"}]}}"
+    },
+    {
+        "id":  "REC-02",
+        "name":  "recognize after switch uses v2",
+        "ok":  true,
+        "detail":  "status=200 model=self-trained-v2 dets=0"
+    },
+    {
+        "id":  "MOD-07",
+        "name":  "restore model v1",
+        "ok":  true,
+        "detail":  "{\"success\":true,\"message\":\"åç±»æ¨¡åå·²åæ¢\",\"data\":{\"currentKey\":\"v1\",\"models\":[{\"id\":1,\"key\":\"v1\",\"name\":\"yolov8m-cls\",\"description\":\"åºçº¿ï¼æ´å¾è®­ç»ï¼224 è¾å\u0085¥ï¼æ¨çè´´æ¡è£åªï¼æ å¤æ©ï¼\",\"imgsz\":224,\"expandRatio\":0.0000,\"active\":true,\"loaded\":true,\"updatedAt\":\"2026-12-22T11:20:34.53378\"},{\"id\":2,\"key\":\"v2\",\"name\":\"yolo11m-cls\",\"description\":\"ä¼åï¼crop è®­ç»ï¼320 è¾å\u0085¥ï¼é¸èº«åå¨å¤æ© 15% ä¿çèæ¯\",\"imgsz\":320,\"expandRatio\":0.1500,\"active\":false,\"loaded\":true,\"updatedAt\":\"2026-12-22T11:20:34.53378\"}]}}"
+    },
+    {
+        "id":  "IDOR-01",
+        "name":  "user cannot read admin record",
+        "ok":  true,
+        "detail":  "status=400 {\"success\":false,\"message\":\"识别记录不存在\",\"code\":\"BAD_REQUEST\"}"
+    },
+    {
+        "id":  "STAT-01",
+        "name":  "PENDING filter empty",
+        "ok":  true,
+        "detail":  "total=0"
+    },
+    {
+        "id":  "STAT-02",
+        "name":  "stats payload",
+        "ok":  true,
+        "detail":  "{\"success\":true,\"message\":\"æä½æå\",\"data\":{\"totalCount\":59,\"successCount\":59,\"failedCount\":0,\"pendingCount\":0,\"processingCount\":0,\"averageInferenceTimeMs\":1572.7,\"speciesCountRule\":\"ææ£æµæ¡è®¡æ°ï¼åä¸å¼ å¾çä¸­çä¸¤åªåç§é¸è®¡ä¸º 2ï¼åªç»è®¡è¯å«æåçç»æã\",\"speciesCounts\":[{\"name\":\"èµ¤é¢é¸­\",\"count\":7},{\"name\":\"çº¢å´é¸¥\",\"count\":6},{\"name\":\"å¤§ç½é¹­\",\"count\":5},{\"name\":\"çµå´é¸­\",\"count\":4},{\"name\":\"ç½çé¸­\",\"count\":4},{\"name\":\"é¹é¸²\",\"count\":4},{\"name\":\"æ± é¹­\",\"count\":3},{\"name\":\"é»é¢æ¤é¸\",\"count\":3},{\"name\":\"ç½é¹­\",\"count\":2},{\"name\":\"ç»¿å¤´é¸­\",\"count\":2},{\"name\":\"å\u0085«å¥\",\"count\":1},{\"name\":\"æå¤´é¸ºé¹ \",\"count\":1},{\"name\":\"æ®éé¸¬é¹\",\"count\":1},{\"name\":\"ç½éª¨é¡¶\",\"count\":1},{\"name\":\"çº¢å¤´æ½é¸­\",\"count\":1},{\"name\":\"é»ç¿\u0085é¿èé¹¬\",\"count\":1}],\"trendGranularity\":\"day\",\"trend\":[{\"period\":\"2026-12-21\",\"count\":47},{\"period\":\"2026-12-22\",\"count\":12}]}}"
+    },
+    {
+        "id":  "UPL-01",
+        "name":  "non-multipart upload is 400",
+        "ok":  true,
+        "detail":  "status=400 {\"success\":false,\"message\":\"上传请求格式不正确\",\"code\":\"BAD_REQUEST\"}"
+    },
+    {
+        "id":  "UPL-02",
+        "name":  "fake jpg rejected",
+        "ok":  true,
+        "detail":  "status=400 {\"success\":false,\"message\":\"涓婁紶鏂囦欢涓嶆槸鏈夋晥鍥剧墖\",\"code\":\"BAD_REQUEST\"}"
+    },
+    {
+        "id":  "UPL-03",
+        "name":  "gif disguised as jpg rejected",
+        "ok":  true,
+        "detail":  "status=400 {\"success\":false,\"message\":\"涓婁紶鏂囦欢涓嶆槸鏈夋晥鍥剧墖\",\"code\":\"BAD_REQUEST\"}"
+    },
+    {
+        "id":  "UPL-04",
+        "name":  " \u003e10MB rejected by backend",
+        "ok":  true,
+        "detail":  "status=413 {\"success\":false,\"message\":\"涓婁紶鏂囦欢瓒呰繃澶у皬闄愬埗\",\"code\":\"PAYLOAD_TOO_LARGE\"}"
+    },
+    {
+        "id":  "UPL-05",
+        "name":  "6000px bomb accepted by backend",
+        "ok":  true,
+        "detail":  "status=200 id=65 dets=0"
+    },
+    {
+        "id":  "AI-01",
+        "name":  "AI accepts GIF",
+        "ok":  true,
+        "detail":  "status=200"
+    },
+    {
+        "id":  "AI-02",
+        "name":  "AI accepts WebP",
+        "ok":  true,
+        "detail":  "status=200"
+    },
+    {
+        "id":  "AI-03",
+        "name":  "AI accepts \u003e10MB",
+        "ok":  true,
+        "detail":  "status=200"
+    },
+    {
+        "id":  "AI-04",
+        "name":  "AI clsModel=v2",
+        "ok":  false,
+        "detail":  "status=0 model="
+    },
+    {
+        "id":  "AI-05",
+        "name":  "AI unknown clsModel 400",
+        "ok":  false,
+        "detail":  "status=0 "
+    },
+    {
+        "id":  "SPC-01",
+        "name":  "user cannot wipe catalog",
+        "ok":  true,
+        "detail":  "status=403"
+    },
+    {
+        "id":  "SPC-02",
+        "name":  "unauth cannot wipe catalog",
+        "ok":  true,
+        "detail":  "status=401"
+    },
+    {
+        "id":  "SEC-01-SRC",
+        "name":  "default jwt secret still in application.yml",
+        "ok":  true,
+        "detail":  "source check"
+    },
+    {
+        "id":  "SPC-03",
+        "name":  "species consistency",
+        "ok":  true,
+        "detail":  "{\"success\":true,\"message\":\"æä½æå\",\"data\":{\"modelVersion\":\"self-trained-v1\",\"consistent\":true,\"matched\":[{\"id\":104,\"classId\":0,\"chineseName\":\"æå¤´é¸ºé¹ \"},{\"id\":105,\"classId\":1,\"chineseName\":\"å±±æé¸ \"},{\"id\":106,\"classId\":2,\"chineseName\":\"å¤§æ»¨é¹¬\"},{\"id\":107,\"classId\":3,\"chineseName\":\"çº¢é¢æ»¨é¹¬\"},{\"id\":108,\"classId\":4,\"chineseName\":\"é»è\u0085¹æ»¨é¹¬\"},{\"id\":109,\"classId\":5,\"chineseName\":\"å¼¯å´æ»¨é¹¬\"},{\"id\":110,\"classId\":6,\"chineseName\":\"éèé¹¬\"},{\"id\":111,\"classId\":7,\"chineseName\":\"çº¢èé¹¬\"},{\"id\":112,\"classId\":8,\"chineseName\":\"æ³½é¹¬\"},{\"id\":113,\"classId\":9,\"chineseName\":\"é¹¤é¹¬\"},{\"id\":114,\"classId\":10,\"chineseName\":\"ç½è\u0085°èé¹¬\"},{\"id\":115,\"classId\":11,\"chineseName\":\"æé¹¬\"},{\"id\":116,\"classId\":12,\"chineseName\":\"ç½è\u0085°æé¹¬\"},{\"id\":117,\"classId\":13,\"chineseName\":\"ä¸­æé¹¬\"},{\"id\":118,\"classId\":14,\"chineseName\":\"æå°¾æ²é¥\"},{\"id\":119,\"classId\":15,\"chineseName\":\"ç¿»ç³é¹¬\"},{\"id\":120,\"classId\":16,\"chineseName\":\"é»å°¾å¡é¹¬\"},{\"id\":121,\"classId\":17,\"chineseName\":\"ç¶é¹¬\"},{\"id\":122,\"classId\":18,\"chineseName\":\"çº¢å´é¸¥\"},{\"id\":123,\"classId\":19,\"chineseName\":\"ç°æé¸»\"},{\"id\":124,\"classId\":20,\"chineseName\":\"éæé¸»\"},{\"id\":125,\"classId\":21,\"chineseName\":\"ç¯é¢é¸»\"},{\"id\":126,\"classId\":22,\"chineseName\":\"éå´æ²é¸»\"},{\"id\":127,\"classId\":23,\"chineseName\":\"èå¤æ²é¸»\"},{\"id\":128,\"classId\":24,\"chineseName\":\"éç¶é¸»\"},{\"id\":129,\"classId\":25,\"chineseName\":\"é»ç¿\u0085é¿èé¹¬\"},{\"id\":130,\"classId\":26,\"chineseName\":\"åå´é¹¬\"},{\"id\":131,\"classId\":27,\"chineseName\":\"å°ä´ä´\"},{\"id\":132,\"classId\":28,\"chineseName\":\"é»è¸çµé¹­\"},{\"id\":133,\"classId\":29,\"chineseName\":\"ç½çµé¹­\"},{\"id\":134,\"classId\":30,\"chineseName\":\"ç½é¹­\"},{\"id\":135,\"classId\":31,\"chineseName\":\"èé¹­\"},{\"id\":136,\"classId\":32,\"chineseName\":\"å¤§ç½é¹­\"},{\"id\":137,\"classId\":33,\"chineseName\":\"çèé¹­\"},{\"id\":138,\"classId\":34,\"chineseName\":\"å¤é¹­\"},{\"id\":139,\"classId\":35,\"chineseName\":\"æ± é¹­\"},{\"id\":140,\"classId\":36,\"chineseName\":\"ç½éª¨é¡¶\"},{\"id\":141,\"classId\":37,\"chineseName\":\"çº¢é¼\"},{\"id\":142,\"classId\":38,\"chineseName\":\"é»é¸¢\"},{\"id\":143,\"classId\":39,\"chineseName\":\"æ®éé¸¬é¹\"},{\"id\":144,\"classId\":40,\"chineseName\":\"æ´è\"},{\"id\":145,\"classId\":41,\"chineseName\":\"ç é¢æé¸ \"},{\"id\":146,\"classId\":42,\"chineseName\":\"ç»¿å¤´é¸­\"},{\"id\":147,\"classId\":43,\"chineseName\":\"éå°¾é¸­\"},{\"id\":148,\"classId\":44,\"chineseName\":\"ç»¿ç¿\u0085é¸­\"},{\"id\":149,\"classId\":45,\"chineseName\":\"æå´é¸­\"},{\"id\":150,\"classId\":46,\"chineseName\":\"çº¢å¤´æ½é¸­\"},{\"id\":151,\"classId\":47,\"chineseName\":\"å¤å¤´æ½é¸­\"},{\"id\":152,\"classId\":48,\"chineseName\":\"ç½çº¹é¸­\"},{\"id\":153,\"classId\":49,\"chineseName\":\"èµ¤é¢é¸­\"},{\"id\":154,\"classId\":50,\"chineseName\":\"ç½çé¸­\"},{\"id\":155,\"classId\":51,\"chineseName\":\"çµå´é¸­\"},{\"id\":156,\"classId\":52,\"chineseName\":\"é»æ°´é¸¡\"},{\"id\":157,\"classId\":53,\"chineseName\":\"çº¢å¤´é¿å°¾å±±é\"},{\"id\":158,\"classId\":54,\"chineseName\":\"çº¯è²å±±é¹ªèº\"},{\"id\":159,\"classId\":55,\"chineseName\":\"é»è\u0085¹å±±é¹ªèº\"},{\"id\":160,\"classId\":56,\"chineseName\":\"é¿å°¾ç¼å¶èº\"},{\"id\":161,\"classId\":57,\"chineseName\":\"å¤§å´ä¹é¸¦\"},{\"id\":162,\"classId\":58,\"chineseName\":\"åé¹\"},{\"id\":163,\"classId\":59,\"chineseName\":\"ç°åé¹\"},{\"id\":164,\"classId\":60,\"chineseName\":\"çº¢å´èé¹\"},{\"id\":165,\"classId\":61,\"chineseName\":\"å®¶ç\"},{\"id\":166,\"classId\":62,\"chineseName\":\"çº¢å°¾ä¼¯å³\"},{\"id\":167,\"classId\":63,\"chineseName\":\"æ£èä¼¯å³\"},{\"id\":168,\"classId\":64,\"chineseName\":\"çº¢èèå°¾é¸²\"},{\"id\":169,\"classId\":65,\"chineseName\":\"åçº¢å°¾é¸²\"},{\"id\":170,\"classId\":66,\"chineseName\":\"ç½è\u0085°é¹é¸²\"},{\"id\":171,\"classId\":67,\"chineseName\":\"é¹é¸²\"},{\"id\":172,\"classId\":68,\"chineseName\":\"åå°¾å¤ªé³é¸\"},{\"id\":173,\"classId\":69,\"chineseName\":\"æ¬§äºå¤§å±±é\"},{\"id\":174,\"classId\":70,\"chineseName\":\"éº»é\"},{\"id\":175,\"classId\":71,\"chineseName\":\"ç½è¸è¦æ¶é¸\"},{\"id\":176,\"classId\":72,\"chineseName\":\"çº¢è³é¹\"},{\"id\":177,\"classId\":73,\"chineseName\":\"ç½å¤´é¹\"},{\"id\":178,\"classId\":74,\"chineseName\":\"ç½åçº¢èé¹\"},{\"id\":179,\"classId\":75,\"chineseName\":\"é¢éå´é¹\"},{\"id\":180,\"classId\":76,\"chineseName\":\"å\u0085«å¥\"},{\"id\":181,\"classId\":77,\"chineseName\":\"é»é¢æ¤é¸\"},{\"id\":182,\"classId\":78,\"chineseName\":\"ä¸å\u0085æ¤é¸\"},{\"id\":183,\"classId\":79,\"chineseName\":\"ç°æ¤é¸\"},{\"id\":184,\"classId\":80,\"chineseName\":\"ä¹é¸«\"},{\"id\":185,\"classId\":81,\"chineseName\":\"æç»¿ç»£ç¼é¸\"},{\"id\":186,\"classId\":82,\"chineseName\":\"å°é¸¦é¹\"},{\"id\":187,\"classId\":83,\"chineseName\":\"åå å·å°¾\"},{\"id\":188,\"classId\":84,\"chineseName\":\"é»å·å°¾\"},{\"id\":189,\"classId\":85,\"chineseName\":\"è¤ç¿\u0085é¸¦é¹\"},{\"id\":190,\"classId\":86,\"chineseName\":\"ç½è\u0085°æé¸\"},{\"id\":191,\"classId\":87,\"chineseName\":\"ææé¸\"},{\"id\":192,\"classId\":88,\"chineseName\":\"ç°é¹¡é¸°\"},{\"id\":193,\"classId\":89,\"chineseName\":\"ç½é¹¡é¸°\"},{\"id\":194,\"classId\":90,\"chineseName\":\"åªé¹\"},{\"id\":195,\"classId\":91,\"chineseName\":\"å¤§æé¹\"},{\"id\":196,\"classId\":92,\"chineseName\":\"è¤æ³èº\"},{\"id\":197,\"classId\":93,\"chineseName\":\"é»è\u0085°æ³èº\"},{\"id\":198,\"classId\":94,\"chineseName\":\"æ®éç¿ é¸\"},{\"id\":199,\"classId\":95,\"chineseName\":\"æé±¼ç\"},{\"id\":200,\"classId\":96,\"chineseName\":\"ç½è¸ç¿¡ç¿ \"},{\"id\":201,\"classId\":97,\"chineseName\":\"ç»ç\"},{\"id\":202,\"classId\":98,\"chineseName\":\"é»è¸åªé¹\"},{\"id\":203,\"classId\":99,\"chineseName\":\"ç½é¢åªé¹\"}],\"missingInDatabase\":[],\"nameMismatches\":[],\"extraInDatabase\":[]}}"
+    },
+    {
+        "id":  "SPC-04",
+        "name":  "public species list",
+        "ok":  true,
+        "detail":  "total=100"
+    },
+    {
+        "id":  "SEC-01",
+        "name":  "forged admin token with default secret",
+        "ok":  true,
+        "detail":  "status=200"
+    },
+    {
+        "id":  "CLN-63",
+        "name":  "delete test record 63",
+        "ok":  true,
+        "detail":  "status=200"
+    },
+    {
+        "id":  "CLN-64",
+        "name":  "delete test record 64",
+        "ok":  true,
+        "detail":  "status=200"
+    },
+    {
+        "id":  "CLN-65",
+        "name":  "delete test record 65",
+        "ok":  true,
+        "detail":  "status=200"
+    }
+]

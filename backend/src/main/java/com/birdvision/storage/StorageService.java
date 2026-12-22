@@ -6,12 +6,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
+import java.util.Iterator;
 import java.util.Locale;
 import java.util.Set;
 
@@ -21,6 +24,9 @@ public class StorageService {
     private static final Set<String> ALLOWED_EXTENSIONS = Set.of(".jpg", ".jpeg", ".png");
     private static final byte[] JPEG_MAGIC = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF};
     private static final byte[] PNG_MAGIC = {(byte) 0x89, 0x50, 0x4E, 0x47};
+
+    /** 解码后像素上限（与 AI 侧一致），在解码前按头部尺寸拒绝，防止解压炸弹吃满内存。 */
+    private static final long MAX_IMAGE_PIXELS = 20_000_000L;
 
     private final Path uploadRoot;
 
@@ -117,13 +123,45 @@ public class StorageService {
             throw BusinessException.badRequest("仅支持 JPG、JPEG 和 PNG 图片");
         }
         try {
-            if (!magicMatches(extension, readHeader(file)) || ImageIO.read(file.getInputStream()) == null) {
+            if (!magicMatches(extension, readHeader(file))) {
+                throw BusinessException.badRequest("上传文件不是有效图片");
+            }
+            rejectOversized(file);
+            if (ImageIO.read(file.getInputStream()) == null) {
                 throw BusinessException.badRequest("上传文件不是有效图片");
             }
         } catch (IOException exception) {
             throw BusinessException.badRequest("无法读取上传图片");
         }
         return extension;
+    }
+
+    /**
+     * 解码前读取图片头部尺寸，拒绝像素过大的图片（解压炸弹：几十 KB 的高分辨率 PNG
+     * 解码后可达上百 MB，只卡压缩字节的 10MB 限制形同虚设）。
+     */
+    private void rejectOversized(MultipartFile file) {
+        try (ImageInputStream input = ImageIO.createImageInputStream(file.getInputStream())) {
+            if (input == null) {
+                throw BusinessException.badRequest("上传文件不是有效图片");
+            }
+            Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
+            if (!readers.hasNext()) {
+                throw BusinessException.badRequest("上传文件不是有效图片");
+            }
+            ImageReader reader = readers.next();
+            try {
+                reader.setInput(input, true, true);
+                long pixels = (long) reader.getWidth(0) * reader.getHeight(0);
+                if (pixels > MAX_IMAGE_PIXELS) {
+                    throw BusinessException.badRequest("图片像素过大，请上传不超过 2000 万像素的图片");
+                }
+            } finally {
+                reader.dispose();
+            }
+        } catch (IOException exception) {
+            throw BusinessException.badRequest("无法读取上传图片");
+        }
     }
 
     private String extensionOf(String originalFilename) {

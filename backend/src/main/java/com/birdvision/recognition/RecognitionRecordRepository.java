@@ -13,6 +13,8 @@ public interface RecognitionRecordRepository
 
     Optional<RecognitionRecord> findByIdAndUserUsername(Long id, String username);
 
+    List<RecognitionRecord> findByStatus(RecognitionRecord.Status status);
+
     @Query("""
             select r.status, count(r)
             from RecognitionRecord r

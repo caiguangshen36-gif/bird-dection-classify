@@ -24,6 +24,12 @@ app = FastAPI(title="鸟类检测与识别推理服务", version="0.2.0")
 # 启动即加载两个模型（缺失只告警，不崩溃；/predict 会返回 503 提示缺哪个）
 engine = TwoStageEngine()
 
+# 输入防护（AI-01 / AI-02）：大小 / 格式 / 像素三重限制，防止直连 :8000 被大文件 / 解压炸弹 DoS
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024        # 10MB，与后端 multipart 限制一致
+MAX_IMAGE_PIXELS = 20_000_000              # 2000 万像素，超限在解码前拒绝
+ALLOWED_FORMATS = {"JPEG", "PNG"}
+Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS  # PIL 兜底，防解码炸弹
+
 
 class BoundingBox(BaseModel):
     x1: float
@@ -101,12 +107,21 @@ async def predict(
     content = await file.read()
     if not content:
         raise HTTPException(status_code=400, detail="请上传图片")
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="图片文件不能超过 10MB")
 
     try:
         with Image.open(io.BytesIO(content)) as im:
+            if im.format not in ALLOWED_FORMATS:
+                raise HTTPException(status_code=415, detail="仅支持 JPG/PNG 格式")
+            # 在解码前按头部尺寸拒绝，避免解压炸弹先吃满内存
+            if im.width * im.height > MAX_IMAGE_PIXELS:
+                raise HTTPException(status_code=400, detail="图片像素过大")
             im = ImageOps.exif_transpose(im)  # 手机照片按 EXIF 摆正
             im = im.convert("RGB")
             rgb = np.asarray(im)
+    except Image.DecompressionBombError:
+        raise HTTPException(status_code=400, detail="图片像素过大")
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise HTTPException(status_code=400, detail="上传文件不是有效图片") from exc
 
