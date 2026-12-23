@@ -34,7 +34,7 @@ Before writing code, read the authoritative docs (in Chinese):
 ### Full stack (Docker, easiest)
 ```bash
 cp .env.example .env          # fill in secrets
-docker compose up -d --build  # mysql + ai + backend; frontend still runs via npm
+docker compose up -d --build  # mysql + ai + backend + frontend（前端 nginx 托管静态 + 反代 /api）
 ```
 MySQL data persists in volume `bird_mysql_data`, uploads in `bird_uploads`.
 
@@ -63,6 +63,7 @@ npm install
 npm run dev      # dev server on :5173, proxies /api → http://localhost:8080
 npm run build    # production build
 ```
+> Docker 部署时前端由 compose 的 `frontend` 服务托管（nginx 静态 + 反代 `/api`），无需 npm；`npm run dev` 仅本地热更新开发用。
 
 ### train/ (run on a GPU machine, not this one)
 Helper scripts for dataset prep and training; all invoked with `python <script>.py`, args documented in `docs/项目文档/训练操作书.md`:

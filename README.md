@@ -15,7 +15,7 @@ web-platform/
 │   └── 项目文档/             # 开发/训练/优化各阶段原始文档（详见《项目开发全景》索引）
 ├── docker-compose.yml       # 一键编排 mysql + ai + backend
 ├── .env.example             # 环境变量模板
-├── frontend/                # Vue3 前端（复制自 bird-detection-frontend，需 npm install）
+├── frontend/                # Vue3 前端（生产走 Docker nginx 托管，开发走 npm）
 ├── backend/                 # Spring Boot 后端（复制自 bird-detection-backend，需 mvn 构建）
 ├── ai-service/              # FastAPI 两阶段推理服务（真实加载两个 ONNX）
 │   ├── app/
@@ -28,7 +28,7 @@ web-platform/
 ### 前置要求
 
 - **Docker Desktop**：跑 MySQL + AI 服务 + 后端。
-- **Node.js ≥ 18**（带 npm）：跑前端。前端没有进 `docker-compose.yml`，必须用 npm 单独启动。
+- **Node.js ≥ 18**（带 npm）：仅本地开发调试前端时需要；Docker 一键启动时前端已进 compose（nginx 托管），无需 Node。
 - **模型文件已就位**：`ai-service/models/` 下需有 `bird_det.onnx`、`bird_cls_top100.onnx`、`class_names.json`
   （三个文件由《训练操作书》训练/生成，需一并提交到仓库；缺失时 `/predict` 会返回 503）。
 
@@ -44,16 +44,11 @@ cp .env.example .env
 #    编辑 .env，填写 MYSQL_ROOT_PASSWORD / JWT_SECRET / ADMIN_PASSWORD 三个必填项
 #    JWT_SECRET 至少 32 字节、禁止使用默认值；否则后端会拒绝启动
 
-# 3. 启动 MySQL + AI 服务 + 后端
+# 3. 一键启动 MySQL + AI 服务 + 后端 + 前端
 docker compose up -d --build
-
-# 4. 启动前端（另开一个终端）
-cd frontend
-npm install
-npm run dev
 ```
 
-浏览器打开 `http://localhost:5173`，用你在 `.env` 里设置的 `ADMIN_USERNAME` / `ADMIN_PASSWORD` 登录。
+浏览器打开 `http://localhost:5173`（前端由 nginx 托管，并把 `/api` 反代到后端），用你在 `.env` 里设置的 `ADMIN_USERNAME` / `ADMIN_PASSWORD` 登录。
 
 > ⚠️ **安全提示**：仓库不再内置任何可用默认密钥/密码。`JWT_SECRET` 一旦泄露，攻击者可伪造任意用户（含 admin）的登录态完全接管系统；`MYSQL_ROOT_PASSWORD` / `ADMIN_PASSWORD` 同理。交给他人部署或联调演示前务必替换为随机值。
 

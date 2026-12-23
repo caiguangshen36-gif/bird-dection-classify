@@ -66,6 +66,17 @@ services:
     volumes:
       - bird_uploads:/app/uploads
 
+  frontend:
+    build:
+      context: ./frontend
+    container_name: bird-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+
 volumes:
   bird_mysql_data:
   bird_uploads:
