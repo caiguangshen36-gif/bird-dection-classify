@@ -105,7 +105,7 @@ class TwoStageEngine:
 
         missing = [m.name for m in (self.det, cls) if not m.loaded]
         if missing:
-            raise RuntimeError("缺少模型文件：" + "、".join(missing) + "（详见 web-platform/训练操作书.md）")
+            raise RuntimeError("缺少模型文件：" + "、".join(missing) + "（详见 web-platform/docs/项目文档/训练操作书.md）")
 
         h, w = rgb.shape[:2]
         s = self.settings

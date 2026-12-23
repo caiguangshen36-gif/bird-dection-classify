@@ -17,15 +17,17 @@ Vue3 frontend (frontend/)  ──REST /api/**──▶  Spring Boot backend (bac
 
 The AI service is a **two-stage inference pipeline**: a single-class detection model (`bird_det.onnx`) boxes every bird, then each crop is fed to a top-100 classification model (`bird_cls_top100.onnx`) to name the species. This is the only layer that is "new"; the frontend and backend are reused essentially unchanged.
 
-Before writing code, read the authoritative docs (all in this directory, in Chinese):
+Before writing code, read the authoritative docs (in Chinese):
+- `项目开发全景.md` — 集成总览：开发→训练→模型优化→bug优化 全流程时间线 + 各文档索引（先读这个）。
 - `README.md` — index and quick start.
-- `开发流程书.md` — architecture, the `/predict` contract, phase plan, per-layer change list.
-- `训练操作书.md` — GPU training workflow for both models (ultralytics / YOLO), ONNX export, `class_names.json` generation.
-- `模型优化训练策略.md` — 分类模型迭代策略（v1/v2）、held-out 测试集、评测趋势记录。
+- `docs/项目文档/开发流程书.md` — architecture, the `/predict` contract, phase plan, per-layer change list.
+- `docs/项目文档/训练操作书.md` — GPU training workflow for both models (ultralytics / YOLO), ONNX export, `class_names.json` generation.
+- `docs/项目文档/模型优化训练策略.md` — 分类模型迭代策略（v1/v2）、held-out 测试集、评测趋势记录。
+- `docs/项目文档/优化记录与销账.md` — bug 留痕台账（清单表 + 销账流水）。
 - `ai-service/README.md`, `backend/README.md` — layer-specific run instructions and API details.
-- `test--ver2.0/项目客观评审与优化基准.md` — objective review + prioritized fix baseline (the "optimize against this" doc).
-- `test--ver2.0/鸟类检测识别平台测试优化报告-ver2.0.md` — latest audit (defects with repro evidence, incl. a verified JWT-forgery hole).
-- `test--ver1.0/鸟类检测识别平台测试优化报告.md` — prior QA round (76 API + 40 UI cases); several of its bugs are now fixed.
+- `test_port/test--ver2.0/项目客观评审与优化基准.md` — objective review + prioritized fix baseline (the "optimize against this" doc).
+- `test_port/test--ver2.0/鸟类检测识别平台测试优化报告-ver2.0.md` — latest audit (defects with repro evidence, incl. a verified JWT-forgery hole).
+- `test_port/test--ver1.0/鸟类检测识别平台测试优化报告.md` — prior QA round (76 API + 40 UI cases); several of its bugs are now fixed.
 
 ## Commands
 
@@ -63,7 +65,7 @@ npm run build    # production build
 ```
 
 ### train/ (run on a GPU machine, not this one)
-Helper scripts for dataset prep and training; all invoked with `python <script>.py`, args documented in `训练操作书.md`:
+Helper scripts for dataset prep and training; all invoked with `python <script>.py`, args documented in `docs/项目文档/训练操作书.md`:
 - `auto_label.py` — auto-label bird boxes with a COCO-pretrained YOLO.
 - `copy_birds_by_excel.py` — copy class folders per an Excel species list.
 - `split_train_val.py` — split class folders into train/val.
@@ -95,7 +97,7 @@ These are the things most likely to bite if the system is ever run beyond localh
 
 - **🔴 Default JWT secret — ✅ 已修复 (2026-12-22)。** `app.jwt.secret` 现在**无默认值**（`${JWT_SECRET:}`），`docker-compose.yml` 用 `${JWT_SECRET:?}`（必填），`ProductionSecurityChecker` 已改为白名单豁免 `@Profile("!dev & !test")` —— 任何非 dev/test 环境未设置合法 `JWT_SECRET`（≥32 字节）都会拒绝启动；用旧默认密钥伪造 token 现在返回 401。
 - **`/predict` input limits — ✅ 已修复 (2026-12-22)。** `ai-service/app/main.py` 现在强制 10MB 大小上限(413)、JPG/PNG 格式(415)、解码前 2000 万像素上限(400)；后端 `StorageService` 也在 `ImageIO.read` 前读头部尺寸拒绝 >2000 万像素（解压炸弹不再打穿后端）。
-- **Dangerous bulk endpoint（仍待修，P2）:** `DELETE /api/admin/species` (no `{id}`) wipes the entire species catalog. Keep the UI confirm, but add server-side protection (e.g. `?confirm=all`) or soft-delete.
+- **Dangerous bulk endpoint — ✅ 已修复 (2026-12-22)。** `DELETE /api/admin/species` (no `{id}`) now requires `?confirm=all` (frontend passes it too), otherwise returns 400 — no longer silently wipes the species catalog.
 - **`recognize()` orphan records — ✅ 已修复 (2026-12-22)。** `RecognitionRecovery`（`ApplicationRunner`）在启动时把孤儿 `PROCESSING` 记录扫成 `FAILED`，推理中途崩溃不再让记录永远卡死。
 - Default admin `admin` / `admin12345`、MySQL root 密码、`JWT_SECRET` 已**不再硬编码进 `.env.example`**（改为空值+必填）；切勿提交真实值。
 
@@ -112,4 +114,4 @@ These are the things most likely to bite if the system is ever run beyond localh
 - Source comments and all docs are in **Chinese**; keep new doc comments consistent with that unless asked otherwise.
 - The project is a graduation-project (毕设) demonstration system — prioritize a working, demonstrable main flow (login → upload → draw boxes → history) over production hardening.
 - Default admin is `admin` / `admin12345` (dev only); never commit a real `JWT_SECRET`, `ADMIN_PASSWORD`, or `.env`.
-- **Bug 优化留痕约定**：每次修复 bug 都按固定模板留痕到 `优化记录与销账.md` —— 记录「发现了哪些 bug（编号/级别/现象）→ 怎么发现（复现证据）→ 做出了怎样的优化调整 → 回归验证结果」，并同步更新该文档的「Bug 优化清单表」状态（✅已修复 / ⏳待优化已备份 / ➖不处理）。P2/P3 可先备份、后续再销账。
+- **Bug 优化留痕约定**：每次修复 bug 都按固定模板留痕到 `docs/项目文档/优化记录与销账.md` —— 记录「发现了哪些 bug（编号/级别/现象）→ 怎么发现（复现证据）→ 做出了怎样的优化调整 → 回归验证结果」，并同步更新该文档的「Bug 优化清单表」状态（✅已修复 / ⏳待优化已备份 / ➖不处理）。P2/P3 可先备份、后续再销账。
