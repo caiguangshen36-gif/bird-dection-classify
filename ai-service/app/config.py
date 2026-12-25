@@ -27,7 +27,9 @@ def _env_float(key, default):
 
 class Settings:
     # 检测模型 + 类别映射，路径相对 ai-service 目录（可用绝对路径覆盖）
-    det_model = _env("DET_MODEL", "models/bird_det.onnx")
+    # 默认启用 v2 检测模型（yolo11m@640，背景误检 339→34、F1 +32 点）；
+    # 如需回退 v1，设环境变量 DET_MODEL=models/bird_det.onnx。
+    det_model = _env("DET_MODEL", "models/bird_det_v2.onnx")
     class_names_path = _env("CLASS_NAMES", "models/class_names.json")
 
     # 输入尺寸必须和训练/导出时的 imgsz 一致
