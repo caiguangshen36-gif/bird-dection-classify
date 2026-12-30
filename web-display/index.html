@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鸟类检测与识别 · 极简演示</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b57'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E9%B8%9F%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --canvas: #f4f5f3;
+      --surface: #ffffff;
+      --chrome: #e9ece8;
+      --ink: #1a1d1b;
+      --muted: #5f6660;
+      --line: #d4d8d2;
+      --accent: #0f6b57;
+      --accent-hover: #0b5545;
+      --accent-soft: #e3f2ed;
+      --danger: #a33b32;
+      --danger-soft: #f7e9e7;
+      --warn-soft: #f5efd8;
+      --radius: 8px;
+      --radius-sm: 6px;
+      --shadow: 0 0 0 1px rgba(26, 29, 27, 0.05), 0 1px 2px rgba(26, 29, 27, 0.04),
+        0 10px 28px -12px rgba(26, 29, 27, 0.12);
+      --sidebar-width: 220px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent-soft); color: var(--ink); }
+    h1, h2, h3, p { margin: 0; }
+    button, input { font: inherit; color: inherit; }
+    a { color: var(--accent); text-decoration: none; }
+    [hidden] { display: none !important; }
+
+    /* ---------- 侧边栏 ---------- */
+    .shell { min-height: 100vh; }
+    .sidebar {
+      background: var(--chrome);
+      border-right: 1px solid var(--line);
+      padding: 20px 12px 16px;
+      display: flex; flex-direction: column; gap: 16px;
+      position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh;
+      overflow: hidden; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; }
+    .brand-logo {
+      width: 34px; height: auto; flex: 0 0 auto; display: block;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+    }
+    .brand-copy strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .brand-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+
+    .nav-group { display: flex; flex-direction: column; gap: 2px; }
+    .nav-label { margin: 0 10px 6px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .nav-link {
+      display: block; padding: 9px 12px; color: var(--ink); text-decoration: none;
+      border-radius: var(--radius-sm); font-weight: 500; cursor: pointer;
+    }
+    .nav-link:hover { text-decoration: none; background: rgba(255, 255, 255, 0.72); }
+    .nav-link.active { background: var(--surface); color: var(--accent); box-shadow: 0 0 0 1px rgba(15, 107, 87, 0.12); }
+
+    .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .user-line { padding: 0 10px; color: var(--muted); font-size: 13px; }
+
+    /* ---------- 主区 ---------- */
+    .main { min-width: 0; margin-left: var(--sidebar-width); padding: 28px 32px 48px; }
+
+    .page-head { margin-bottom: 20px; }
+    .page-head h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+    .page-head p { margin-top: 8px; color: var(--muted); max-width: 62ch; font-size: 14px; }
+
+    /* ---------- 面板 ---------- */
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .panel h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.01em; }
+
+    .recognize-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* ---------- 上传区 ---------- */
+    .upload-zone {
+      border: 1.5px dashed #c3c9c1;
+      border-radius: var(--radius);
+      background: #fafbf9;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .upload-zone.has-file { border-style: solid; border-color: var(--line); background: var(--surface); }
+    .file-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    input[type="file"] { font-size: 13px; color: var(--muted); max-width: 100%; }
+    input[type="file"]::file-selector-button {
+      appearance: none; margin-right: 10px;
+      border: 1px solid #c4c9c2; background: var(--surface); color: var(--ink);
+      border-radius: var(--radius-sm); padding: 8px 14px; font: inherit; font-weight: 500; cursor: pointer;
+    }
+    input[type="file"]::file-selector-button:hover { background: var(--chrome); border-color: #b0b6ae; }
+
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .message { font-size: 14px; }
+    .message.error { color: var(--danger); margin-top: 12px; }
+
+    .btn {
+      appearance: none; border: 1px solid var(--accent); background: var(--accent); color: #fff;
+      border-radius: var(--radius-sm); padding: 9px 16px; cursor: pointer; font-weight: 600; line-height: 1.3;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.primary-lg { padding: 11px 20px; font-size: 15px; }
+    .btn.secondary { background: var(--surface); color: var(--ink); border-color: #c4c9c2; font-weight: 500; }
+    .btn.secondary:hover { background: var(--chrome); border-color: #b0b6ae; }
+
+    /* ---------- 预览区 ---------- */
+    .preview-stage {
+      margin-top: 14px; min-height: 260px;
+      display: flex; align-items: center; justify-content: center;
+      background: #eceeea; border-radius: var(--radius-sm); overflow: hidden;
+    }
+    .frame { position: relative; display: inline-block; max-width: 100%; }
+    .frame img { display: block; max-width: 100%; max-height: 520px; width: auto; height: auto; }
+    .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .empty { color: var(--muted); padding: 8px 0; }
+
+    /* ---------- 结果区 ---------- */
+    .result-panel { min-width: 0; }
+    .meta { display: grid; grid-template-columns: 88px 1fr; gap: 8px 12px; margin: 0; }
+    .meta dt { color: var(--muted); font-size: 13px; }
+    .meta dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+
+    .note {
+      border-radius: var(--radius-sm); background: var(--warn-soft);
+      padding: 10px 12px; color: var(--ink); font-size: 14px; margin-top: 12px;
+    }
+
+    .detect-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .detect-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .detect-list li:last-child { border-bottom: 0; }
+    .detect-title { font-size: 15px; }
+    .detect-title .species-cn { color: var(--accent); font-weight: 700; }
+    .detect-list p { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .detect-box { font-variant-numeric: tabular-nums; }
+
+    .status-ok { color: var(--accent); font-weight: 600; }
+
+    /* ---------- 图鉴 ---------- */
+    .guide-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .guide-head input {
+      width: 320px; max-width: 100%;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 9px 11px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .guide-head input:hover { border-color: #b9bfb8; }
+    .guide-head input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 107, 87, 0.12); outline: none; }
+
+    .guide-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .guide-card {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); padding: 12px 14px; cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .guide-card:hover { border-color: #b0b6ae; }
+    .guide-card.highlight {
+      border-color: var(--accent); background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .guide-card .idx { color: var(--accent); font-weight: 700; font-size: 12px; }
+    .guide-card .cn { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .guide-card .sn { font-style: italic; color: var(--muted); font-size: 12px; }
+    .guide-card .en { color: var(--muted); font-size: 12px; }
+    .guide-card .desc { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--ink); }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 860px) {
+      .sidebar {
+        position: static; width: auto; height: auto; overflow: visible;
+        border-right: 0; border-bottom: 1px solid var(--line);
+      }
+      .nav-group { flex-direction: row; flex-wrap: wrap; }
+      .nav-label { width: 100%; }
+      .sidebar-foot { margin-top: 8px; }
+      .main { margin-left: 0; padding: 20px 16px 36px; }
+      .recognize-layout { grid-template-columns: 1fr; }
+      .preview-stage { min-height: 220px; }
+      .guide-head input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="/logo-bird.png" alt="鸟类图标" />
+        <div class="brand-copy">
+          <strong>鸟类检测与识别</strong>
+          <span>本地极简演示</span>
+        </div>
+      </div>
+      <nav class="nav-group">
+        <span class="nav-label">功能</span>
+        <a class="nav-link active" href="#recognize" data-view="recognize">识别</a>
+        <a class="nav-link" href="#guide" data-view="guide">鸟类图鉴</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="user-line">本地极简演示 · 无需登录</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- 识别 -->
+      <section class="view" id="view-recognize">
+        <div class="page-head">
+          <h1>识别</h1>
+          <p>选择一张 JPG 或 PNG 图片，点「开始识别」。检测框会按原图像素画在预览上，识别到的物种会在「鸟类图鉴」里高亮。</p>
+        </div>
+
+        <div class="recognize-layout">
+          <section class="panel">
+            <h2>图片</h2>
+            <div class="upload-zone" id="uploadZone">
+              <div class="file-row">
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,.jpg,.jpeg,.png" />
+                <button class="btn primary-lg" id="recognizeBtn" type="button" disabled>开始识别</button>
+              </div>
+              <p class="hint">单张不超过 10 MB。识别可能需要一些时间，请等结果返回。</p>
+              <p class="hint" id="fileName" hidden></p>
+            </div>
+            <p class="message error" id="error" hidden></p>
+            <div class="preview-stage">
+              <div class="frame" id="frame" hidden>
+                <img id="imageEl" alt="待识别图片" />
+                <canvas id="canvasEl"></canvas>
+              </div>
+              <p class="empty" id="emptyPreview">还没有选择图片。</p>
+            </div>
+            <p class="hint" id="imageSize" hidden></p>
+          </section>
+
+          <section class="panel result-panel">
+            <h2>结果</h2>
+            <p class="empty" id="resultEmpty">识别完成后，鸟种、置信度和坐标会列在这里。</p>
+            <div id="resultContent" hidden>
+              <dl class="meta" id="metaList"></dl>
+              <ol class="detect-list" id="detectList"></ol>
+              <p class="hint" id="resultHint" style="margin-top:12px;"></p>
+              <button class="btn secondary" id="gotoGuideBtn" type="button" style="margin-top:12px;" hidden>在鸟类图鉴中查看 →</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 图鉴 -->
+      <section class="view" id="view-guide" hidden>
+        <div class="page-head">
+          <h1>鸟类图鉴</h1>
+          <p>共 100 种鸟类，点击卡片查看简介；识别命中时对应卡片会高亮。</p>
+        </div>
+        <section class="panel">
+          <div class="guide-head">
+            <input type="search" id="guideSearch" placeholder="搜索中文名 / 拉丁学名 / 英文名" />
+            <span class="hint" id="guideCount">加载中…</span>
+          </div>
+          <div class="guide-grid" id="guideGrid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const BOX_COLOR = '#0f6b57';
+      const LABEL_FILL = '#ffffff';
+      const MAX_BYTES = 10 * 1024 * 1024;
+
+      const uploadZone = $('uploadZone');
+      const fileInput = $('fileInput');
+      const recognizeBtn = $('recognizeBtn');
+      const fileName = $('fileName');
+      const errorEl = $('error');
+      const frame = $('frame');
+      const imageEl = $('imageEl');
+      const canvasEl = $('canvasEl');
+      const emptyPreview = $('emptyPreview');
+      const imageSize = $('imageSize');
+      const resultEmpty = $('resultEmpty');
+      const resultContent = $('resultContent');
+      const metaList = $('metaList');
+      const detectList = $('detectList');
+      const resultHint = $('resultHint');
+      const gotoGuideBtn = $('gotoGuideBtn');
+      const guideSearch = $('guideSearch');
+      const guideCount = $('guideCount');
+      const guideGrid = $('guideGrid');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+      let classes = [];
+      let currentFile = null;
+      let previewUrl = '';
+      let result = null;
+      let submitting = false;
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatConf(v) {
+        return Number.isFinite(Number(v)) ? (Number(v) * 100).toFixed(1) + '%' : '—';
+      }
+
+      function formatDuration(ms) {
+        if (!Number.isFinite(Number(ms))) return '—';
+        return Number(ms) >= 1000 ? (Number(ms) / 1000).toFixed(2) + ' s' : Math.round(ms) + ' ms';
+      }
+
+      /* ---------- 视图切换 ---------- */
+      function switchView(name) {
+        document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + name; });
+        navLinks.forEach((l) => l.classList.toggle('active', l.dataset.view === name));
+      }
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView(link.dataset.view);
+        });
+      });
+      gotoGuideBtn.addEventListener('click', () => switchView('guide'));
+
+      /* ---------- 图鉴 ---------- */
+      async function loadClasses() {
+        try {
+          const res = await fetch('/api/class_names');
+          const data = await res.json();
+          classes = Array.isArray(data.classes) ? data.classes : [];
+          renderGuide('');
+        } catch (e) {
+          guideCount.textContent = '图鉴加载失败';
+          guideGrid.innerHTML = '<p class="empty">' + escapeHtml(e.message) + '</p>';
+        }
+      }
+
+      function renderGuide(query) {
+        const q = (query || '').trim().toLowerCase();
+        const filtered = classes.filter((c) => {
+          if (!q) return true;
+          const hay = [c.cn, c.sn, c.common_name, c.folder, c.description]
+            .filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+        guideCount.textContent = '共 ' + filtered.length + ' 种' + (q ? '（已过滤）' : '') + '，点击卡片查看简介。';
+        guideGrid.innerHTML = '';
+        filtered.forEach((c) => {
+          const card = document.createElement('div');
+          card.className = 'guide-card';
+          card.dataset.index = String(c.index);
+          card.innerHTML =
+            '<div class="idx">#' + escapeHtml(c.index) + '</div>' +
+            '<div class="cn">' + escapeHtml(c.cn || c.common_name || c.folder) + '</div>' +
+            '<div class="sn">' + escapeHtml(c.sn || '') + '</div>' +
+            '<div class="en">' + escapeHtml(c.common_name || '') + '</div>' +
+            '<div class="desc" hidden>' + escapeHtml(c.description || '暂无简介') + '</div>';
+          card.addEventListener('click', () => {
+            const desc = card.querySelector('.desc');
+            desc.hidden = !desc.hidden;
+          });
+          guideGrid.appendChild(card);
+        });
+        highlightRecognized();
+      }
+
+      function highlightRecognized() {
+        const matched = new Set((result && result.detections ? result.detections : []).map((d) => d.classId));
+        guideGrid.querySelectorAll('.guide-card').forEach((card) => {
+          card.classList.toggle('highlight', matched.has(Number(card.dataset.index)));
+        });
+      }
+
+      guideSearch.addEventListener('input', () => renderGuide(guideSearch.value));
+
+      /* ---------- 选图 ---------- */
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        errorEl.hidden = true;
+        clearResult();
+        if (!file) { resetPreview(); return; }
+
+        if (file.size > MAX_BYTES) {
+          showError('图片文件不能超过 10MB');
+          fileInput.value = '';
+          resetPreview();
+          return;
+        }
+        const lower = file.name.toLowerCase();
+        const typeOk = ['image/jpeg', 'image/png'].includes(file.type);
+        const extOk = /\.(jpe?g|png)$/.test(lower);
+        if (!typeOk && !extOk) {
+          showError('仅支持 JPG/PNG 格式');
+          fileInput.value = '';
+          resetPreview();
+          return;
+        }
+
+        currentFile = file;
+        recognizeBtn.disabled = false;
+        uploadZone.classList.add('has-file');
+        fileName.textContent = '已选择：' + file.name;
+        fileName.hidden = false;
+
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(file);
+        imageEl.src = previewUrl;
+        frame.hidden = false;
+        emptyPreview.hidden = true;
+        paint();
+      });
+
+      function resetPreview() {
+        currentFile = null;
+        recognizeBtn.disabled = true;
+        uploadZone.classList.remove('has-file');
+        fileName.hidden = true;
+        imageSize.hidden = true;
+        frame.hidden = true;
+        emptyPreview.hidden = false;
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = '';
+        imageEl.removeAttribute('src');
+      }
+
+      imageEl.addEventListener('load', () => {
+        imageSize.textContent =
+          '原图 ' + imageEl.naturalWidth + ' × ' + imageEl.naturalHeight + ' 像素，框的坐标使用这组尺寸。';
+        imageSize.hidden = false;
+        paint();
+      });
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.hidden = false;
+      }
+
+      function clearResult() {
+        result = null;
+        resultEmpty.hidden = false;
+        resultContent.hidden = true;
+        gotoGuideBtn.hidden = true;
+        detectList.innerHTML = '';
+        highlightRecognized();
+        paint();
+      }
+
+      /* ---------- 画框 ---------- */
+      function paint() {
+        if (!imageEl.naturalWidth || !imageEl.naturalHeight) return;
+        canvasEl.width = imageEl.naturalWidth;
+        canvasEl.height = imageEl.naturalHeight;
+        const ctx = canvasEl.getContext('2d');
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        const detections = result && result.detections ? result.detections : [];
+        if (!detections.length) return;
+
+        const lineWidth = Math.max(2, canvasEl.width / 480);
+        const fontSize = Math.max(14, Math.round(canvasEl.width / 52));
+        ctx.lineWidth = lineWidth;
+        ctx.font = fontSize + 'px "Microsoft YaHei", sans-serif';
+        ctx.textBaseline = 'top';
+
+        detections.forEach((item, i) => {
+          const b = item.bbox || {};
+          const x = Number(b.x1);
+          const y = Number(b.y1);
+          const bw = Number(b.x2) - x;
+          const bh = Number(b.y2) - y;
+          if (![x, y, bw, bh].every(Number.isFinite) || bw <= 0 || bh <= 0) return;
+
+          ctx.strokeStyle = BOX_COLOR;
+          ctx.strokeRect(x, y, bw, bh);
+
+          const detValue = item.detConf != null ? item.detConf : item.confidence;
+          const score = Number.isFinite(Number(detValue)) ? ' 检测' + formatConf(detValue) : '';
+          const label = (i + 1) + ' ' + (item.speciesName || '未知') + score;
+          const padding = 4;
+          const textWidth = ctx.measureText(label).width;
+          const labelHeight = fontSize + padding * 2;
+          const labelY = y - labelHeight >= 0 ? y - labelHeight : y;
+          ctx.fillStyle = LABEL_FILL;
+          ctx.fillRect(x, labelY, textWidth + padding * 2, labelHeight);
+          ctx.fillStyle = BOX_COLOR;
+          ctx.fillText(label, x + padding, labelY + padding);
+        });
+      }
+
+      /* ---------- 识别 ---------- */
+      recognizeBtn.addEventListener('click', async () => {
+        if (!currentFile || submitting) return;
+        submitting = true;
+        recognizeBtn.disabled = true;
+        recognizeBtn.textContent = '识别中';
+        errorEl.hidden = true;
+        clearResult();
+
+        try {
+          const form = new FormData();
+          form.append('file', currentFile);
+          const res = await fetch('/api/predict?clsModel=v2', { method: 'POST', body: form });
+          const data = await res.json().catch(() => null);
+          if (!res.ok) {
+            throw new Error((data && data.detail) || ('识别失败（HTTP ' + res.status + '）'));
+          }
+          result = data;
+          renderResult();
+          paint();
+          highlightRecognized();
+        } catch (e) {
+          result = null;
+          showError(e.message);
+        } finally {
+          submitting = false;
+          recognizeBtn.disabled = !currentFile;
+          recognizeBtn.textContent = '开始识别';
+        }
+      });
+
+      function renderResult() {
+        resultEmpty.hidden = true;
+        resultContent.hidden = false;
+
+        const detections = (result.detections || []);
+        metaList.innerHTML =
+          '<dt>文件</dt><dd>' + escapeHtml(currentFile ? currentFile.name : '—') + '</dd>' +
+          '<dt>检测到</dt><dd class="status-ok">' + detections.length + ' 只</dd>' +
+          '<dt>耗时</dt><dd>' + escapeHtml(formatDuration(result.inferenceTimeMs)) + '</dd>' +
+          '<dt>模型</dt><dd>' + escapeHtml(result.modelVersion || '—') + '</dd>';
+
+        detectList.innerHTML = '';
+        if (!detections.length) {
+          detectList.innerHTML = '<li><p class="note" style="margin-top:0;">这张图片里没有检测到鸟。</p></li>';
+          resultHint.textContent = '';
+          gotoGuideBtn.hidden = true;
+        } else {
+          detections.forEach((item, i) => {
+            const b = item.bbox || {};
+            const boxText = [b.x1, b.y1, b.x2, b.y2].every((v) => Number.isFinite(Number(v)))
+              ? '(' + Math.round(Number(b.x1)) + ',' + Math.round(Number(b.y1)) + ') → (' +
+                Math.round(Number(b.x2)) + ',' + Math.round(Number(b.y2)) + ')'
+              : '—';
+            const li = document.createElement('li');
+            li.innerHTML =
+              '<div class="detect-title"><strong>' + (i + 1) + '</strong> ' +
+              '<span class="species-cn">' + escapeHtml(item.speciesName || '未知') + '</span></div>' +
+              '<p>检测 ' + formatConf(item.detConf) + ' · 分类 ' + formatConf(item.clsConf) + '</p>' +
+              '<p class="detect-box">' + escapeHtml(boxText) + '</p>';
+            detectList.appendChild(li);
+          });
+          resultHint.textContent = '检测框上显示检测置信度（框里是否有鸟），列表显示分类置信度（鸟种可信度）。';
+          gotoGuideBtn.hidden = false;
+        }
+      }
+
+      loadClasses();
+    })();
+  </script>
+</body>
+</html>
