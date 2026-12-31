@@ -163,6 +163,10 @@
     .detect-list p { margin-top: 4px; color: var(--muted); font-size: 13px; }
     .detect-box { font-variant-numeric: tabular-nums; }
 
+    .detect-row { display: flex; gap: 12px; align-items: flex-start; }
+    .detect-row .detect-info { min-width: 0; flex: 1; }
+    .detect-img { width: 72px; height: 48px; object-fit: cover; border-radius: var(--radius-sm); flex: 0 0 auto; background: #fff; }
+
     .status-ok { color: var(--accent); font-weight: 600; }
 
     /* ---------- 图鉴 ---------- */
@@ -178,7 +182,7 @@
     .guide-grid {
       margin-top: 12px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 12px;
     }
     .guide-card {
@@ -196,6 +200,11 @@
     .guide-card .sn { font-style: italic; color: var(--muted); font-size: 12px; }
     .guide-card .en { color: var(--muted); font-size: 12px; }
     .guide-card .desc { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--ink); }
+
+    .card-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 10px; background: #fff; }
+
+    .d-row { margin-top: 6px; font-size: 13px; line-height: 1.5; }
+    .d-label { display: inline-block; min-width: 2.5em; color: var(--accent); font-weight: 600; margin-right: 6px; }
 
     /* ---------- 响应式 ---------- */
     @media (max-width: 860px) {
@@ -280,7 +289,7 @@
       <section class="view" id="view-guide" hidden>
         <div class="page-head">
           <h1>鸟类图鉴</h1>
-          <p>共 100 种鸟类，点击卡片查看简介；识别命中时对应卡片会高亮。</p>
+          <p>共 100 种鸟类，点击卡片查看简介、特征、分布与习性；识别命中时对应卡片会高亮。</p>
         </div>
         <section class="panel">
           <div class="guide-head">
@@ -377,7 +386,7 @@
         const q = (query || '').trim().toLowerCase();
         const filtered = classes.filter((c) => {
           if (!q) return true;
-          const hay = [c.cn, c.sn, c.common_name, c.folder, c.description]
+          const hay = [c.cn, c.sn, c.common_name, c.folder, c.description, c.cn_desc, c.features, c.distribution, c.habits]
             .filter(Boolean).join(' ').toLowerCase();
           return hay.includes(q);
         });
@@ -387,12 +396,21 @@
           const card = document.createElement('div');
           card.className = 'guide-card';
           card.dataset.index = String(c.index);
+          const detail = [
+            ['简介', c.cn_desc],
+            ['特征', c.features],
+            ['分布', c.distribution],
+            ['习性', c.habits],
+          ].filter(function (r) { return r[1]; })
+            .map(function (r) { return '<p class="d-row"><span class="d-label">' + r[0] + '</span>' + escapeHtml(r[1]) + '</p>'; })
+            .join('');
           card.innerHTML =
+            (c.image ? '<img class="card-img" src="' + escapeHtml(c.image) + '" alt="' + escapeHtml(c.cn || '') + '" loading="lazy" onerror="this.style.display=\'none\'" />' : '') +
             '<div class="idx">#' + escapeHtml(c.index) + '</div>' +
             '<div class="cn">' + escapeHtml(c.cn || c.common_name || c.folder) + '</div>' +
             '<div class="sn">' + escapeHtml(c.sn || '') + '</div>' +
             '<div class="en">' + escapeHtml(c.common_name || '') + '</div>' +
-            '<div class="desc" hidden>' + escapeHtml(c.description || '暂无简介') + '</div>';
+            '<div class="desc" hidden>' + (detail || escapeHtml(c.description || '暂无简介')) + '</div>';
           card.addEventListener('click', () => {
             const desc = card.querySelector('.desc');
             desc.hidden = !desc.hidden;
@@ -579,12 +597,19 @@
               ? '(' + Math.round(Number(b.x1)) + ',' + Math.round(Number(b.y1)) + ') → (' +
                 Math.round(Number(b.x2)) + ',' + Math.round(Number(b.y2)) + ')'
               : '—';
+            const info = (item.classId >= 0 && classes[item.classId]) ? classes[item.classId] : null;
+            const img = (info && info.image)
+              ? '<img class="detect-img" src="' + escapeHtml(info.image) + '" alt="" onerror="this.style.display=\'none\'" />'
+              : '';
             const li = document.createElement('li');
             li.innerHTML =
+              '<div class="detect-row">' + img +
+              '<div class="detect-info">' +
               '<div class="detect-title"><strong>' + (i + 1) + '</strong> ' +
               '<span class="species-cn' + (item.classId === -1 ? ' uncertain' : '') + '">' + escapeHtml(item.speciesName || '未知') + '</span></div>' +
               '<p>检测 ' + formatConf(item.detConf) + ' · 分类 ' + formatConf(item.clsConf) + '</p>' +
-              '<p class="detect-box">' + escapeHtml(boxText) + '</p>';
+              '<p class="detect-box">' + escapeHtml(boxText) + '</p>' +
+              '</div></div>';
             detectList.appendChild(li);
           });
           resultHint.textContent = '检测框上显示检测置信度（框里是否有鸟），列表显示分类置信度（鸟种可信度）。';

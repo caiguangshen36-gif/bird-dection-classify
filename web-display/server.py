@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 # 自包含：推理代码在本地 app/ 包内（vendor 自 ai-service，勿改口径）
@@ -49,6 +50,11 @@ _inference_slots = threading.Semaphore(MAX_CONCURRENT_INFERENCE)
 app = FastAPI(title="鸟类检测与识别（极简演示）", version="1.0.0")
 
 DEFAULT_CLS = "v2"  # 需求指定：分类识别用 bird_cls_top100_v2.onnx（imgsz=320、外扩 15%）
+
+# 静态挂载示例图（images/species/xxx.jpg）。目录缺失也先建出来，避免挂载失败（缺图时前端 onerror 兜底）。
+IMAGES_DIR = WEB_DIR / "images"
+IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/images", StaticFiles(directory=str(IMAGES_DIR)), name="images")
 
 
 @app.get("/")
