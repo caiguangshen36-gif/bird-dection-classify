@@ -159,6 +159,7 @@
     .detect-list li:last-child { border-bottom: 0; }
     .detect-title { font-size: 15px; }
     .detect-title .species-cn { color: var(--accent); font-weight: 700; }
+    .detect-title .species-cn.uncertain { color: #9a6b1f; }
     .detect-list p { margin-top: 4px; color: var(--muted); font-size: 13px; }
     .detect-box { font-variant-numeric: tabular-nums; }
 
@@ -299,6 +300,7 @@
       const $ = (id) => document.getElementById(id);
       const BOX_COLOR = '#0f6b57';
       const LABEL_FILL = '#ffffff';
+      const UNCERTAIN_COLOR = '#9a6b1f';
       const MAX_BYTES = 10 * 1024 * 1024;
 
       const uploadZone = $('uploadZone');
@@ -505,6 +507,7 @@
           const bh = Number(b.y2) - y;
           if (![x, y, bw, bh].every(Number.isFinite) || bw <= 0 || bh <= 0) return;
 
+          const uncertain = item.classId === -1;
           ctx.strokeStyle = BOX_COLOR;
           ctx.strokeRect(x, y, bw, bh);
 
@@ -517,7 +520,7 @@
           const labelY = y - labelHeight >= 0 ? y - labelHeight : y;
           ctx.fillStyle = LABEL_FILL;
           ctx.fillRect(x, labelY, textWidth + padding * 2, labelHeight);
-          ctx.fillStyle = BOX_COLOR;
+          ctx.fillStyle = uncertain ? UNCERTAIN_COLOR : BOX_COLOR;
           ctx.fillText(label, x + padding, labelY + padding);
         });
       }
@@ -579,7 +582,7 @@
             const li = document.createElement('li');
             li.innerHTML =
               '<div class="detect-title"><strong>' + (i + 1) + '</strong> ' +
-              '<span class="species-cn">' + escapeHtml(item.speciesName || '未知') + '</span></div>' +
+              '<span class="species-cn' + (item.classId === -1 ? ' uncertain' : '') + '">' + escapeHtml(item.speciesName || '未知') + '</span></div>' +
               '<p>检测 ' + formatConf(item.detConf) + ' · 分类 ' + formatConf(item.clsConf) + '</p>' +
               '<p class="detect-box">' + escapeHtml(boxText) + '</p>';
             detectList.appendChild(li);

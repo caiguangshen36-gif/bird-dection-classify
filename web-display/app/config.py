@@ -36,8 +36,11 @@ class Settings:
     det_imgsz = _env_int("DET_IMGSZ", 640)   # 检测模型输入
 
     # 阈值
-    conf_thresh = _env_float("CONF_THRESH", 0.25)  # 检测置信度阈值
+    conf_thresh = _env_float("CONF_THRESH", 0.25)  # 检测置信度阈值（低于则丢弃该框）
     iou_thresh = _env_float("IOU_THRESH", 0.45)    # NMS IoU 阈值
+    # 分类拒识阈值：分类置信度低于此值不强报种名，标「未能确定」（classId=-1）。
+    # 默认 0.3 偏保守，最终值应在评测集上按「拒识比例 vs 误报率」曲线调。
+    cls_conf_thresh = _env_float("CLS_CONF_THRESH", 0.3)
 
     model_version = _env("MODEL_VERSION", "self-trained-v1")
 

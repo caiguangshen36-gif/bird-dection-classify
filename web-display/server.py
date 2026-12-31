@@ -10,7 +10,9 @@
 无需 Docker / MySQL / Spring Boot 后端 / Vue 前端。
 """
 import io
+import os
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -39,6 +41,10 @@ settings.cls_models = {"v2": settings.cls_models["v2"]}
 settings.default_cls_model = "v2"
 
 engine = TwoStageEngine()
+
+# 推理并发上限：CPU 密集推理放进线程池后，限制同时推理个数，避免多请求打满 CPU。
+MAX_CONCURRENT_INFERENCE = int(os.getenv("MAX_CONCURRENT_INFERENCE", "2"))
+_inference_slots = threading.Semaphore(MAX_CONCURRENT_INFERENCE)
 
 app = FastAPI(title="鸟类检测与识别（极简演示）", version="1.0.0")
 
@@ -78,13 +84,17 @@ def class_names():
 
 
 @app.post("/api/predict")
-async def predict(
+def predict(
         file: UploadFile = File(...),
         clsModel: str = Query(DEFAULT_CLS)):
+    """同步端点：FastAPI 会把 def 端点放入线程池执行，避免 CPU 密集推理阻塞事件循环。
+
+    （原 async def + 同步推理会卡死事件循环，推理期间 /api/health 等全部请求假死。）
+    """
     if clsModel not in engine.cls_models:
         raise HTTPException(status_code=400, detail="未知分类模型：" + clsModel)
 
-    content = await file.read()
+    content = file.file.read()
     if not content:
         raise HTTPException(status_code=400, detail="请上传图片")
     if len(content) > MAX_UPLOAD_BYTES:
@@ -110,7 +120,9 @@ async def predict(
 
     t0 = time.perf_counter()
     try:
-        detections, model_version = engine.predict(rgb, clsModel)
+        # 限并发：占满时阻塞在线程池线程里（而非事件循环），不影响接新请求
+        with _inference_slots:
+            detections, model_version = engine.predict(rgb, clsModel)
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     inference_ms = int((time.perf_counter() - t0) * 1000)

@@ -135,9 +135,17 @@ class TwoStageEngine:
             cls_id = int(probs.argmax())
             cls_conf = float(probs[cls_id])
 
+            # 拒识：分类置信度低于阈值时不强报种名（闭集分类器必须选一类，低置信度往往
+            # 意味着「这鸟不在 100 种里」或「难例」），标「未能确定」且 classId=-1（不高亮图鉴）。
+            if cls_conf < self.settings.cls_conf_thresh:
+                species_name = "未能确定"
+                cls_id = -1
+            else:
+                species_name = self._species_name(cls_id)
+
             detections.append({
                 "classId": cls_id,
-                "speciesName": self._species_name(cls_id),
+                "speciesName": species_name,
                 # 综合置信度 = 检测置信度 × 分类置信度（保留用于向后兼容，前端已不再展示）
                 "confidence": round(float(dconf) * cls_conf, 4),
                 # 检测置信度：框里是不是鸟、框得准不准；分类置信度：这只鸟是不是该物种
