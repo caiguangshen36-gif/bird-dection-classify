@@ -20,10 +20,13 @@ web-platform/
 ├── ai-service/              # FastAPI 两阶段推理服务（真实加载两个 ONNX）
 │   ├── app/
 │   └── models/              # 放 bird_det.onnx / bird_cls_top100.onnx / class_names.json
+├── web-display/             # 极简自包含演示：单 FastAPI + 单页 + 鸟种图鉴，免 Docker/MySQL/Node/Java（双击 run.bat）
 └── train/                   # 训练脚本 + 鸟种名称文件（在 GPU 机器上用）
 ```
 
 ## 快速开始
+
+> 🚀 **只想快速看「上传图片 → 识别鸟种 → 鸟类图鉴」的效果、不想搭建整套环境？** 直接运行 **`web-display/run.bat`**（只需本机装有 Python 3.10+）：首次运行会自动建虚拟环境并安装依赖，然后浏览器打开 `http://127.0.0.1:8000` 即可。免 Docker / MySQL / Java / Node。详情见 `web-display/README.md`。
 
 ### 前置要求
 
